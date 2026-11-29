@@ -135,7 +135,11 @@ def run(mode: str | None = None, hours: float | None = None, top: int = 12, verb
     store.insert(con, "runs", dict(run_id=run_id, ts=ts, mode=mode, model_version=MODEL_VERSION, scanned=len(e), games=int(e.game_key.nunique()),
                                    accepted=len(accepted), notes=guard_note))
     summary = e.groupby(["sport", "kind"]).agg(sides=("ticker", "size"), games=("game_key", "nunique"), best_ret=("ret", "max")).reset_index()
-    out = dict(run_id=run_id, ts=ts, mode=mode, cfg=cfg, state_before=st, state=st2, guard=guard_note, scanned=len(e), games=int(e.game_key.nunique()),
+    try:                                             # how old the oldest listing quote was when the scan was put together
+        listing_age = float((pd.Timestamp.now(tz="UTC") - pd.to_datetime(raw.scanned, utc=True).min()).total_seconds()) / 60
+    except Exception:
+        listing_age = None
+    out = dict(run_id=run_id, ts=ts, mode=mode, cfg=cfg, state_before=st, state=st2, guard=guard_note, scanned=len(e), games=int(e.game_key.nunique()), listing_age_min=listing_age,
                identified=len(e.attrs.get("teams", {})), summary=summary.to_dict("records"), how={f"{a}:{b}": v for (a, b), v in how.items()},
                decisions=decisions, accepted=len(accepted), ladder_dropped=int(ladder_dropped), cards=cards, tier_notes=built["notes"], pool=built["pool"], pool_games=built["pool_games"],
                sim=({k_: v for k_, v in sim.items() if k_ != "pnl"} if sim else None), errors=raw.attrs.get("errors", []),
@@ -173,6 +177,8 @@ def report(o: dict) -> str:
     if o["state_before"]["stops"]:
         L.append("TRADING STOPPED: " + "; ".join(o["state_before"]["stops"]))
     L.append(f"\n1) MARKETS SCANNED: {o['scanned']:,} buyable sides in {o['games']} games ({o['identified']} matched to the rating models).")
+    if o.get("listing_age_min") is not None and o["listing_age_min"] > 3:
+        L.append(f"     Listing prices are up to {o['listing_age_min']:.0f} minutes old (Kalshi's public rate limit); every bet sent through the full chain had its order book re-read.")
     for r in o["summary"]:
         L.append(f"     {r['sport']:5s} {r['kind']:10s} {r['sides']:6,d} sides, {r['games']:3d} games, best expected return at our estimate {r['best_ret']:+.1%}")
     L.append("\n2) WHERE OUR PROBABILITIES COME FROM")

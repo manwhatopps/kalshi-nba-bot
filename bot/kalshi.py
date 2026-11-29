@@ -87,9 +87,31 @@ class Kalshi:
             params["cursor"] = cur
 
     # ---------------------------------------------------------------- market data (public)
-    def markets(self, series_ticker: str, status: str = "open") -> list[dict]:
-        return list(self.paginate("/markets", "markets", {
+    def markets(self, series_ticker: str, status: str = "open", max_age_s: float | None = None) -> list[dict]:
+        """Every market of a series. The listing is kept on disk for a few minutes (KALSHI_LIST_TTL seconds, default
+        900; 0 turns it off) because Kalshi's public rate limit allows only about 15 listing calls a minute and one
+        daily run asks for the same series many times. Each market carries `_fetched` (epoch seconds) so callers can
+        state how old a quote is; anything that could back an order re-reads the order book and checks its age."""
+        import json
+        import os
+        ttl = float(os.environ.get("KALSHI_LIST_TTL", "900") or 0) if max_age_s is None else float(max_age_s)
+        f = config.DATA_DIR / "ext" / "kalshi_lists" / f"{series_ticker}_{status}.json"
+        if ttl > 0 and f.exists() and time.time() - f.stat().st_mtime < ttl:
+            try:
+                return json.loads(f.read_text())
+            except Exception:
+                pass
+        ms = list(self.paginate("/markets", "markets", {
             "series_ticker": series_ticker, "status": status, "limit": 1000, "mve_filter": "exclude"}))
+        ts = time.time()
+        for m in ms:
+            m["_fetched"] = ts
+        if ttl > 0:
+            f.parent.mkdir(parents=True, exist_ok=True)
+            tmp = f.with_suffix(f".{os.getpid()}.tmp")
+            tmp.write_text(json.dumps(ms))
+            tmp.replace(f)
+        return ms
 
     def market(self, ticker: str) -> dict:
         return self.request("GET", f"/markets/{ticker}")["market"]

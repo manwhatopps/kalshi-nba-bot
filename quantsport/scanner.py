@@ -63,7 +63,8 @@ def scan(k, sports=("NBA", "NFL", "NCAAF"), hours: float = 120, include_live: bo
                             game_key=f"{sport}:{code}", title=m.get("title", ""), rules=(m.get("rules_primary") or "")[:400],
                             start=start, live=live, spread=round(ask - bid, 4), line=_f(m.get("floor_strike")) if m.get("floor_strike") is not None else float("nan"),
                             team_code=(team.group(1) if team and kind != "total" else ""),
-                            player=(parts[2] if kind == "prop" and len(parts) >= 3 else ""), scanned=now)
+                            player=(parts[2] if kind == "prop" and len(parts) >= 3 else ""),
+                            scanned=(datetime.fromtimestamp(m["_fetched"], timezone.utc) if m.get("_fetched") else now))   # when the quote was actually read
                 if ask < 1:
                     rows.append(base | dict(side="yes", ask=ask, bid=bid, mid=(bid + ask) / 2, ask_size=_f(m.get("yes_ask_size_fp"))))
                 if bid > 0:

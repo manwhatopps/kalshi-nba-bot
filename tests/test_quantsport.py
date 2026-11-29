@@ -391,3 +391,20 @@ def test_a_league_wide_break_is_not_a_players_own_absence(monkeypatch):
     own = legs.NBA["first game back after missing 2+ of his team's games"](d)
     brk = legs.NBA["his team's first game after 7+ days without one (season opener, All-Star break)"](d)
     assert list(own) == [True, False, False] and list(brk) == [False, True, False]                # a stale game log never calls a break
+
+
+def test_market_listings_are_cached_briefly_and_carry_when_they_were_read(tmp_path, monkeypatch):
+    from bot import config as botconfig
+    from bot.kalshi import Kalshi
+    monkeypatch.setattr(botconfig, "DATA_DIR", tmp_path)
+    k, calls = Kalshi("https://example.invalid/trade-api/v2"), []
+    monkeypatch.setattr(k, "paginate", lambda *a, **kw: (calls.append(1), iter([{"ticker": "T1", "yes_bid_dollars": "0.40"}]))[1])
+    monkeypatch.setenv("KALSHI_LIST_TTL", "900")
+    a = k.markets("KXTEST")
+    b = k.markets("KXTEST")
+    assert len(calls) == 1 and a[0]["ticker"] == b[0]["ticker"] == "T1"          # the second call came from disk
+    assert abs(b[0]["_fetched"] - a[0]["_fetched"]) < 1e-6                        # and still says when the quote was really read
+    k.markets("KXTEST", max_age_s=0)
+    monkeypatch.setenv("KALSHI_LIST_TTL", "0")
+    k.markets("KXTEST")
+    assert len(calls) == 3                                                        # asking for fresh, or turning the cache off, always calls Kalshi

@@ -81,5 +81,11 @@ Needs: api.elections.kalshi.com, huggingface.co, us.aws.cdn.hf.co, cas-bridge.xe
 (NBA injury report). stats.nba.com
 blocks cloud IPs; the Hugging Face game-log dataset is the stats source.
 
+Kalshi's public (no key) rate limit allows only about 15 market-listing calls a minute (measured 2026-11-29; a listing
+call costs 50 tokens against a refill of about 14 a second). `Kalshi.markets()` therefore keeps each series' listing
+on disk for `KALSHI_LIST_TTL` seconds (default 900; 0 = off) under `data/ext/kalshi_lists/`, each market carrying
+`_fetched`. Listings are for screening only: anything that could back an order re-reads the order book and its age is
+checked. An authenticated read-only key would lift the limit; that is the owner's step.
+
 ## Tests
-`python -m pytest -q tests` (38 tests, ~4 s).
+`python -m pytest -q tests` (39 tests, ~4 s).
