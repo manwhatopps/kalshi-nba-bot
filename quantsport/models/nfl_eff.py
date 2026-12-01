@@ -32,7 +32,12 @@ SEASONS = (2022, 2023, 2024, 2025, 2026)
 # The quarterback adjustment was the one setting that helped in both halves (about 0.1 point of margin miss).
 # Rest days were tested and left out: a rest term made 2023-24 worse and 2025-26 slightly better, so it has not earned
 # a place. Rest is still shown on each game as a fact.
-PARAMS = dict(half_life=120.0, ridge=150.0, qb_n0=250.0, qb_prior=-0.06, qb_beta=1.0, min_fit=150, use_rest=False)
+# 2026-12-01, after the survey of public models (docs/MODEL_RESEARCH.md): a quarterback's rating now remembers about
+# two and a half years (qb_half_life) with a heavier prior, and defences are pulled to average twice as hard as offences
+# (defence carries over less from game to game). Both changes improved 2023-24 and 2025-26. Tested and rejected because
+# they did not improve both: dropping garbage time, discounting turnovers, capping big plays, separate pass and rush
+# weights, bye and division modifiers, ratings fitted to earlier closing lines, and adding the points model's margin.
+PARAMS = dict(half_life=120.0, ridge=150.0, ridge_def=2.0, qb_half_life=900.0, qb_n0=500.0, qb_prior=-0.06, qb_beta=1.0, min_fit=150, use_rest=False)
 SAVE = botcfg.DATA_DIR / "nfl_eff.json"
 VERSION = "nfl-eff-1"
 
@@ -68,7 +73,7 @@ def load(seasons=SEASONS, fresh: bool = False) -> tuple[pd.DataFrame, pd.DataFra
 
 
 # ---------------------------------------------------------------- ratings as of a date
-def _ridge(rows: pd.DataFrame, n_col: str, epa_col: str, teams: list[str], as_of, half_life: float, ridge: float) -> dict:
+def _ridge(rows: pd.DataFrame, n_col: str, epa_col: str, teams: list[str], as_of, half_life: float, ridge: float, ridge_def: float = 1.0) -> dict:
     """Opponent-adjusted offence and defence ratings (EPA per play) for one play type, from games before `as_of`."""
     r = rows[(rows.date < as_of) & (rows[n_col] > 0)]
     idx = {t: i for i, t in enumerate(teams)}
@@ -80,8 +85,8 @@ def _ridge(rows: pd.DataFrame, n_col: str, epa_col: str, teams: list[str], as_of
     X[np.arange(len(r)), [idx[t] for t in r.posteam]] = 1.0
     X[np.arange(len(r)), [n + idx[t] for t in r.defteam]] = 1.0
     X[:, 2 * n] = r.home.values - 0.5
-    A = X.T @ (X * w[:, None]) + ridge * np.eye(2 * n + 1)
-    A[2 * n, 2 * n] -= ridge * 0.9                                   # the home effect is shared by everyone: barely shrunk
+    # offences keep their rating, defences are pulled to average harder, the shared home effect is barely shrunk
+    A = X.T @ (X * w[:, None]) + np.diag(np.r_[np.full(n, ridge), np.full(n, ridge * ridge_def), ridge * 0.1])
     b = np.linalg.solve(A, X.T @ (w * (y - mu))) if len(r) else np.zeros(2 * n + 1)
     return dict(mu=mu, off={t: float(b[idx[t]]) for t in teams}, deff={t: float(b[n + idx[t]]) for t in teams}, home=float(b[2 * n]))
 
@@ -90,17 +95,21 @@ def ratings(t: pd.DataFrame, q: pd.DataFrame, as_of, par: dict = PARAMS) -> dict
     """Everything known before `as_of`: unit ratings, pass rates, quarterback values and who has been taking the snaps."""
     as_of = pd.Timestamp(as_of)
     teams = sorted(set(t.posteam) | set(t.defteam))
-    P = _ridge(t, "db", "db_epa", teams, as_of, par["half_life"], par["ridge"])
-    R = _ridge(t, "ru", "ru_epa", teams, as_of, par["half_life"], par["ridge"])
+    P = _ridge(t, "db", "db_epa", teams, as_of, par["half_life"], par["ridge"], par.get("ridge_def", 1.0))
+    R = _ridge(t, "ru", "ru_epa", teams, as_of, par["half_life"], par["ridge"], par.get("ridge_def", 1.0))
     r = t[t.date < as_of]
     w = 0.5 ** ((as_of - r.date).dt.days / par["half_life"])
     lg = float((r.db * w).sum() / ((r.db + r.ru) * w).sum()) if len(r) else 0.58
     num, den = (r.db * w).groupby(r.posteam).sum(), ((r.db + r.ru) * w).groupby(r.posteam).sum()
     pass_rate = {tm: float((num.get(tm, 0) + 60 * lg) / (den.get(tm, 0) + 60)) for tm in teams}
     qq = q[q.date < as_of]
+    # a quarterback's own rating has a long memory; the team's mix uses the team's shorter one, because the question
+    # is "this starter against whoever earned the team's passing rating"
+    wl = 0.5 ** ((as_of - qq.date).dt.days / par.get("qb_half_life", par["half_life"]))
+    qn, qe = (qq.n * wl).groupby(qq.id).sum(), (qq.epa * wl).groupby(qq.id).sum()
+    lgq = float(qe.sum() / qn.sum()) if qn.sum() > 0 else 0.0
+    qb = {k: float((qe[k] - lgq * qn[k] + par["qb_n0"] * par["qb_prior"]) / (qn[k] + par["qb_n0"])) for k in qn.index}
     wq = 0.5 ** ((as_of - qq.date).dt.days / par["half_life"])
-    qn, qe = (qq.n * wq).groupby(qq.id).sum(), (qq.epa * wq).groupby(qq.id).sum()
-    qb = {k: float((qe[k] - P["mu"] * qn[k] + par["qb_n0"] * par["qb_prior"]) / (qn[k] + par["qb_n0"])) for k in qn.index}
     share = (qq.n * wq).groupby([qq.posteam, qq.id]).sum()
     team_q, usual = {}, {}
     for tm in teams:

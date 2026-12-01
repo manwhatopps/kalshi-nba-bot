@@ -36,6 +36,7 @@ pkill -f "bot watch" 2>/dev/null   # no live watcher: every bet is placed before
   sec "QUANTSPORT: settle paper positions" 6 python -m quantsport settle
   sec "QUANTSPORT: daily investment analysis, four tiers (paper)" 120 python -m quantsport daily --mode paper
   sec "NFL MODEL: play-by-play model against the points model and the betting line" 22 python -m quantsport nflmodel
+  sec "NBA MODEL: efficiency + players available + results, against the points model and Kalshi" 16 python -m quantsport nbamodel
   sec "REPLAY: the last seven days of finished games through the pick logic" 60 python -m quantsport replay --start "$(date -u -d '7 days ago' +%F)" --end "$(date -u -d 'yesterday' +%F)"
   sec "GAME BOARD: projected scores beside Kalshi's line (data/board/)" 6 python -m quantsport board
   sec "QUANTSPORT: open positions and hedges" 40 python -m quantsport positions

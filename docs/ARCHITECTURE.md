@@ -34,6 +34,8 @@ execution               the only code that can send an order; needs live_review 
 | Hedge analyst | `bot/hedge.py` (lock / break-even / Kelly hedge for a live card) |
 | Game board | `quantsport/board.py`, `board_page.py` (projected scores beside Kalshi's line, NFL team profiles from play-by-play, locked pre-kickoff record; `python -m quantsport board`) |
 | NFL efficiency model | `quantsport/models/nfl_eff.py` (opponent-adjusted pass/rush EPA ratings, quarterback adjustment, projection as named parts; `python -m quantsport nflmodel`) |
+| NBA model | `quantsport/models/nba_eff.py` (team efficiency + players available + results; injury report sets availability; `python -m quantsport nbamodel`) |
+| Model research | `docs/MODEL_RESEARCH.md` (what public models do, what was tested, what was rejected) |
 | Position monitor | `quantsport/monitor.py` (open cards: legs won, value now, last-leg hedge; `python -m quantsport positions`) |
 | Execution research | `bot/resting.py` (resting bids vs paying the ask on every pre-game prop fill) |
 | Strategy builder | `chain.py` (core), `tiers.py` (cards) |

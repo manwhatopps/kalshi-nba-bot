@@ -894,6 +894,38 @@ hours before NFL and college kickoffs, 3 hours before NBA tips), and the pick fo
 * Caveat on what "replayed" means: NFL starters are taken from the schedule file, which is filled in after the
   game, so a late quarterback switch is known to the replay when it would not have been known to us.
 
+## 30. Tuning the models against what the best public models do (2026-12-01, `docs/MODEL_RESEARCH.md`)
+
+The owner asked how the models were tuned and to build on GitHub and the analytics forums. Two surveys of public
+models were run, and every technique they turned up that our data can support was tested under one rule: it must
+improve the tuning seasons and the held-back seasons.
+
+**The ceiling.** No public model beats the closing line. The best sit about 0.2-0.3 points of margin miss behind
+it (NFL) and 0.2 behind (NBA), and all are about 50% against the spread. So the goal is to get close to the line
+and explain the game.
+
+**NFL (`models/nfl_eff.py`).** Two changes passed: a quarterback rating with a long memory, and pulling defences to
+average twice as hard as offences. Margin miss over 884 games went from 10.12 to 10.02 (closing line 9.66), with
+log-loss and Brier better in both halves; the raw winner count went from 65.0% to 63.4%, which is noise at this
+size and is not what was tuned. Rejected after testing: turnover discounts, garbage-time filters, capping big
+plays, ratings fitted to earlier closing lines, blending in the points rating, bye and division modifiers, rest
+days, separate pass and rush weights.
+
+**NBA (`models/nba_eff.py`, new).** The points rating is replaced by a model with three inputs: opponent-adjusted
+team efficiency, the strength of the players actually available (box-score value x usual minutes), and the points
+rating. Walk-forward over 2,446 games: margin miss 11.20 against 11.33 for the points rating, winners 68.7%
+against 67.3%. On the 1,478 games with a Kalshi line: 11.16 against Kalshi's 10.88 (the points rating was 11.33).
+For games not yet played, the injury report sets each player's chance of playing. Rejected: BPM-style weights,
+plus-minus per minute, back-to-backs, rest difference, large shrinkage priors.
+
+**Still true after tuning.** Neither model adds anything once the line is known (NFL weight +0.03, z +0.2; NBA
+-0.07, z -0.5), and when either disagrees with the line by 1.5+ points the result falls on its side 46.7% (NFL,
+492 games) and 48.2% (NBA, 876 games) of the time. The pick rule is unchanged: follow Kalshi, use the model to
+explain and to flag.
+
+**Known weakness.** The NBA model underreacts to injuries: a star ruled out moves it about a point where Kalshi
+moves several.
+
 ## Bottom line
 * **One confirmed rule:** the in-game NBA double-double under. A walk-forward backtest that never
   sees the future activated it on 2026-04-01 and it has returned +15.6% on 605 bets since. It is

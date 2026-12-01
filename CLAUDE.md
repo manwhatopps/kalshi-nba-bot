@@ -69,8 +69,12 @@ Pick logic (owner's focus, 2026-12-01; FINDINGS 28): every game is (1) the model
 (2) Kalshi's line, (3) a pick that follows Kalshi's line unless the model earned a weight over two standard errors once
 the line is known (`models/nfl_eff.blend_weight`; currently zero). NFL uses the play-by-play efficiency model
 (`models/nfl_eff.py`, `python -m quantsport nflmodel`), which matches the points model's accuracy and can say why.
-A new input (rest, weather, injuries) goes into that model only if it helps on both the tuning seasons (2023-24) and
-the check seasons (2025-26). Never present a model-versus-Kalshi gap as a bet.
+NBA uses `models/nba_eff.py` (`python -m quantsport nbamodel`): opponent-adjusted team efficiency + the players
+available (box-score value x usual minutes; the injury report sets each player's chance of playing) + the points
+rating. A new input goes into either model only if it helps on both the tuning seasons and the check seasons (NFL
+2023-24 / 2025-26; NBA 2025-26 / 2026-27), judged on margin miss. `docs/MODEL_RESEARCH.md` lists what the best public
+models do and what was tested and rejected here: read it before trying an idea again. No public model beats the
+closing line; the aim is to get close to it and explain the game. Never present a model-versus-Kalshi gap as a bet.
 `python -m quantsport replay --start D --end D` runs finished games back through the pick logic using the line our
 own scans saw before kickoff (data/qs_scans/); the daily run replays the last seven days and the board's Results page
 shows it (FINDINGS 29). Judge the logic there and in `nflmodel`, never on a hand-picked game.
@@ -107,4 +111,4 @@ on disk for `KALSHI_LIST_TTL` seconds (default 900; 0 = off) under `data/ext/kal
 checked. An authenticated read-only key would lift the limit; that is the owner's step.
 
 ## Tests
-`python -m pytest -q tests` (44 tests, ~15 s).
+`python -m pytest -q tests` (46 tests, ~20 s).

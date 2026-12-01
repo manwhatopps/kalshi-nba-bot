@@ -95,6 +95,7 @@ def snapshot(e: pd.DataFrame, con=None) -> int:
     con.executescript(SCHEMA)
     now = pd.Timestamp.now(tz="UTC")
     eff = nfl_reasons(refresh=True) if (e.sport == "NFL").any() else {}
+    nba = nba_reasons([(home, away) for key, (away, home, _) in teams.items() if key.startswith("NBA:")], refresh=True) if (e.sport == "NBA").any() else {}
     n = 0
     for key, g in e[e.game_key.isin(list(teams))].groupby("game_key"):
         P = preds.get(key)
@@ -105,8 +106,8 @@ def snapshot(e: pd.DataFrame, con=None) -> int:
         home_code = next(c for c, nm in codes.items() if nm == home)
         m = market_line(g, home_code)
         mu, total, sigma, p_home, version = P.mu, P.total, P.sigma, P.p_win(True), MODEL_VERSION
-        x = eff.get(f"{home}|{away}") if g.sport.iloc[0] == "NFL" else None
-        if x:                                           # NFL: the play-by-play model, which can say why (models/nfl_eff.py)
+        x = (eff if g.sport.iloc[0] == "NFL" else nba if g.sport.iloc[0] == "NBA" else {}).get(f"{home}|{away}")
+        if x:                                           # NFL and NBA: the models that can say why (models/nfl_eff.py, models/nba_eff.py)
             mu, total, sigma, p_home, version = x["mu"], x["total"], x["sigma"], x["p_home"], x["version"]
         con.execute("INSERT OR REPLACE INTO board_picks VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                     (key, g.sport.iloc[0], now.isoformat(timespec="seconds"), start.isoformat(timespec="seconds"), home, away, 0,
@@ -133,15 +134,33 @@ def nfl_reasons(refresh: bool = False) -> dict:
         return json.loads(f.read_text()) if f.exists() else {}
 
 
+def nba_reasons(games: list | None = None, refresh: bool = False) -> dict:
+    """{'HOME|AWAY': tonight's NBA projection with its named parts}, cached in data/board/nba_reasons.json."""
+    f = OUT / "nba_reasons.json"
+    if not refresh and f.exists():
+        return json.loads(f.read_text())
+    try:
+        from .models import nba_eff
+        out = nba_eff.upcoming(games or [])
+        OUT.mkdir(parents=True, exist_ok=True)
+        f.write_text(json.dumps(out))
+        return out
+    except Exception as ex:
+        print(f"  ! NBA model unavailable: {str(ex)[:120]}")
+        return json.loads(f.read_text()) if f.exists() else {}
+
+
 def why(sport: str, r, R, eff: dict, saved: dict, bt_score: dict) -> dict:
     """How this game's pick was made, in the order it was made: the model's number and its parts, Kalshi's number, how
     disagreements of this size have gone before, and so which number the pick follows."""
     home, away = r.home, r.away
-    x = eff.get(f"{home}|{away}") if sport == "NFL" else None
+    x = eff.get(f"{home}|{away}") if sport in ("NFL", "NBA") else None
     if x:
         parts = sorted(x["parts"], key=lambda p_: -abs(p_["pts"]))
-        model = "play-by-play efficiency model"
+        model = "play-by-play efficiency model" if sport == "NFL" else "team efficiency, players available and results"
         notes = list(x.get("flags", []))
+        if sport == "NBA" and x.get("log_through"):
+            notes.append(f"Box scores read through {x['log_through']}; availability from tonight's injury report")
         qbs = [f"{tm}: {q}" for tm, q in ((away, x.get("qb_away")), (home, x.get("qb_home"))) if q]
         if qbs:
             notes.insert(0, "Quarterbacks projected to start: " + "; ".join(qbs))
@@ -156,7 +175,7 @@ def why(sport: str, r, R, eff: dict, saved: dict, bt_score: dict) -> dict:
     gap = None if r.mkt_margin != r.mkt_margin or r.mkt_margin is None else float(r.mu - r.mkt_margin)
     w = 0.0
     hist = None
-    if sport == "NFL" and saved:
+    if sport in ("NFL", "NBA") and saved:
         from .models import nfl_eff
         w = nfl_eff.blend_weight(saved)
         if gap is not None:
@@ -174,7 +193,7 @@ def why(sport: str, r, R, eff: dict, saved: dict, bt_score: dict) -> dict:
         lean = home if gap > 0 else away
         if hist and hist.get("n"):
             rng = f"{hist['lo']:g} to {hist['hi']:g}" if hist["hi"] < 90 else f"{hist['lo']:g} or more"
-            past = (f"In {hist['n']} past games where this model and the betting line were {rng} points apart, the result fell on the model's side "
+            past = (f"In {hist['n']} past games where this model and {'the betting line' if sport == 'NFL' else 'Kalshi'} were {rng} points apart, the result fell on the model's side "
                     f"{hist['model_side']} times ({hist['share']:.0%}).")
         elif bt_score.get("ats_n"):
             past = (f"This season, in {bt_score['ats_n']} games where the model and Kalshi differed by a point or more, the result fell on the model's side "
@@ -411,10 +430,12 @@ def build(con=None) -> dict:
         if d.get("decision") == "WAIT":
             watch.setdefault(d.get("game_key"), []).append(f"{d['side'].upper()} {d['title']} at {d['ask'] * 100:.0f}c (ours {d['p_est']:.0%}; wait for {d.get('wait_price', 0) * 100:.0f}c)")
     games, sports = [], {}
-    eff = nfl_reasons()
+    eff_by = {"NFL": nfl_reasons(), "NBA": nba_reasons()}
+    saved_by = {}
     try:
-        from .models import nfl_eff
+        from .models import nba_eff, nfl_eff
         saved = json.loads(nfl_eff.SAVE.read_text()) if nfl_eff.SAVE.exists() else {}
+        saved_by = {"NFL": saved, "NBA": json.loads(nba_eff.SAVE.read_text()) if nba_eff.SAVE.exists() else {}}
     except Exception:
         saved = {}
     bt = backtest()
@@ -443,7 +464,7 @@ def build(con=None) -> dict:
                         rating_home=_r(R.r.get(r.home), 1) if R else None, rating_away=_r(R.r.get(r.away), 1) if R else None,
                         rank_home=rk.get(r.home), rank_away=rk.get(r.away), form_home=last.get(r.home, []), form_away=last.get(r.away, []),
                         watch=watch.get(r.game_key, []), notes=(_notes(sport, r.home, r.away) if not r.locked else []),
-                        model_version=r.model_version, why=why(sport, r, R, eff, saved, bt_scores.get(sport, {})))
+                        model_version=r.model_version, why=why(sport, r, R, eff_by.get(sport, {}), saved_by.get(sport, {}), bt_scores.get(sport, {})))
             games.append(item)
     record = dict(live={s: score(p[p.sport == s]) for s in ("NFL", "NBA", "NCAAF")} if len(p) else {},
                   backtest={s: score(bt[bt.sport == s]) for s in ("NFL", "NBA", "NCAAF")} if len(bt) else {},
@@ -453,6 +474,7 @@ def build(con=None) -> dict:
         b["week"] = b.date.dt.to_period("W-TUE").astype(str)
         record["nfl_weeks"] = [dict(week=w, **score(x)) for w, x in b.groupby("week")][-8:]
     record["nfl_model"] = saved
+    record["nba_model"] = saved_by.get("NBA", {})
     try:                                             # the latest replay of finished games through the pick logic (quantsport/replay.py)
         rp = json.loads((botcfg.DATA_DIR / "replay_latest.json").read_text())
         record["replay"] = dict(start=rp["start"], end=rp["end"], summary=rp["summary"],

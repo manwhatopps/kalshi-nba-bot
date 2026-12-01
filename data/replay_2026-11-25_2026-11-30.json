@@ -1,7 +1,7 @@
 {
  "start": "2026-11-25",
  "end": "2026-11-30",
- "made": "2026-12-01T16:57+00:00",
+ "made": "2026-12-01T18:27+00:00",
  "games": [
   {
    "key": "NBA:26NOV25MIAPHI",
@@ -14,9 +14,9 @@
    "away_pts": 104,
    "margin": 7.0,
    "total": 215.0,
-   "model": "points rating",
-   "model_mu": -0.56,
-   "model_total": 234.1,
+   "model": "efficiency + players",
+   "model_mu": -1.38,
+   "model_total": 239.3,
    "kalshi_mu": 0.3,
    "kalshi_total": 237.6,
    "kalshi_p_home": 0.505,
@@ -25,7 +25,7 @@
    "pick_conf": 0.505,
    "pick_won": true,
    "model_won": false,
-   "gap": -0.86,
+   "gap": -1.68,
    "bet_cost": 0.527493,
    "bet_pnl": 0.472507,
    "parts": []
@@ -41,9 +41,9 @@
    "away_pts": 107,
    "margin": -2.0,
    "total": 212.0,
-   "model": "points rating",
-   "model_mu": 2.01,
-   "model_total": 225.5,
+   "model": "efficiency + players",
+   "model_mu": 0.35,
+   "model_total": 227.2,
    "kalshi_mu": 3.62,
    "kalshi_total": 219.1,
    "kalshi_p_home": 0.595,
@@ -52,7 +52,7 @@
    "pick_conf": 0.595,
    "pick_won": false,
    "model_won": false,
-   "gap": -1.62,
+   "gap": -3.27,
    "bet_cost": 0.6168,
    "bet_pnl": -0.6168,
    "parts": []
@@ -68,9 +68,9 @@
    "away_pts": 102,
    "margin": 19.0,
    "total": 223.0,
-   "model": "points rating",
-   "model_mu": 5.83,
-   "model_total": 222.3,
+   "model": "efficiency + players",
+   "model_mu": 2.36,
+   "model_total": 222.6,
    "kalshi_mu": 3.88,
    "kalshi_total": 218.7,
    "kalshi_p_home": 0.615,
@@ -79,7 +79,7 @@
    "pick_conf": 0.615,
    "pick_won": true,
    "model_won": true,
-   "gap": 1.95,
+   "gap": -1.52,
    "bet_cost": 0.636492,
    "bet_pnl": 0.36350800000000005,
    "parts": []
@@ -95,9 +95,9 @@
    "away_pts": 113,
    "margin": -7.0,
    "total": 219.0,
-   "model": "points rating",
-   "model_mu": -0.92,
-   "model_total": 221.0,
+   "model": "efficiency + players",
+   "model_mu": 1.37,
+   "model_total": 221.2,
    "kalshi_mu": 1.8,
    "kalshi_total": 222.5,
    "kalshi_p_home": 0.545,
@@ -105,8 +105,8 @@
    "pick_mu": 1.8,
    "pick_conf": 0.545,
    "pick_won": false,
-   "model_won": true,
-   "gap": -2.72,
+   "model_won": false,
+   "gap": -0.43,
    "bet_cost": 0.5673250000000001,
    "bet_pnl": -0.5673250000000001,
    "parts": []
@@ -122,9 +122,9 @@
    "away_pts": 104,
    "margin": -7.0,
    "total": 201.0,
-   "model": "points rating",
-   "model_mu": 2.88,
-   "model_total": 225.1,
+   "model": "efficiency + players",
+   "model_mu": 2.9,
+   "model_total": 228.5,
    "kalshi_mu": 1.25,
    "kalshi_total": 234.5,
    "kalshi_p_home": 0.525,
@@ -133,7 +133,7 @@
    "pick_conf": 0.525,
    "pick_won": false,
    "model_won": false,
-   "gap": 1.63,
+   "gap": 1.65,
    "bet_cost": 0.5474370000000001,
    "bet_pnl": -0.5474370000000001,
    "parts": []
@@ -149,9 +149,9 @@
    "away_pts": 97,
    "margin": 18.0,
    "total": 212.0,
-   "model": "points rating",
-   "model_mu": 7.26,
-   "model_total": 228.4,
+   "model": "efficiency + players",
+   "model_mu": 7.94,
+   "model_total": 231.3,
    "kalshi_mu": 7.2,
    "kalshi_total": 227.7,
    "kalshi_p_home": 0.705,
@@ -160,7 +160,7 @@
    "pick_conf": 0.705,
    "pick_won": true,
    "model_won": true,
-   "gap": 0.06,
+   "gap": 0.74,
    "bet_cost": 0.724413,
    "bet_pnl": 0.275587,
    "parts": []
@@ -177,8 +177,8 @@
    "margin": 13.0,
    "total": 39.0,
    "model": "play-by-play",
-   "model_mu": 5.62,
-   "model_total": 45.7,
+   "model_mu": 5.35,
+   "model_total": 46.6,
    "kalshi_mu": 2.67,
    "kalshi_total": 43.1,
    "kalshi_p_home": 0.555,
@@ -187,29 +187,33 @@
    "pick_conf": 0.555,
    "pick_won": true,
    "model_won": true,
-   "gap": 2.95,
+   "gap": 2.68,
    "bet_cost": 0.5772480000000001,
    "bet_pnl": 0.4227519999999999,
    "parts": [
     {
      "label": "GB rushing against LA run defence",
-     "pts": 2.6
+     "pts": 2.57
     },
     {
      "label": "LA rushing against GB run defence",
-     "pts": 1.44
-    },
-    {
-     "label": "Home field",
-     "pts": 1.1
+     "pts": 1.57
     },
     {
      "label": "LA passing against GB pass defence",
-     "pts": 0.63
+     "pts": 1.15
+    },
+    {
+     "label": "Home field",
+     "pts": 1.01
+    },
+    {
+     "label": "GB passing against LA pass defence",
+     "pts": -0.8
     },
     {
      "label": "Play mix",
-     "pts": -0.14
+     "pts": -0.15
     }
    ]
   },
@@ -224,9 +228,9 @@
    "away_pts": 104,
    "margin": 12.0,
    "total": 220.0,
-   "model": "points rating",
-   "model_mu": 5.44,
-   "model_total": 222.3,
+   "model": "efficiency + players",
+   "model_mu": 6.03,
+   "model_total": 224.6,
    "kalshi_mu": 9.12,
    "kalshi_total": 222.8,
    "kalshi_p_home": 0.765,
@@ -235,7 +239,7 @@
    "pick_conf": 0.765,
    "pick_won": true,
    "model_won": true,
-   "gap": -3.69,
+   "gap": -3.09,
    "bet_cost": 0.782397,
    "bet_pnl": 0.217603,
    "parts": []
@@ -251,9 +255,9 @@
    "away_pts": 110,
    "margin": 19.0,
    "total": 239.0,
-   "model": "points rating",
-   "model_mu": 6.83,
-   "model_total": 223.4,
+   "model": "efficiency + players",
+   "model_mu": 7.18,
+   "model_total": 223.7,
    "kalshi_mu": 7.88,
    "kalshi_total": 215.2,
    "kalshi_p_home": 0.725,
@@ -262,7 +266,7 @@
    "pick_conf": 0.725,
    "pick_won": true,
    "model_won": true,
-   "gap": -1.04,
+   "gap": -0.69,
    "bet_cost": 0.7437969999999999,
    "bet_pnl": 0.25620300000000007,
    "parts": []
@@ -278,9 +282,9 @@
    "away_pts": 111,
    "margin": 5.0,
    "total": 227.0,
-   "model": "points rating",
-   "model_mu": -1.25,
-   "model_total": 223.2,
+   "model": "efficiency + players",
+   "model_mu": -2.33,
+   "model_total": 225.0,
    "kalshi_mu": -3.25,
    "kalshi_total": 224.9,
    "kalshi_p_home": 0.405,
@@ -289,7 +293,7 @@
    "pick_conf": 0.595,
    "pick_won": false,
    "model_won": false,
-   "gap": 2.0,
+   "gap": 0.92,
    "bet_cost": 0.6168,
    "bet_pnl": -0.6168,
    "parts": []
@@ -306,8 +310,8 @@
    "margin": -4.0,
    "total": 74.0,
    "model": "play-by-play",
-   "model_mu": 1.52,
-   "model_total": 50.8,
+   "model_mu": 2.22,
+   "model_total": 51.2,
    "kalshi_mu": -0.94,
    "kalshi_total": 55.6,
    "kalshi_p_home": 0.475,
@@ -316,29 +320,29 @@
    "pick_conf": 0.525,
    "pick_won": true,
    "model_won": false,
-   "gap": 2.46,
+   "gap": 3.16,
    "bet_cost": 0.5474370000000001,
    "bet_pnl": 0.45256299999999994,
    "parts": [
     {
-     "label": "CHI passing against DET pass defence",
-     "pts": -3.37
+     "label": "DET passing against CHI pass defence",
+     "pts": 3.61
     },
     {
-     "label": "DET passing against CHI pass defence",
-     "pts": 3.01
+     "label": "CHI passing against DET pass defence",
+     "pts": -3.29
     },
     {
      "label": "DET rushing against CHI run defence",
-     "pts": 1.21
+     "pts": 1.25
     },
     {
      "label": "Home field",
-     "pts": 1.12
+     "pts": 1.03
     },
     {
      "label": "CHI rushing against DET run defence",
-     "pts": -0.45
+     "pts": -0.38
     }
    ]
   },
@@ -354,8 +358,8 @@
    "margin": -1.0,
    "total": 77.0,
    "model": "play-by-play",
-   "model_mu": 6.09,
-   "model_total": 49.9,
+   "model_mu": 8.92,
+   "model_total": 49.0,
    "kalshi_mu": 8.75,
    "kalshi_total": 48.2,
    "kalshi_p_home": 0.795,
@@ -364,33 +368,33 @@
    "pick_conf": 0.795,
    "pick_won": false,
    "model_won": false,
-   "gap": -2.66,
+   "gap": 0.17,
    "bet_cost": 0.8112,
    "bet_pnl": -0.8112,
    "parts": [
     {
      "label": "DAL passing against PHI pass defence",
-     "pts": 3.74
-    },
-    {
-     "label": "DAL rushing against PHI run defence",
-     "pts": 1.85
-    },
-    {
-     "label": "PHI rushing against DAL run defence",
-     "pts": -1.53
+     "pts": 4.21
     },
     {
      "label": "PHI quarterback change: J.Milton starting, where the passing rating was earned mostly by J.Hurts",
-     "pts": 1.34
+     "pts": 2.4
+    },
+    {
+     "label": "DAL rushing against PHI run defence",
+     "pts": 2.04
+    },
+    {
+     "label": "PHI rushing against DAL run defence",
+     "pts": -1.21
     },
     {
      "label": "Home field",
-     "pts": 1.16
+     "pts": 1.08
     },
     {
      "label": "PHI passing against DAL pass defence",
-     "pts": -0.47
+     "pts": 0.4
     }
    ]
   },
@@ -433,8 +437,8 @@
    "margin": 3.0,
    "total": 23.0,
    "model": "play-by-play",
-   "model_mu": 0.82,
-   "model_total": 49.2,
+   "model_mu": 0.98,
+   "model_total": 50.3,
    "kalshi_mu": 2.95,
    "kalshi_total": 45.9,
    "kalshi_p_home": 0.605,
@@ -443,33 +447,33 @@
    "pick_conf": 0.605,
    "pick_won": true,
    "model_won": true,
-   "gap": -2.13,
+   "gap": -1.97,
    "bet_cost": 0.626653,
    "bet_pnl": 0.373347,
    "parts": [
     {
      "label": "BUF passing against KC pass defence",
-     "pts": 1.79
-    },
-    {
-     "label": "KC rushing against BUF run defence",
-     "pts": -1.72
-    },
-    {
-     "label": "Home field",
-     "pts": 1.12
+     "pts": 2.4
     },
     {
      "label": "KC passing against BUF pass defence",
-     "pts": -1.02
+     "pts": -1.88
+    },
+    {
+     "label": "KC rushing against BUF run defence",
+     "pts": -1.62
     },
     {
      "label": "BUF rushing against KC run defence",
-     "pts": 0.87
+     "pts": 1.27
+    },
+    {
+     "label": "Home field",
+     "pts": 1.04
     },
     {
      "label": "Play mix",
-     "pts": -0.22
+     "pts": -0.24
     }
    ]
   },
@@ -647,8 +651,8 @@
    "margin": 22.0,
    "total": 32.0,
    "model": "play-by-play",
-   "model_mu": -2.9,
-   "model_total": 44.5,
+   "model_mu": -2.75,
+   "model_total": 44.9,
    "kalshi_mu": -4.67,
    "kalshi_total": 36.8,
    "kalshi_p_home": 0.325,
@@ -657,33 +661,33 @@
    "pick_conf": 0.675,
    "pick_won": false,
    "model_won": false,
-   "gap": 1.77,
+   "gap": 1.92,
    "bet_cost": 0.704973,
    "bet_pnl": -0.704973,
    "parts": [
     {
      "label": "PIT passing against DEN pass defence",
-     "pts": -4.96
+     "pts": -5.0
     },
     {
      "label": "PIT rushing against DEN run defence",
-     "pts": 1.46
+     "pts": 1.62
     },
     {
      "label": "Home field",
-     "pts": 1.11
+     "pts": 1.0
     },
     {
      "label": "DEN passing against PIT pass defence",
-     "pts": -0.81
-    },
-    {
-     "label": "Play mix",
-     "pts": 0.16
+     "pts": -0.76
     },
     {
      "label": "PIT quarterback change: M.Rudolph starting, where the passing rating was earned mostly by A.Rodgers",
-     "pts": 0.13
+     "pts": 0.36
+    },
+    {
+     "label": "Play mix",
+     "pts": 0.18
     }
    ]
   },
@@ -779,9 +783,9 @@
    "away_pts": 108,
    "margin": -3.0,
    "total": 213.0,
-   "model": "points rating",
-   "model_mu": 5.24,
-   "model_total": 224.6,
+   "model": "efficiency + players",
+   "model_mu": 3.23,
+   "model_total": 226.1,
    "kalshi_mu": 2.6,
    "kalshi_total": 221.9,
    "kalshi_p_home": 0.585,
@@ -790,7 +794,7 @@
    "pick_conf": 0.585,
    "pick_won": false,
    "model_won": false,
-   "gap": 2.64,
+   "gap": 0.63,
    "bet_cost": 0.606933,
    "bet_pnl": -0.606933,
    "parts": []
@@ -806,9 +810,9 @@
    "away_pts": 100,
    "margin": 24.0,
    "total": 224.0,
-   "model": "points rating",
-   "model_mu": 8.55,
-   "model_total": 219.6,
+   "model": "efficiency + players",
+   "model_mu": 9.44,
+   "model_total": 223.4,
    "kalshi_mu": 9.4,
    "kalshi_total": 218.8,
    "kalshi_p_home": 0.765,
@@ -817,7 +821,7 @@
    "pick_conf": 0.765,
    "pick_won": true,
    "model_won": true,
-   "gap": -0.85,
+   "gap": 0.04,
    "bet_cost": 0.782397,
    "bet_pnl": 0.217603,
    "parts": []
@@ -833,9 +837,9 @@
    "away_pts": 98,
    "margin": 15.0,
    "total": 211.0,
-   "model": "points rating",
-   "model_mu": 14.38,
-   "model_total": 221.3,
+   "model": "efficiency + players",
+   "model_mu": 11.6,
+   "model_total": 223.0,
    "kalshi_mu": 9.88,
    "kalshi_total": 218.8,
    "kalshi_p_home": 0.785,
@@ -844,7 +848,7 @@
    "pick_conf": 0.785,
    "pick_won": true,
    "model_won": true,
-   "gap": 4.5,
+   "gap": 1.73,
    "bet_cost": 0.801613,
    "bet_pnl": 0.19838699999999998,
    "parts": []
@@ -860,9 +864,9 @@
    "away_pts": 111,
    "margin": -24.0,
    "total": 198.0,
-   "model": "points rating",
-   "model_mu": -2.21,
-   "model_total": 227.5,
+   "model": "efficiency + players",
+   "model_mu": -3.46,
+   "model_total": 230.1,
    "kalshi_mu": -3.38,
    "kalshi_total": 229.0,
    "kalshi_p_home": 0.395,
@@ -871,7 +875,7 @@
    "pick_conf": 0.605,
    "pick_won": true,
    "model_won": true,
-   "gap": 1.17,
+   "gap": -0.09,
    "bet_cost": 0.626653,
    "bet_pnl": 0.373347,
    "parts": []
@@ -941,9 +945,9 @@
    "away_pts": 87,
    "margin": -1.0,
    "total": 173.0,
-   "model": "points rating",
-   "model_mu": 5.52,
-   "model_total": 219.4,
+   "model": "efficiency + players",
+   "model_mu": 5.71,
+   "model_total": 221.2,
    "kalshi_mu": 8.88,
    "kalshi_total": 224.9,
    "kalshi_p_home": 0.765,
@@ -952,7 +956,7 @@
    "pick_conf": 0.765,
    "pick_won": false,
    "model_won": false,
-   "gap": -3.35,
+   "gap": -3.17,
    "bet_cost": 0.782397,
    "bet_pnl": -0.782397,
    "parts": []
@@ -968,9 +972,9 @@
    "away_pts": 114,
    "margin": -5.0,
    "total": 223.0,
-   "model": "points rating",
-   "model_mu": 5.32,
-   "model_total": 224.9,
+   "model": "efficiency + players",
+   "model_mu": 3.76,
+   "model_total": 227.7,
    "kalshi_mu": 2.88,
    "kalshi_total": 220.1,
    "kalshi_p_home": 0.585,
@@ -979,7 +983,7 @@
    "pick_conf": 0.585,
    "pick_won": false,
    "model_won": false,
-   "gap": 2.45,
+   "gap": 0.89,
    "bet_cost": 0.606933,
    "bet_pnl": -0.606933,
    "parts": []
@@ -995,9 +999,9 @@
    "away_pts": 113,
    "margin": -4.0,
    "total": 222.0,
-   "model": "points rating",
-   "model_mu": 3.63,
-   "model_total": 222.7,
+   "model": "efficiency + players",
+   "model_mu": 3.88,
+   "model_total": 225.8,
    "kalshi_mu": 2.88,
    "kalshi_total": 226.1,
    "kalshi_p_home": 0.575,
@@ -1006,7 +1010,7 @@
    "pick_conf": 0.575,
    "pick_won": false,
    "model_won": false,
-   "gap": 0.76,
+   "gap": 1.01,
    "bet_cost": 0.5970519999999999,
    "bet_pnl": -0.5970519999999999,
    "parts": []
@@ -1049,9 +1053,9 @@
    "away_pts": 120,
    "margin": -13.0,
    "total": 227.0,
-   "model": "points rating",
-   "model_mu": -5.87,
-   "model_total": 231.2,
+   "model": "efficiency + players",
+   "model_mu": -9.49,
+   "model_total": 232.1,
    "kalshi_mu": -9.62,
    "kalshi_total": 232.3,
    "kalshi_p_home": 0.215,
@@ -1060,7 +1064,7 @@
    "pick_conf": 0.785,
    "pick_won": true,
    "model_won": true,
-   "gap": 3.76,
+   "gap": 0.13,
    "bet_cost": 0.801613,
    "bet_pnl": 0.19838699999999998,
    "parts": []
@@ -1076,9 +1080,9 @@
    "away_pts": 94,
    "margin": 22.0,
    "total": 210.0,
-   "model": "points rating",
-   "model_mu": 9.54,
-   "model_total": 220.6,
+   "model": "efficiency + players",
+   "model_mu": 8.78,
+   "model_total": 223.6,
    "kalshi_mu": 7.67,
    "kalshi_total": 217.3,
    "kalshi_p_home": 0.725,
@@ -1087,7 +1091,7 @@
    "pick_conf": 0.725,
    "pick_won": true,
    "model_won": true,
-   "gap": 1.88,
+   "gap": 1.11,
    "bet_cost": 0.7437969999999999,
    "bet_pnl": 0.25620300000000007,
    "parts": []
@@ -1103,9 +1107,9 @@
    "away_pts": 96,
    "margin": 3.0,
    "total": 195.0,
-   "model": "points rating",
-   "model_mu": 6.4,
-   "model_total": 223.2,
+   "model": "efficiency + players",
+   "model_mu": 5.37,
+   "model_total": 226.7,
    "kalshi_mu": 6.06,
    "kalshi_total": 226.3,
    "kalshi_p_home": 0.655,
@@ -1114,7 +1118,7 @@
    "pick_conf": 0.655,
    "pick_won": true,
    "model_won": true,
-   "gap": 0.35,
+   "gap": -0.68,
    "bet_cost": 0.675708,
    "bet_pnl": 0.324292,
    "parts": []
@@ -1130,9 +1134,9 @@
    "away_pts": 105,
    "margin": -1.0,
    "total": 209.0,
-   "model": "points rating",
-   "model_mu": 2.66,
-   "model_total": 228.8,
+   "model": "efficiency + players",
+   "model_mu": -0.28,
+   "model_total": 232.8,
    "kalshi_mu": 2.38,
    "kalshi_total": 230.2,
    "kalshi_p_home": 0.555,
@@ -1140,8 +1144,8 @@
    "pick_mu": 2.38,
    "pick_conf": 0.555,
    "pick_won": false,
-   "model_won": false,
-   "gap": 0.28,
+   "model_won": true,
+   "gap": -2.66,
    "bet_cost": 0.5772480000000001,
    "bet_pnl": -0.5772480000000001,
    "parts": []
@@ -2264,14 +2268,14 @@
    "away_pts": 116,
    "margin": -25.0,
    "total": 207.0,
-   "model": "points rating",
-   "model_mu": -0.63,
-   "model_total": 223.3,
+   "model": "efficiency + players",
+   "model_mu": -2.68,
+   "model_total": 226.0,
    "kalshi_mu": null,
    "kalshi_total": null,
    "kalshi_p_home": 0.395,
    "pick": "ORL",
-   "pick_mu": -0.63,
+   "pick_mu": -2.68,
    "pick_conf": 0.605,
    "pick_won": true,
    "model_won": true,
@@ -2291,9 +2295,9 @@
    "away_pts": 118,
    "margin": -2.0,
    "total": 234.0,
-   "model": "points rating",
-   "model_mu": 7.35,
-   "model_total": 213.8,
+   "model": "efficiency + players",
+   "model_mu": 4.59,
+   "model_total": 215.9,
    "kalshi_mu": 7.12,
    "kalshi_total": 212.6,
    "kalshi_p_home": 0.705,
@@ -2302,7 +2306,7 @@
    "pick_conf": 0.705,
    "pick_won": false,
    "model_won": false,
-   "gap": 0.23,
+   "gap": -2.53,
    "bet_cost": 0.724413,
    "bet_pnl": -0.724413,
    "parts": []
@@ -2453,9 +2457,9 @@
    "away_pts": 107,
    "margin": 1.0,
    "total": 215.0,
-   "model": "points rating",
-   "model_mu": 2.6,
-   "model_total": 231.4,
+   "model": "efficiency + players",
+   "model_mu": -0.03,
+   "model_total": 236.5,
    "kalshi_mu": -1.58,
    "kalshi_total": 231.1,
    "kalshi_p_home": 0.46499999999999997,
@@ -2463,8 +2467,8 @@
    "pick_mu": -1.58,
    "pick_conf": 0.535,
    "pick_won": false,
-   "model_won": true,
-   "gap": 4.18,
+   "model_won": false,
+   "gap": 1.55,
    "bet_cost": 0.557388,
    "bet_pnl": -0.557388,
    "parts": []
@@ -2480,9 +2484,9 @@
    "away_pts": 111,
    "margin": 8.0,
    "total": 230.0,
-   "model": "points rating",
-   "model_mu": -10.22,
-   "model_total": 220.4,
+   "model": "efficiency + players",
+   "model_mu": -12.86,
+   "model_total": 223.2,
    "kalshi_mu": -13.12,
    "kalshi_total": 222.5,
    "kalshi_p_home": 0.155,
@@ -2491,7 +2495,7 @@
    "pick_conf": 0.845,
    "pick_won": false,
    "model_won": false,
-   "gap": 2.9,
+   "gap": 0.26,
    "bet_cost": 0.8589249999999999,
    "bet_pnl": -0.8589249999999999,
    "parts": []
@@ -2507,9 +2511,9 @@
    "away_pts": 93,
    "margin": 38.0,
    "total": 224.0,
-   "model": "points rating",
-   "model_mu": 5.4,
-   "model_total": 221.8,
+   "model": "efficiency + players",
+   "model_mu": 7.43,
+   "model_total": 225.4,
    "kalshi_mu": 13.38,
    "kalshi_total": 220.2,
    "kalshi_p_home": 0.825,
@@ -2518,7 +2522,7 @@
    "pick_conf": 0.825,
    "pick_won": true,
    "model_won": true,
-   "gap": -7.97,
+   "gap": -5.94,
    "bet_cost": 0.839877,
    "bet_pnl": 0.16012300000000002,
    "parts": []
@@ -2670,7 +2674,7 @@
    "margin": 14.0,
    "total": 42.0,
    "model": "play-by-play",
-   "model_mu": 6.66,
+   "model_mu": 4.89,
    "model_total": 39.2,
    "kalshi_mu": 6.75,
    "kalshi_total": 41.6,
@@ -2680,33 +2684,33 @@
    "pick_conf": 0.735,
    "pick_won": true,
    "model_won": true,
-   "gap": -0.09,
+   "gap": -1.86,
    "bet_cost": 0.753468,
    "bet_pnl": 0.24653199999999997,
    "parts": [
     {
      "label": "ATL passing against MIN pass defence",
-     "pts": 6.9
+     "pts": 6.53
     },
     {
      "label": "MIN passing against ATL pass defence",
-     "pts": -2.87
-    },
-    {
-     "label": "MIN quarterback change: K.Cousins starting, where the passing rating was earned mostly by K.Murray",
-     "pts": 1.72
+     "pts": -3.31
     },
     {
      "label": "MIN rushing against ATL run defence",
-     "pts": -1.39
+     "pts": -1.48
+    },
+    {
+     "label": "MIN quarterback change: K.Cousins starting, where the passing rating was earned mostly by K.Murray",
+     "pts": 1.28
     },
     {
      "label": "Home field",
-     "pts": 1.24
+     "pts": 1.14
     },
     {
      "label": "ATL rushing against MIN run defence",
-     "pts": 0.94
+     "pts": 0.6
     }
    ]
   },
@@ -2722,8 +2726,8 @@
    "margin": 3.0,
    "total": 49.0,
    "model": "play-by-play",
-   "model_mu": 7.19,
-   "model_total": 45.0,
+   "model_mu": 7.27,
+   "model_total": 45.1,
    "kalshi_mu": 6.58,
    "kalshi_total": 47.2,
    "kalshi_p_home": 0.735,
@@ -2732,33 +2736,33 @@
    "pick_conf": 0.735,
    "pick_won": true,
    "model_won": true,
-   "gap": 0.61,
+   "gap": 0.69,
    "bet_cost": 0.753468,
    "bet_pnl": 0.24653199999999997,
    "parts": [
     {
      "label": "HOU passing against BAL pass defence",
-     "pts": 3.07
+     "pts": 3.26
     },
     {
      "label": "BAL passing against HOU pass defence",
-     "pts": 2.34
-    },
-    {
-     "label": "Home field",
-     "pts": 1.24
+     "pts": 2.22
     },
     {
      "label": "BAL quarterback change: J.Brissett starting, where the passing rating was earned mostly by L.Jackson",
+     "pts": 1.4
+    },
+    {
+     "label": "Home field",
      "pts": 1.14
     },
     {
      "label": "HOU rushing against BAL run defence",
-     "pts": -0.82
+     "pts": -0.87
     },
     {
-     "label": "BAL rushing against HOU run defence",
-     "pts": 0.12
+     "label": "Play mix",
+     "pts": 0.11
     }
    ]
   },
@@ -2774,8 +2778,8 @@
    "margin": -3.0,
    "total": 29.0,
    "model": "play-by-play",
-   "model_mu": 5.5,
-   "model_total": 42.9,
+   "model_mu": 4.75,
+   "model_total": 42.4,
    "kalshi_mu": 4.67,
    "kalshi_total": 38.9,
    "kalshi_p_home": 0.675,
@@ -2784,33 +2788,33 @@
    "pick_conf": 0.675,
    "pick_won": false,
    "model_won": false,
-   "gap": 0.84,
+   "gap": 0.08,
    "bet_cost": 0.6952320000000001,
    "bet_pnl": -0.6952320000000001,
    "parts": [
     {
      "label": "LV quarterback change: F.Mendoza starting, where the passing rating was earned mostly by K.Cousins",
-     "pts": 2.0
+     "pts": 2.03
     },
     {
      "label": "LV rushing against CLE run defence",
-     "pts": 1.41
+     "pts": 1.62
     },
     {
      "label": "Home field",
-     "pts": 1.29
+     "pts": 1.2
     },
     {
      "label": "LV passing against CLE pass defence",
-     "pts": 1.13
+     "pts": 1.05
     },
     {
      "label": "CLE rushing against LV run defence",
-     "pts": -0.74
+     "pts": -0.9
     },
     {
      "label": "CLE passing against LV pass defence",
-     "pts": 0.39
+     "pts": -0.29
     }
    ]
   },
@@ -2826,8 +2830,8 @@
    "margin": 10.0,
    "total": 28.0,
    "model": "play-by-play",
-   "model_mu": 9.32,
-   "model_total": 50.2,
+   "model_mu": 10.17,
+   "model_total": 50.3,
    "kalshi_mu": 9.62,
    "kalshi_total": 48.3,
    "kalshi_p_home": 0.835,
@@ -2836,29 +2840,33 @@
    "pick_conf": 0.835,
    "pick_won": true,
    "model_won": true,
-   "gap": -0.31,
+   "gap": 0.55,
    "bet_cost": 0.8494079999999999,
    "bet_pnl": 0.15059200000000006,
    "parts": [
     {
      "label": "CIN passing against NO pass defence",
-     "pts": 6.64
+     "pts": 7.18
     },
     {
      "label": "Home field",
-     "pts": 1.32
+     "pts": 1.24
     },
     {
      "label": "NO rushing against CIN run defence",
-     "pts": 0.84
+     "pts": 1.07
     },
     {
      "label": "CIN rushing against NO run defence",
-     "pts": 0.48
+     "pts": 0.42
+    },
+    {
+     "label": "NO passing against CIN pass defence",
+     "pts": 0.19
     },
     {
      "label": "Play mix",
-     "pts": 0.07
+     "pts": 0.08
     }
    ]
   },
@@ -2874,8 +2882,8 @@
    "margin": -4.0,
    "total": 64.0,
    "model": "play-by-play",
-   "model_mu": -3.17,
-   "model_total": 43.8,
+   "model_mu": -5.14,
+   "model_total": 41.7,
    "kalshi_mu": -5.07,
    "kalshi_total": 41.9,
    "kalshi_p_home": 0.295,
@@ -2884,25 +2892,21 @@
    "pick_conf": 0.705,
    "pick_won": true,
    "model_won": true,
-   "gap": 1.91,
+   "gap": -0.07,
    "bet_cost": 0.724413,
    "bet_pnl": 0.275587,
    "parts": [
     {
      "label": "IND passing against NYG pass defence",
-     "pts": -7.11
-    },
-    {
-     "label": "IND quarterback change: A.Richardson starting, where the passing rating was earned mostly by D.Jones",
-     "pts": 2.18
+     "pts": -7.55
     },
     {
      "label": "Home field",
-     "pts": 1.25
+     "pts": 1.15
     },
     {
      "label": "IND rushing against NYG run defence",
-     "pts": 1.12
+     "pts": 1.06
     },
     {
      "label": "NYG passing against IND pass defence",
@@ -2910,7 +2914,11 @@
     },
     {
      "label": "NYG quarterback change: J.McCarthy starting, where the passing rating was earned mostly by J.Winston",
-     "pts": -0.3
+     "pts": 0.48
+    },
+    {
+     "label": "NYG rushing against IND run defence",
+     "pts": 0.32
     }
    ]
   },
@@ -2926,8 +2934,8 @@
    "margin": -11.0,
    "total": 35.0,
    "model": "play-by-play",
-   "model_mu": -1.1,
-   "model_total": 45.4,
+   "model_mu": -2.05,
+   "model_total": 44.6,
    "kalshi_mu": -5.62,
    "kalshi_total": 39.9,
    "kalshi_p_home": 0.315,
@@ -2936,33 +2944,33 @@
    "pick_conf": 0.685,
    "pick_won": true,
    "model_won": true,
-   "gap": 4.52,
+   "gap": 3.58,
    "bet_cost": 0.704973,
    "bet_pnl": 0.29502700000000004,
    "parts": [
     {
      "label": "MIA quarterback change: K.McCord starting, where the passing rating was earned mostly by M.Willis",
-     "pts": -2.54
+     "pts": -2.68
     },
     {
      "label": "NYJ passing against MIA pass defence",
-     "pts": -1.53
+     "pts": -1.24
     },
     {
      "label": "Home field",
-     "pts": 1.24
+     "pts": 1.14
     },
     {
      "label": "NYJ rushing against MIA run defence",
      "pts": 0.75
     },
     {
-     "label": "MIA passing against NYJ pass defence",
-     "pts": 0.55
+     "label": "MIA rushing against NYJ run defence",
+     "pts": 0.24
     },
     {
-     "label": "MIA rushing against NYJ run defence",
-     "pts": 0.49
+     "label": "MIA passing against NYJ pass defence",
+     "pts": -0.19
     }
    ]
   },
@@ -2978,7 +2986,7 @@
    "margin": 17.0,
    "total": 57.0,
    "model": "play-by-play",
-   "model_mu": 15.92,
+   "model_mu": 15.18,
    "model_total": 46.3,
    "kalshi_mu": 13.86,
    "kalshi_total": 48.1,
@@ -2988,33 +2996,33 @@
    "pick_conf": 0.885,
    "pick_won": true,
    "model_won": true,
-   "gap": 2.05,
+   "gap": 1.32,
    "bet_cost": 0.896853,
    "bet_pnl": 0.10314699999999999,
    "parts": [
     {
      "label": "JAX passing against TEN pass defence",
-     "pts": 8.07
+     "pts": 7.74
     },
     {
      "label": "TEN passing against JAX pass defence",
-     "pts": 6.31
+     "pts": 6.28
     },
     {
      "label": "Home field",
-     "pts": 1.25
+     "pts": 1.16
     },
     {
      "label": "TEN rushing against JAX run defence",
-     "pts": 0.79
+     "pts": 0.57
     },
     {
      "label": "JAX rushing against TEN run defence",
-     "pts": -0.34
+     "pts": -0.39
     },
     {
      "label": "Play mix",
-     "pts": -0.16
+     "pts": -0.18
     }
    ]
   },
@@ -3029,17 +3037,17 @@
    "away_pts": 124,
    "margin": -5.0,
    "total": 243.0,
-   "model": "points rating",
-   "model_mu": -1.16,
-   "model_total": 233.7,
+   "model": "efficiency + players",
+   "model_mu": 0.52,
+   "model_total": 240.5,
    "kalshi_mu": null,
    "kalshi_total": null,
    "kalshi_p_home": 0.505,
    "pick": "CLE",
-   "pick_mu": -1.16,
+   "pick_mu": 0.52,
    "pick_conf": 0.505,
    "pick_won": false,
-   "model_won": true,
+   "model_won": false,
    "gap": null,
    "bet_cost": 0.527493,
    "bet_pnl": -0.527493,
@@ -3056,9 +3064,9 @@
    "away_pts": 105,
    "margin": 21.0,
    "total": 231.0,
-   "model": "points rating",
-   "model_mu": 3.7,
-   "model_total": 212.1,
+   "model": "efficiency + players",
+   "model_mu": 5.77,
+   "model_total": 213.1,
    "kalshi_mu": 5.3,
    "kalshi_total": 184.5,
    "kalshi_p_home": 0.625,
@@ -3067,7 +3075,7 @@
    "pick_conf": 0.625,
    "pick_won": true,
    "model_won": true,
-   "gap": -1.6,
+   "gap": 0.47,
    "bet_cost": 0.646317,
    "bet_pnl": 0.35368299999999997,
    "parts": []
@@ -3083,17 +3091,17 @@
    "away_pts": 103,
    "margin": -8.0,
    "total": 198.0,
-   "model": "points rating",
-   "model_mu": 1.83,
-   "model_total": 226.4,
+   "model": "efficiency + players",
+   "model_mu": -1.79,
+   "model_total": 230.8,
    "kalshi_mu": null,
    "kalshi_total": null,
    "kalshi_p_home": 0.415,
    "pick": "LAL",
-   "pick_mu": 1.83,
+   "pick_mu": -1.79,
    "pick_conf": 0.585,
    "pick_won": true,
-   "model_won": false,
+   "model_won": true,
    "gap": null,
    "bet_cost": 0.626653,
    "bet_pnl": 0.373347,
@@ -3111,8 +3119,8 @@
    "margin": -25.0,
    "total": 45.0,
    "model": "play-by-play",
-   "model_mu": -3.19,
-   "model_total": 45.8,
+   "model_mu": -7.05,
+   "model_total": 43.7,
    "kalshi_mu": -2.89,
    "kalshi_total": 35.1,
    "kalshi_p_home": 0.405,
@@ -3121,33 +3129,33 @@
    "pick_conf": 0.595,
    "pick_won": true,
    "model_won": true,
-   "gap": -0.3,
+   "gap": -4.16,
    "bet_cost": 0.6168,
    "bet_pnl": 0.3832,
    "parts": [
     {
      "label": "LAC passing against NE pass defence",
-     "pts": -3.19
+     "pts": -3.76
     },
     {
      "label": "NE passing against LAC pass defence",
-     "pts": -2.77
-    },
-    {
-     "label": "LAC quarterback change: D.Uiagalelei starting, where the passing rating was earned mostly by J.Herbert",
-     "pts": 2.1
-    },
-    {
-     "label": "Home field",
-     "pts": 1.25
+     "pts": -3.0
     },
     {
      "label": "LAC rushing against NE run defence",
-     "pts": -1.21
+     "pts": -1.26
+    },
+    {
+     "label": "Home field",
+     "pts": 1.16
+    },
+    {
+     "label": "LAC quarterback change: D.Uiagalelei starting, where the passing rating was earned mostly by J.Herbert",
+     "pts": -0.87
     },
     {
      "label": "NE rushing against LAC run defence",
-     "pts": 0.69
+     "pts": 0.76
     }
    ]
   },
@@ -3163,8 +3171,8 @@
    "margin": 3.0,
    "total": 37.0,
    "model": "play-by-play",
-   "model_mu": -0.47,
-   "model_total": 43.3,
+   "model_mu": -0.37,
+   "model_total": 44.5,
    "kalshi_mu": -0.94,
    "kalshi_total": 41.9,
    "kalshi_p_home": 0.475,
@@ -3173,33 +3181,33 @@
    "pick_conf": 0.525,
    "pick_won": false,
    "model_won": false,
-   "gap": 0.47,
+   "gap": 0.57,
    "bet_cost": 0.5474370000000001,
    "bet_pnl": -0.5474370000000001,
    "parts": [
     {
      "label": "SF quarterback change: M.Jones starting, where the passing rating was earned mostly by B.Purdy",
-     "pts": -5.63
+     "pts": -6.08
     },
     {
      "label": "SF passing against SEA pass defence",
-     "pts": 2.86
+     "pts": 4.04
     },
     {
      "label": "SEA rushing against SF run defence",
-     "pts": 1.52
-    },
-    {
-     "label": "Home field",
-     "pts": 1.22
+     "pts": 1.69
     },
     {
      "label": "SEA passing against SF pass defence",
-     "pts": -0.44
+     "pts": -1.43
     },
     {
-     "label": "Play mix",
-     "pts": 0.08
+     "label": "Home field",
+     "pts": 1.12
+    },
+    {
+     "label": "SF rushing against SEA run defence",
+     "pts": 0.22
     }
    ]
   },
@@ -3215,8 +3223,8 @@
    "margin": -10.0,
    "total": 44.0,
    "model": "play-by-play",
-   "model_mu": -4.01,
-   "model_total": 48.6,
+   "model_mu": -4.69,
+   "model_total": 47.9,
    "kalshi_mu": -6.57,
    "kalshi_total": 41.8,
    "kalshi_p_home": 0.255,
@@ -3225,33 +3233,33 @@
    "pick_conf": 0.745,
    "pick_won": true,
    "model_won": true,
-   "gap": 2.56,
+   "gap": 1.89,
    "bet_cost": 0.763125,
    "bet_pnl": 0.23687499999999995,
    "parts": [
     {
      "label": "WAS passing against ARI pass defence",
-     "pts": -5.04
-    },
-    {
-     "label": "Home field",
-     "pts": 1.29
+     "pts": -4.69
     },
     {
      "label": "ARI passing against WAS pass defence",
-     "pts": -0.95
+     "pts": -1.56
+    },
+    {
+     "label": "Home field",
+     "pts": 1.2
     },
     {
      "label": "WAS rushing against ARI run defence",
-     "pts": 0.36
+     "pts": 0.29
+    },
+    {
+     "label": "ARI quarterback change: J.Johnson starting, where the passing rating was earned mostly by J.Brissett",
+     "pts": -0.2
     },
     {
      "label": "ARI rushing against WAS run defence",
-     "pts": 0.17
-    },
-    {
-     "label": "Play mix",
-     "pts": 0.11
+     "pts": 0.14
     }
    ]
   },
@@ -3266,14 +3274,14 @@
    "away_pts": 105,
    "margin": 7.0,
    "total": 217.0,
-   "model": "points rating",
-   "model_mu": -5.06,
-   "model_total": 222.4,
+   "model": "efficiency + players",
+   "model_mu": -4.15,
+   "model_total": 225.4,
    "kalshi_mu": null,
    "kalshi_total": null,
    "kalshi_p_home": 0.335,
    "pick": "PHX",
-   "pick_mu": -5.06,
+   "pick_mu": -4.15,
    "pick_conf": 0.665,
    "pick_won": false,
    "model_won": false,
@@ -3293,14 +3301,14 @@
    "away_pts": 132,
    "margin": -24.0,
    "total": 240.0,
-   "model": "points rating",
-   "model_mu": 4.17,
-   "model_total": 216.8,
+   "model": "efficiency + players",
+   "model_mu": 5.24,
+   "model_total": 218.1,
    "kalshi_mu": null,
    "kalshi_total": null,
    "kalshi_p_home": 0.665,
    "pick": "NYK",
-   "pick_mu": 4.17,
+   "pick_mu": 5.24,
    "pick_conf": 0.665,
    "pick_won": false,
    "model_won": false,
@@ -3320,14 +3328,14 @@
    "away_pts": 105,
    "margin": 13.0,
    "total": 223.0,
-   "model": "points rating",
-   "model_mu": -1.03,
-   "model_total": 225.3,
+   "model": "efficiency + players",
+   "model_mu": -3.72,
+   "model_total": 228.5,
    "kalshi_mu": null,
    "kalshi_total": null,
    "kalshi_p_home": 0.385,
    "pick": "DEN",
-   "pick_mu": -1.03,
+   "pick_mu": -3.72,
    "pick_conf": 0.615,
    "pick_won": false,
    "model_won": false,
@@ -3347,14 +3355,14 @@
    "away_pts": 109,
    "margin": 3.0,
    "total": 221.0,
-   "model": "points rating",
-   "model_mu": 13.23,
-   "model_total": 226.7,
+   "model": "efficiency + players",
+   "model_mu": 12.72,
+   "model_total": 231.7,
    "kalshi_mu": null,
    "kalshi_total": null,
    "kalshi_p_home": 0.8200000000000001,
    "pick": "POR",
-   "pick_mu": 13.23,
+   "pick_mu": 12.72,
    "pick_conf": 0.82,
    "pick_won": true,
    "model_won": true,
@@ -3374,14 +3382,14 @@
    "away_pts": 108,
    "margin": -7.0,
    "total": 209.0,
-   "model": "points rating",
-   "model_mu": 8.31,
-   "model_total": 216.6,
+   "model": "efficiency + players",
+   "model_mu": 5.05,
+   "model_total": 218.6,
    "kalshi_mu": null,
    "kalshi_total": null,
    "kalshi_p_home": 0.665,
    "pick": "DET",
-   "pick_mu": 8.31,
+   "pick_mu": 5.05,
    "pick_conf": 0.665,
    "pick_won": false,
    "model_won": false,
@@ -3401,9 +3409,9 @@
    "away_pts": 103,
    "margin": 2.0,
    "total": 208.0,
-   "model": "points rating",
-   "model_mu": 2.97,
-   "model_total": 219.2,
+   "model": "efficiency + players",
+   "model_mu": 3.81,
+   "model_total": 221.9,
    "kalshi_mu": 3.06,
    "kalshi_total": 216.1,
    "kalshi_p_home": 0.585,
@@ -3412,7 +3420,7 @@
    "pick_conf": 0.585,
    "pick_won": true,
    "model_won": true,
-   "gap": -0.09,
+   "gap": 0.76,
    "bet_cost": 0.606933,
    "bet_pnl": 0.39306700000000006,
    "parts": []
@@ -3428,9 +3436,9 @@
    "away_pts": 116,
    "margin": -18.0,
    "total": 214.0,
-   "model": "points rating",
-   "model_mu": -13.55,
-   "model_total": 221.3,
+   "model": "efficiency + players",
+   "model_mu": -12.69,
+   "model_total": 224.1,
    "kalshi_mu": -9.62,
    "kalshi_total": 220.5,
    "kalshi_p_home": 0.245,
@@ -3439,7 +3447,7 @@
    "pick_conf": 0.755,
    "pick_won": true,
    "model_won": true,
-   "gap": -3.92,
+   "gap": -3.06,
    "bet_cost": 0.782397,
    "bet_pnl": 0.217603,
    "parts": []
@@ -3456,8 +3464,8 @@
    "margin": -18.0,
    "total": 58.0,
    "model": "play-by-play",
-   "model_mu": 3.14,
-   "model_total": 43.0,
+   "model_mu": 2.77,
+   "model_total": 43.6,
    "kalshi_mu": 3.35,
    "kalshi_total": 43.6,
    "kalshi_p_home": 0.635,
@@ -3466,33 +3474,33 @@
    "pick_conf": 0.635,
    "pick_won": false,
    "model_won": false,
-   "gap": -0.21,
+   "gap": -0.58,
    "bet_cost": 0.656128,
    "bet_pnl": -0.656128,
    "parts": [
     {
      "label": "CAR passing against TB pass defence",
-     "pts": 2.68
+     "pts": 2.33
     },
     {
      "label": "TB passing against CAR pass defence",
-     "pts": -1.82
+     "pts": -1.46
     },
     {
      "label": "Home field",
-     "pts": 1.0
-    },
-    {
-     "label": "TB rushing against CAR run defence",
      "pts": 0.91
     },
     {
+     "label": "TB rushing against CAR run defence",
+     "pts": 0.85
+    },
+    {
      "label": "CAR rushing against TB run defence",
-     "pts": 0.6
+     "pts": 0.39
     },
     {
      "label": "Play mix",
-     "pts": -0.23
+     "pts": -0.26
     }
    ]
   }
@@ -3503,25 +3511,25 @@
    "pick_w": 11,
    "pick_n": 16,
    "model_w": 10,
-   "model_miss": 8.25,
-   "model_total_miss": 12.912500000000001,
+   "model_miss": 8.198125000000001,
+   "model_total_miss": 13.16875,
    "avg_conf": 0.681875,
    "kalshi_n": 16,
    "kalshi_miss": 8.0725,
-   "model_miss_same": 8.25,
-   "gap15_n": 9,
-   "gap15_model": 5,
-   "gap3_n": 1,
-   "gap3_model": 0,
+   "model_miss_same": 8.198125000000001,
+   "gap15_n": 8,
+   "gap15_model": 3,
+   "gap3_n": 3,
+   "gap3_model": 1,
    "diff_winner_n": 1,
    "diff_winner_model": 0,
    "kalshi_total_miss": 11.16875,
-   "model_total_miss_same": 12.912500000000001,
-   "qb_change_n": 9,
-   "qb_change_model_miss": 9.78111111111111,
-   "qb_change_kalshi_miss": 9.713333333333331,
+   "model_total_miss_same": 13.16875,
+   "qb_change_n": 10,
+   "qb_change_model_miss": 9.252,
+   "qb_change_kalshi_miss": 9.084999999999999,
    "top_reason_n": 16,
-   "top_reason_right": 11,
+   "top_reason_right": 10,
    "bets": 16,
    "staked": 11.228816,
    "pnl": -0.22881600000000035,
@@ -3532,21 +3540,21 @@
    "games": 35,
    "pick_w": 18,
    "pick_n": 35,
-   "model_w": 19,
-   "model_miss": 10.742,
-   "model_total_miss": 12.831428571428573,
+   "model_w": 18,
+   "model_miss": 10.372857142857143,
+   "model_total_miss": 14.274285714285716,
    "avg_conf": 0.6559999999999999,
    "kalshi_n": 27,
    "kalshi_miss": 9.438888888888888,
-   "model_miss_same": 9.56037037037037,
-   "gap15_n": 17,
-   "gap15_model": 10,
-   "gap3_n": 7,
-   "gap3_model": 4,
-   "diff_winner_n": 3,
-   "diff_winner_model": 2,
+   "model_miss_same": 9.263703703703703,
+   "gap15_n": 12,
+   "gap15_model": 7,
+   "gap3_n": 5,
+   "gap3_model": 3,
+   "diff_winner_n": 2,
+   "diff_winner_model": 1,
    "kalshi_total_miss": 14.896296296296297,
-   "model_total_miss_same": 12.996296296296295,
+   "model_total_miss_same": 14.414814814814813,
    "bets": 35,
    "staked": 23.695147,
    "pnl": -5.695147,
@@ -3582,26 +3590,26 @@
    "games": 115,
    "pick_w": 78,
    "pick_n": 115,
-   "model_w": 78,
-   "model_miss": 10.965130434782608,
-   "model_total_miss": 12.424347826086954,
+   "model_w": 77,
+   "model_miss": 10.845565217391304,
+   "model_total_miss": 12.89913043478261,
    "avg_conf": 0.693086956521739,
    "kalshi_n": 107,
    "kalshi_miss": 10.707757009345794,
-   "model_miss_same": 10.683644859813088,
-   "gap15_n": 68,
-   "gap15_model": 40,
+   "model_miss_same": 10.601028037383177,
+   "gap15_n": 62,
+   "gap15_model": 35,
    "gap3_n": 34,
    "gap3_model": 20,
-   "diff_winner_n": 10,
-   "diff_winner_model": 5,
+   "diff_winner_n": 9,
+   "diff_winner_model": 4,
    "kalshi_total_miss": 12.30747663551402,
-   "model_total_miss_same": 12.435514018691588,
-   "qb_change_n": 9,
-   "qb_change_model_miss": 9.78111111111111,
-   "qb_change_kalshi_miss": 9.713333333333331,
+   "model_total_miss_same": 12.83177570093458,
+   "qb_change_n": 10,
+   "qb_change_model_miss": 9.252,
+   "qb_change_kalshi_miss": 9.084999999999999,
    "top_reason_n": 16,
-   "top_reason_right": 11,
+   "top_reason_right": 10,
    "bets": 115,
    "staked": 81.87561600000001,
    "pnl": -3.875616,

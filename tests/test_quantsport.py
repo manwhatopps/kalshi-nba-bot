@@ -511,3 +511,34 @@ def test_replay_scorecard_counts_picks_gaps_and_the_cost_of_betting_them():
     assert s["diff_winner_n"] == 1 and s["diff_winner_model"] == 1 and s["qb_change_n"] == 1
     assert s["pnl"] == pytest.approx(0.43 - 0.57 - 0.57) and s["roi"] == pytest.approx((0.43 - 1.14) / 1.71)
     assert s["top_reason_right"] == 2                                                                        # +2 with a home win, +2 with a home loss, -2 with an away win
+
+
+def test_nba_team_strength_is_the_players_available_weighted_by_usual_minutes():
+    from quantsport.models import nba_eff as N
+    st = N.State()
+    for day in range(1, 31):                                        # a star, a starter and a bench player, thirty games each
+        st.update(day, "AAA", ["star", "starter", "bench"], [36.0, 30.0, 12.0], [30.0, 12.0, 2.0])
+        st.update(day, "BBB", ["b1", "b2", "b3"], [30.0, 30.0, 18.0], [12.0, 12.0, 6.0])
+    lg = st.league()
+    assert st.value("star", lg) > st.value("starter", lg) > st.value("bench", lg)
+    assert st.value("never_seen", lg) == N.NEW_PLAYER[1] and st.minutes("never_seen") == N.NEW_PLAYER[0]
+    ros = st.roster("AAA", 31)
+    assert set(ros) == {"star", "starter", "bench"}
+    full = st.strength(ros, lg)
+    out = st.strength(ros, lg, {"star": 0.0})                       # the star is ruled out: his minutes go to the others
+    quest = st.strength(ros, lg, {"star": N.PLAY["questionable"]})
+    assert out < quest < full                                       # questionable sits between playing and not playing
+    assert st.strength([], lg) == 0.0
+    assert set(st.roster("AAA", 31 + 60)) == set()                  # a player who has not appeared for two months is no longer on the roster
+
+
+def test_nfl_quarterback_rating_remembers_longer_than_the_team_rating():
+    from quantsport.models import nfl_eff as E
+    t, q = _toy_nfl()
+    old = q.copy()
+    old["date"] = old.date - pd.Timedelta(days=500)                 # the same quarterbacks' work, a season and a half earlier
+    old["epa"] = np.where(old.id == "qb_A", old.n * 0.30, old.epa)  # A's quarterback was excellent back then
+    long_ = E.ratings(t, pd.concat([old, q]), pd.Timestamp("2027-01-01"), dict(E.PARAMS, qb_half_life=900.0))
+    short = E.ratings(t, pd.concat([old, q]), pd.Timestamp("2027-01-01"), dict(E.PARAMS, qb_half_life=60.0))
+    assert long_["qb"]["qb_A"] > short["qb"]["qb_A"]                # the long memory still credits him for it
+    assert E.PARAMS["ridge_def"] > 1.0 and E.PARAMS["qb_half_life"] > E.PARAMS["half_life"]

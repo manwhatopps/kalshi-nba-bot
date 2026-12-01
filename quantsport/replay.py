@@ -106,6 +106,15 @@ def _models(sports) -> dict:
     for sport in sports:
         res = G.results(sport)
         d, _ = RT.walk(sport, res, **par.get(sport, {}))
+        if sport == "NBA":                                   # the efficiency + players model, where it has a projection
+            try:
+                from .models import nba_eff
+                w = nba_eff.walk().dropna(subset=["mu"])
+                w = w.assign(key=w.date.dt.strftime("%Y-%m-%d") + w.home + w.away).drop_duplicates("key").set_index("key")
+                key = d.date.dt.strftime("%Y-%m-%d") + d.home + d.away
+                d = d.assign(mu=key.map(w.mu).fillna(d.mu).values, total=key.map(w.total_hat).fillna(d.total).values, eff=key.isin(w.index).values)
+            except Exception as e:
+                print(f"  ! NBA model unavailable for the replay: {str(e)[:80]}")
         out[sport] = (d, res)
     return out
 
@@ -147,7 +156,8 @@ def run(start: str, end: str, k=None, verbose: bool = True) -> dict:
         if e.empty:
             continue
         e = e.iloc[-1]
-        mu, total, sigma, parts, model = float(e.mu), float(e.total), float(e.sigma), [], "points rating"
+        mu, total, sigma, parts = float(e.mu), float(e.total), float(e.sigma), []
+        model = "efficiency + players" if (s["sport"] == "NBA" and bool(getattr(e, "eff", False))) else "points rating"
         if s["sport"] == "NFL" and (home, away) in nfl:
             x = nfl[(home, away)]
             mu, total, sigma, parts, model = x["mu"], x["total"], x["sigma"], sorted(x["parts"], key=lambda p_: -abs(p_["pts"])), "play-by-play"
