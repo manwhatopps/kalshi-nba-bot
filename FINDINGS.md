@@ -951,6 +951,29 @@ search was for data first and tooling second (full table in `docs/MODEL_RESEARCH
 * **Next modelling candidate:** a state-space team rating; a public NFL version sits 0.28 behind the line against
   our 0.36.
 
+## 32. A purpose-built prop model against Kalshi's price (`prop_ev_bot/`, 2026-12-01)
+
+The owner asked for a self-contained player prop and combo bot with a full distribution model (LightGBM quantile and
+count models, isotonic calibration, Gaussian copula for combos, exact fees, order-book slippage, quarter Kelly). It was
+built in `prop_ev_bot/` and tested walk-forward on real pre-game taker prices, every prediction out of sample.
+
+| | NBA | NFL |
+| - | - | - |
+| Settled prop markets scored | 64,342 | 27,358 |
+| Log loss, model / Kalshi's price | 0.5735 / 0.5481 | 0.5957 / 0.5428 |
+| Betting the model's disagreements, after fees | 682 bets, -17.3% (t = -3.8) | 217 bets, -3.6% (t = -0.5) |
+| Closing-line value | -1.05c | -1.36c |
+
+Same answer as every earlier test: the price is the better forecast, and the model's "edges" (it expected +20%) are its
+own errors. In a regression with the price, the model's weight is +0.06 (se 0.03) for the NBA and +0.03 (se 0.03) for the
+NFL; only NBA assists is distinguishable from zero (+0.14, se 0.04). The bot therefore bets on Kalshi's price moved by
+the model's weight minus three standard errors, which is 0.010 for assists and zero elsewhere: no bet clears the fee.
+
+Two things the live scan caught that the backtest could not: a market with a 1c bid and a 65c ask has no price (the
+midpoint looked like a 1,400% edge), and a resting bid inside the spread must not be credited with the spread (finding
+25). Both are now guards with tests. Also found in the price history: when the last YES print and the last NO print add
+to under $1, one of them is stale; those markets are scored but not traded.
+
 ## Bottom line
 * **One confirmed rule:** the in-game NBA double-double under. A walk-forward backtest that never
   sees the future activated it on 2026-04-01 and it has returned +15.6% on 605 bets since. It is

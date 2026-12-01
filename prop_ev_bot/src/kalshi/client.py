@@ -28,7 +28,8 @@ from .auth import Signer
 DEFAULT_COST = 10
 KNOWN_COSTS = {"/markets": 50, "/markets/trades": 50, "/series": 50, "/events": 50, "/events/multivariate": 50}     # until the header says otherwise
 PUBLIC_RATE, PUBLIC_CAPACITY = 12.0, 300.0            # tokens a second without a key (measured about 14, capacity 600)
-MAX_RETRIES = 8
+PUBLIC_START = 100.0                                  # a new process may follow another one: do not assume a full bucket
+MAX_RETRIES = 12
 
 # which Kalshi series is which prop. The protected twin of a series has the same code plus PROT.
 NBA_STATS = {"PTS": "points", "REB": "rebounds", "AST": "assists", "PRA": "points+rebounds+assists", "3PT": "threes", "STL": "steals", "BLK": "blocks",
@@ -61,9 +62,10 @@ def dec(x, default=None) -> Decimal | None:
 class TokenBucket:
     """Continuously refilling bucket. `acquire(cost)` waits until the bucket can pay."""
 
-    def __init__(self, rate: float, capacity: float | None = None, clock=time.monotonic, sleep=asyncio.sleep):
+    def __init__(self, rate: float, capacity: float | None = None, clock=time.monotonic, sleep=asyncio.sleep, initial: float | None = None):
         self.rate, self.capacity = float(rate), float(capacity if capacity is not None else rate)
-        self.tokens, self._clock, self._sleep, self._t = self.capacity, clock, sleep, clock()
+        self.tokens = self.capacity if initial is None else min(float(initial), self.capacity)
+        self._clock, self._sleep, self._t = clock, sleep, clock()
         self._lock = asyncio.Lock()
 
     def _refill(self) -> None:
@@ -217,7 +219,8 @@ class KalshiClient:
             self.read = TokenBucket(settings.read_tokens_per_sec, settings.read_tokens_per_sec * 3, clock=clock, sleep=sleep)
             self.write = TokenBucket(settings.write_tokens_per_sec, clock=clock, sleep=sleep)
         else:
-            self.read, self.write = TokenBucket(PUBLIC_RATE, PUBLIC_CAPACITY, clock=clock, sleep=sleep), TokenBucket(1.0, 10.0, clock=clock, sleep=sleep)
+            self.read = TokenBucket(PUBLIC_RATE, PUBLIC_CAPACITY, clock=clock, sleep=sleep, initial=PUBLIC_START)
+            self.write = TokenBucket(1.0, 10.0, clock=clock, sleep=sleep)
         self.costs: dict[str, float] = dict(KNOWN_COSTS)
         self.stats = dict(requests=0, retries=0, rate_limited=0, waited=0.0)
 

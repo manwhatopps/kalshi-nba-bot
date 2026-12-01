@@ -88,6 +88,22 @@ Keep it honest: the page says on every view that the model has not beaten Kalshi
 backtest, and NFL unit stats describe the matchup without feeding the score. Our own name and design: do not copy
 another site's branding, logos or data feed.
 
+## Prop +EV bot (`prop_ev_bot/`, added 2026-12-01)
+A self-contained Kalshi-only player prop and combo bot built to the owner's spec; its own README is the guide. Run from
+inside the folder with the repo's venv: `python -m pytest tests` (97 tests), `python main.py --sport nba|nfl --mode
+backtest|scan|trade`. It reads this repo's `data/prop_pre*.parquet`, `data/results*.parquet` and `data/game_pre.parquet`
+as its Kalshi price history; everything else it downloads to `prop_ev_bot/data/` (ignored by git).
+Rules that must not be weakened (FINDINGS 32):
+- The probability it bets on is Kalshi's price moved toward the model by the weight the model earned on earlier
+  out-of-sample markets, less three standard errors (`src/models/blend.py`, weights in `reports/blend_*.json`, rewritten
+  by `--mode backtest`). Today that is ~0, so a scan ends in NO BET. Do not bet the raw model: it lost 17% on the NBA.
+- A market with a bid-ask gap over 6c has no price; an edge over 25% is a data error; a resting bid is never credited
+  with the spread; prices are re-read from the order book before a decision.
+- Standard and protected (`...PROT`) markets are separate contracts with separate prices and are never mixed.
+- Real money needs `--env prod --confirm-live` and `KALSHI_ENV=prod`, `LIVE_TRADING_ENABLED=true`, `PAPER_MODE=false`
+  in `.env`, all at once. The demo order path and the combo RFQ path are tested against a mocked exchange only: the
+  first real run must be on Demo, and the RFQ quote-side reading must be confirmed there with one small combo.
+
 ## Rules
 - **Paper only.** Never place real orders (`place --live`, `slip --quote --live`) unless the owner explicitly says to in the
   current conversation, with a stake limit. Defaults: `KALSHI_ENV=demo`, $2 per combo, $10 per day.

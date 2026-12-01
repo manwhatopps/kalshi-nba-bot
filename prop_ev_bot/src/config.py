@@ -57,6 +57,8 @@ class Settings:
     min_net_ev_pct_combo: float = 5.0
     min_orderbook_liquidity_usd: float = 50.0
     min_contracts: int = 5
+    max_net_ev_pct: float = 25.0          # an "edge" bigger than this is treated as a data error, not an opportunity
+    max_spread_for_price: float = 0.06    # a market with a wider bid-ask gap has no usable price
     stale_order_seconds: float = 120.0
     odds_api_key: str = ""
     discord_webhook_url: str = ""
@@ -85,6 +87,7 @@ def load(**override) -> Settings:
         max_exposure_per_player_pct=_f("MAX_EXPOSURE_PER_PLAYER_PCT", 3.0), max_daily_loss_pct=_f("MAX_DAILY_LOSS_PCT", 6.0),
         max_open_orders=int(_f("MAX_OPEN_ORDERS", 20)), min_net_ev_pct=_f("MIN_NET_EV_PCT", 3.0), min_net_ev_pct_combo=_f("MIN_NET_EV_PCT_COMBO", 5.0),
         min_orderbook_liquidity_usd=_f("MIN_ORDERBOOK_LIQUIDITY_USD", 50), min_contracts=int(_f("MIN_CONTRACTS", 5)),
+        max_net_ev_pct=_f("MAX_NET_EV_PCT", 25.0), max_spread_for_price=_f("MAX_SPREAD_FOR_PRICE", 0.06),
         stale_order_seconds=_f("STALE_ORDER_SECONDS", 120), odds_api_key=os.environ.get("ODDS_API_KEY", ""),
         discord_webhook_url=os.environ.get("DISCORD_WEBHOOK_URL", ""), telegram_bot_token=os.environ.get("TELEGRAM_BOT_TOKEN", ""),
         telegram_chat_id=os.environ.get("TELEGRAM_CHAT_ID", ""))
