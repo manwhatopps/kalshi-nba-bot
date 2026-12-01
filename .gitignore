@@ -60,3 +60,7 @@ data/combo_prices.log
 .section.out
 .refresh.out
 data/matchup_dataset.parquet
+# prop_ev_bot: code and tests are tracked; its downloaded data, caches, logs and secrets are not
+prop_ev_bot/data/
+prop_ev_bot/.env
+prop_ev_bot/logs/
