@@ -65,6 +65,12 @@ counts picks saved before kickoff). `python -m quantsport board` saves every upc
 Kalshi's line (`board_picks` in data/quantsport.db; a started game can never be re-saved), builds
 `data/board/board.json` and `data/board/gameboard.html`. Published at https://claude.ai/artifact/RpcqUkzYy3joNBF96Egq3H
 (publish gameboard.html with files {"board.json": data/board/board.json}; same file path keeps the URL).
+Pick logic (owner's focus, 2026-12-01; FINDINGS 28): every game is (1) the model's margin as a sum of named parts,
+(2) Kalshi's line, (3) a pick that follows Kalshi's line unless the model earned a weight over two standard errors once
+the line is known (`models/nfl_eff.blend_weight`; currently zero). NFL uses the play-by-play efficiency model
+(`models/nfl_eff.py`, `python -m quantsport nflmodel`), which matches the points model's accuracy and can say why.
+A new input (rest, weather, injuries) goes into that model only if it helps on both the tuning seasons (2023-24) and
+the check seasons (2025-26). Never present a model-versus-Kalshi gap as a bet.
 Keep it honest: the page says on every view that the model has not beaten Kalshi, backtest results are labelled as a
 backtest, and NFL unit stats describe the matchup without feeding the score. Our own name and design: do not copy
 another site's branding, logos or data feed.
@@ -98,4 +104,4 @@ on disk for `KALSHI_LIST_TTL` seconds (default 900; 0 = off) under `data/ext/kal
 checked. An authenticated read-only key would lift the limit; that is the owner's step.
 
 ## Tests
-`python -m pytest -q tests` (41 tests, ~4 s).
+`python -m pytest -q tests` (43 tests, ~15 s).

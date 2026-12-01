@@ -1,0 +1,123 @@
+{
+ "version": "nfl-eff-1",
+ "made": "2026-12-01T16:48+00:00",
+ "params": {
+  "half_life": 120.0,
+  "ridge": 150.0,
+  "qb_n0": 250.0,
+  "qb_prior": -0.06,
+  "qb_beta": 1.0,
+  "min_fit": 150,
+  "use_rest": false
+ },
+ "table": [
+  {
+   "season": "all",
+   "games": 884,
+   "eff_winners": 0.6496598639,
+   "elo_winners": 0.6428571429,
+   "line_winners": 0.6836734694,
+   "eff_miss": 10.1200623225,
+   "elo_miss": 10.129213357,
+   "line_miss": 9.6623303167,
+   "eff_total_miss": 10.427188727,
+   "elo_total_miss": 10.5933638185,
+   "line_total_miss": 10.1747737557,
+   "ats": 0.4556213018,
+   "ats_n": 507
+  },
+  {
+   "season": "2023",
+   "games": 135,
+   "eff_winners": 0.6518518519,
+   "elo_winners": 0.6074074074,
+   "line_winners": 0.6888888889,
+   "eff_miss": 10.4242193189,
+   "elo_miss": 10.5619697329,
+   "line_miss": 10.0259259259,
+   "eff_total_miss": 10.5830435953,
+   "elo_total_miss": 10.7017870123,
+   "line_total_miss": 10.137037037,
+   "ats": 0.5,
+   "ats_n": 78
+  },
+  {
+   "season": "2024",
+   "games": 285,
+   "eff_winners": 0.6666666667,
+   "elo_winners": 0.6736842105,
+   "line_winners": 0.7052631579,
+   "eff_miss": 10.2486003615,
+   "elo_miss": 10.1897205601,
+   "line_miss": 9.7035087719,
+   "eff_total_miss": 9.730940168,
+   "elo_total_miss": 10.0220642474,
+   "line_total_miss": 9.7684210526,
+   "ats": 0.4518072289,
+   "ats_n": 166
+  },
+  {
+   "season": "2025",
+   "games": 285,
+   "eff_winners": 0.6373239437,
+   "elo_winners": 0.6302816901,
+   "line_winners": 0.6584507042,
+   "eff_miss": 10.0954167526,
+   "elo_miss": 10.1653914158,
+   "line_miss": 9.6701754386,
+   "eff_total_miss": 10.5560740705,
+   "elo_total_miss": 10.7333111632,
+   "line_total_miss": 10.4228070175,
+   "ats": 0.4437869822,
+   "ats_n": 169
+  },
+  {
+   "season": "2026",
+   "games": 179,
+   "eff_winners": 0.6404494382,
+   "elo_winners": 0.6404494382,
+   "line_winners": 0.6853932584,
+   "eff_miss": 9.7252547905,
+   "elo_miss": 9.6488926287,
+   "line_miss": 9.3100558659,
+   "eff_total_miss": 11.2129882196,
+   "elo_total_miss": 11.1983819935,
+   "line_total_miss": 10.4553072626,
+   "ats": 0.4468085106,
+   "ats_n": 94
+  }
+ ],
+ "add_to_line": {
+  "coef": -0.11193861412578168,
+  "z": -0.6905263923605346,
+  "line": 1.248989280979373,
+  "n": 884
+ },
+ "elo_add_to_line": {
+  "coef": -0.06752274732701145,
+  "z": -0.4944628554374621
+ },
+ "gaps": [
+  {
+   "lo": 1.5,
+   "hi": 3.0,
+   "n": 286,
+   "model_side": 130,
+   "share": 0.45454545454545453
+  },
+  {
+   "lo": 3.0,
+   "hi": 5.0,
+   "n": 151,
+   "model_side": 62,
+   "share": 0.4105960264900662
+  },
+  {
+   "lo": 5.0,
+   "hi": 99.0,
+   "n": 70,
+   "model_side": 39,
+   "share": 0.5571428571428572
+  }
+ ]
+}

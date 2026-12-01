@@ -78,6 +78,12 @@ tr:last-child td{border-bottom:0}
 .form div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;height:100%;min-width:0}
 .form i{display:block;width:60%;border-radius:3px 3px 0 0;background:var(--away);min-height:2px} .form.h i{background:var(--accent)} .form i.neg{opacity:.45}
 .form small{font-family:var(--mono);font-size:.66rem;color:var(--muted);white-space:nowrap}
+ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px} ol.steps li{min-width:0}
+table.parts{margin-top:6px} table.parts td{white-space:normal} table.parts td.num{white-space:nowrap}
+td.drv{width:34%;min-width:110px} .track{position:relative;display:block;height:10px;background:var(--soft);border-radius:999px;box-shadow:inset 0 0 0 1px var(--line)}
+.track::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--muted)}
+.track i{position:absolute;top:0;bottom:0;border-radius:999px;background:var(--away)} .track i.h{background:var(--accent)}
+.why{border-color:var(--accent)}
 ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:.88rem} li{overflow-wrap:anywhere}
 .method{max-width:68ch;display:flex;flex-direction:column;gap:14px} .method h3{margin-bottom:2px}
 footer{color:var(--muted);font-size:.8rem;border-top:1px solid var(--line);padding-top:12px}
@@ -115,13 +121,24 @@ function kalshi(g){ if(g.mkt_p_home==null&&g.mkt_margin==null) return 'No Kalshi
   const fav=g.mkt_p_home==null?null:(g.mkt_p_home>=.5?short(g,'home'):short(g,'away'));
   return [g.mkt_margin!=null?lead(g,g.mkt_margin):null, g.mkt_total!=null?'total '+f1(g.mkt_total):null, g.mkt_p_home!=null?fav+' '+pct(Math.max(g.mkt_p_home,1-g.mkt_p_home))+' to win':null].filter(Boolean).join(' · ')}
 function gap(g){return g.mkt_margin==null?null:g.mu-g.mkt_margin}
+function pickLine(g){const w=g.why; return w.pick_side+(w.pick_margin>=0.05?' by '+w.pick_margin.toFixed(1):'')+' · '+pct(w.pick_conf)+' to win'}
+function whyPanel(g){ const w=g.why; if(!w) return '';
+  const m=Math.max(1,...w.parts.map(x=>Math.abs(x.pts)));
+  const rows=w.parts.map(x=>{const toHome=x.pts>=0, wd=Math.round(46*Math.abs(x.pts)/m);
+    return '<tr><td>'+esc(x.label)+'</td><td class="num">'+sign(x.pts,1)+'</td><td class="drv"><span class="track"><i class="'+(toHome?'h':'a')+'" style="width:'+wd+'%;'+(toHome?'left:50%':'right:50%')+'"></i></span></td><td class="muted small">toward '+esc(toHome?g.home:g.away)+'</td></tr>'}).join('');
+  return '<div class="panel why"><p class="eyebrow">How this pick was made</p><h2>Pick: '+esc(pickLine(g))+'</h2>'
+  +'<ol class="steps"><li><b>The model says '+esc(lead(g,g.mu))+'.</b> '+esc(w.model.charAt(0).toUpperCase()+w.model.slice(1))+'. Its number is the sum of these parts, in points:'
+  +'<div class="scroll"><table class="parts"><tbody>'+rows+'<tr><td><b>Model margin</b></td><td class="num"><b>'+sign(g.mu,1)+'</b></td><td></td><td class="muted small">'+esc(lead(g,g.mu))+'</td></tr></tbody></table></div></li>'
+  +'<li><b>Kalshi says '+esc(g.mkt_margin==null?'nothing on the margin':lead(g,g.mkt_margin))+(g.mkt_p_home!=null?' ('+esc(g.mkt_p_home>=.5?g.home:g.away)+' '+pct(Math.max(g.mkt_p_home,1-g.mkt_p_home))+' to win)':'')+'.</b> That is real money pricing everything public, including injuries and news the model never sees.</li>'
+  +'<li><b>The pick follows '+esc(w.follows)+'.</b> '+esc(w.basis)+'</li></ol>'
+  +((w.notes||[]).length?'<ul class="plain">'+w.notes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'</div>'}
 function resultTag(g){ if(g.status!=='final') return g.locked?'<span class="tag">Locked · awaiting result</span>':'';
   const act=g.home_pts-g.away_pts, ok=act!==0&&((g.mu>0)===(act>0));
   return '<span class="tag '+(ok?'good':'bad')+'">'+(act===0?'Tie':ok?'Winner correct':'Winner wrong')+'</span>'}
 function card(g){ const d=gap(g);
   return '<button type="button" class="game" data-open="'+esc(g.id)+'"><div class="when"><span>'+esc(g.status==='final'?'Final':when(g.start))+'</span><span>'+esc(g.sport==='NCAAF'?'CFB':g.sport)+'</span></div>'
   +['away','home'].map(s=>'<div class="side '+s+'"><span class="chip">'+esc(code(g,s))+'</span><span class="tname">'+esc(g[s+'_name'])+'<small>'+esc(g['rec_'+s]||'')+(s==='home'?' · home':'')+'</small></span><span class="pts">'+f1(g['proj_'+s])+'</span></div>').join('')
-  +'<dl class="lines"><dt>Ours</dt><dd>'+esc(ours(g))+'</dd><dt>Kalshi</dt><dd>'+esc(kalshi(g))+'</dd>'
+  +'<dl class="lines"><dt>Model</dt><dd>'+esc(ours(g))+'</dd><dt>Kalshi</dt><dd>'+esc(kalshi(g))+'</dd>'+(g.why?'<dt>Pick</dt><dd><b>'+esc(pickLine(g))+'</b></dd>':'')
   +(g.status==='final'?'<dt>Final</dt><dd class="num">'+esc(code(g,'away'))+' '+g.away_pts+' · '+esc(code(g,'home'))+' '+g.home_pts+'</dd>':'')+'</dl>'
   +'<div>'+resultTag(g)+(d!=null&&Math.abs(d)>=3&&g.status!=='final'?' <span class="tag diff">We differ from Kalshi by '+Math.abs(d).toFixed(1)+'</span>':'')+'</div></button>'}
 function board(){ const all=D.games.filter(g=>g.sport===state.sport);
@@ -162,10 +179,11 @@ function detail(g){ const s=D.sports[g.sport]||{}, d=gap(g), ph=g.p_home;
              ['Total points',f1(g.total),f1(g.mkt_total),g.mkt_total==null?'–':sign(g.total-g.mkt_total,1)]];
   app.innerHTML='<button type="button" class="back" data-view="board">← All games</button>'
   +'<div class="hero"><p class="eyebrow">'+esc(SPORTS.find(x=>x[0]===g.sport)[1])+' · '+esc(when(g.start))+' · '+esc(g.status)+'</p><h1>'+esc(g.away_name)+' at '+esc(g.home_name)+'</h1>'
-  +'<div class="score"><div class="t a"><span class="eyebrow">'+esc(g.away)+' · '+esc(g.rec_away||'')+'</span><b>'+f1(g.proj_away)+'</b></div><span class="at">projected</span><div class="t h"><span class="eyebrow">'+esc(g.home)+' · '+esc(g.rec_home||'')+' · home</span><b>'+f1(g.proj_home)+'</b></div></div>'
-  +'<div><div class="wp" role="img" aria-label="Our win chance: '+esc(g.away)+' '+pct(1-ph)+', '+esc(g.home)+' '+pct(ph)+'"><i style="width:'+((1-ph)*100).toFixed(1)+'%"></i></div><div class="wplabels"><span>'+esc(g.away)+' '+pct(1-ph)+'</span><span>our win chance</span><span>'+esc(g.home)+' '+pct(ph)+'</span></div></div>'
+  +'<div class="score"><div class="t a"><span class="eyebrow">'+esc(g.away)+' · '+esc(g.rec_away||'')+'</span><b>'+f1(g.proj_away)+'</b></div><span class="at">model score</span><div class="t h"><span class="eyebrow">'+esc(g.home)+' · '+esc(g.rec_home||'')+' · home</span><b>'+f1(g.proj_home)+'</b></div></div>'
+  +'<div><div class="wp" role="img" aria-label="Model win chance: '+esc(g.away)+' '+pct(1-ph)+', '+esc(g.home)+' '+pct(ph)+'"><i style="width:'+((1-ph)*100).toFixed(1)+'%"></i></div><div class="wplabels"><span>'+esc(g.away)+' '+pct(1-ph)+'</span><span>model win chance</span><span>'+esc(g.home)+' '+pct(ph)+'</span></div></div>'
   +(g.status==='final'?'<p><b class="num">Final: '+esc(g.away)+' '+g.away_pts+' · '+esc(g.home)+' '+g.home_pts+'</b> '+resultTag(g)+'</p>':'')+'</div>'
-  +'<div class="panel"><h2>Ours against Kalshi</h2><div class="scroll"><table><thead><tr><th></th><th>Our projection</th><th>Kalshi\'s line</th><th>Difference</th></tr></thead><tbody>'+cmp.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>').join('')+'</tbody></table></div>'
+  +whyPanel(g)
+  +'<div class="panel"><h2>Model against Kalshi</h2><div class="scroll"><table><thead><tr><th></th><th>Model</th><th>Kalshi\'s line</th><th>Difference</th></tr></thead><tbody>'+cmp.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>').join('')+'</tbody></table></div>'
   +'<p class="small muted">Kalshi\'s margin and total are where its ladder of prices crosses 50%. Where the two differ, Kalshi has been the closer one more often (see Results), so read a difference as something to check, such as an injury the model cannot see.</p></div>'
   +(g.sport==='NFL'?nflPanels(g):'')
   +'<div class="grid2"><div class="panel"><h2>Team ratings</h2><div class="scroll"><table><thead><tr><th>Team</th><th>Rating</th><th>Rank</th></tr></thead><tbody>'
@@ -182,15 +200,24 @@ function recRow(label,s){ if(!s||!s.games) return '<tr><td>'+label+'</td><td col
   return '<tr><td>'+label+'</td><td>'+s.games+'</td><td>'+w+'</td><td>'+mw+'</td><td>'+(s.margin_err_same!=null?s.margin_err_same.toFixed(1):s.margin_err.toFixed(1))+'</td><td>'+(s.mkt_margin_err!=null?s.mkt_margin_err.toFixed(1):'–')+'</td><td>'+ats+'</td><td>'+ou+'</td></tr>'}
 function recTable(title,note,R){ return '<div class="panel"><h2>'+title+'</h2><p class="small muted">'+note+'</p><div class="scroll"><table><thead><tr><th>Sport</th><th>Games</th><th>Our winners</th><th>Kalshi favourite won</th><th>Our margin miss</th><th>Kalshi margin miss</th><th>Against Kalshi\'s spread</th><th>Against Kalshi\'s total</th></tr></thead><tbody>'
   +SPORTS.map(s=>recRow(s[1],R&&R[s[0]])).join('')+'</tbody></table></div></div>'}
+function nflModel(M){ if(!M||!M.table) return ''; const a=M.add_to_line||{}, p=v=>v==null?'–':(v*100).toFixed(1)+'%';
+  return '<div class="panel"><h2>NFL play-by-play model against the betting line</h2><p class="small muted">Every game since 2023 projected from play-by-play before it, compared with the closing betting line and with the simpler points-rating model.</p>'
+  +'<div class="scroll"><table><thead><tr><th>Season</th><th>Games</th><th>Model winners</th><th>Points model</th><th>Line favourite</th><th>Model margin miss</th><th>Points model</th><th>Line</th><th>Model vs the line</th></tr></thead><tbody>'
+  +M.table.map(r=>'<tr><td>'+esc(r.season==='all'?'All':r.season)+'</td><td>'+r.games+'</td><td>'+p(r.eff_winners)+'</td><td>'+p(r.elo_winners)+'</td><td>'+p(r.line_winners)+'</td><td>'+r.eff_miss.toFixed(2)+'</td><td>'+r.elo_miss.toFixed(2)+'</td><td>'+r.line_miss.toFixed(2)+'</td><td>'+p(r.ats)+' of '+r.ats_n+'</td></tr>').join('')+'</tbody></table></div>'
+  +'<p class="small">Once the line is known, the model\'s extra weight on the margin is <b class="num">'+sign(a.coef,2)+'</b> (z '+sign(a.z,1)+', '+a.n+' games). It would need to be clearly above zero for a pick to move off the line.</p>'
+  +((M.gaps||[]).length?'<p class="small muted">When the model and the line disagreed: '+M.gaps.filter(x=>x.n).map(x=>(x.hi<90?x.lo+'–'+x.hi:x.lo+'+')+' points apart, the result fell on the model\'s side '+x.model_side+' of '+x.n+' times ('+Math.round(100*x.share)+'%)').join('; ')+'.</p>':'')+'</div>'}
 function results(){ const R=D.record||{}, wk=R.nfl_weeks||[];
   app.innerHTML='<div><p class="eyebrow">The record</p><h1>Results</h1></div>'
   +recTable('Saved before kickoff','Only projections saved before the game started count here. Saving began '+(R.first_pick?esc(when(R.first_pick)):'today')+', so this table fills in as games finish.',R.live)
   +recTable('This season, backtest','The same model run back over this season, each game projected from ratings as they stood before it. Not saved publicly at the time, so it is a test of the method, not a record. Kalshi\'s line is its last pre-game price.',R.backtest)
+  +nflModel(R.nfl_model)
   +'<div class="panel"><h3>How to read it</h3><ul class="plain"><li><b>Margin miss</b> is the average number of points the projected margin was off by. Lower is better; compare the two columns.</li><li><b>Against Kalshi\'s spread / total</b> counts only games where we differed from Kalshi by a point or more, and asks which side of Kalshi\'s number the result fell on. 50% is a coin flip; a bettor needs about 52% just to cover fees.</li><li>Nothing here has shown the model beats Kalshi. That is why the fund stays in cash unless a tested rule says otherwise.</li></ul></div>'
   +(wk.length?'<div class="panel"><h2>NFL by week, backtest</h2><div class="scroll"><table><thead><tr><th>Week of</th><th>Games</th><th>Our winners</th><th>Kalshi favourite won</th><th>Our margin miss</th><th>Kalshi margin miss</th></tr></thead><tbody>'
     +wk.map(s=>'<tr><td>'+esc(String(s.week).split('/')[0])+'</td><td>'+s.games+'</td><td>'+(s.decided?s.winners+'/'+s.decided:'–')+'</td><td>'+(s.mkt_decided?s.mkt_winners+'/'+s.mkt_decided:'–')+'</td><td>'+(s.margin_err_same!=null?s.margin_err_same.toFixed(1):s.margin_err.toFixed(1))+'</td><td>'+(s.mkt_margin_err!=null?s.mkt_margin_err.toFixed(1):'–')+'</td></tr>').join('')+'</tbody></table></div></div>':'')}
 function method(){ app.innerHTML='<div><p class="eyebrow">The approach</p><h1>How it works</h1></div><div class="method">'
-  +'<div><h3>Projected scores</h3><p>Every team has a rating in points: how much better than average it is. After each game both ratings move a fraction of the miss. A game\'s projected margin is the rating difference plus home advantage; the total comes from the league average and each team\'s scoring tendency. The two give the projected score. The model covers the NFL, NBA and college football and knows results only.</p></div>'
+  +'<div><h3>How a pick is made</h3><p>Three steps, the same for every game. First the model produces a margin and shows the parts it is built from. Second, Kalshi\'s line for the same game is read. Third, the pick follows Kalshi\'s line unless the model has earned the right to move it: a model only gets weight if, on games it had not seen, it added something once the line was known. No model here has done that yet, so today every pick sits on Kalshi\'s line and the model\'s job is to explain the game and to flag where it disagrees.</p></div>'
+  +'<div><h3>The NFL model</h3><p>Built from play-by-play. For passing and for rushing, every offence and defence gets a rating in expected points per play, adjusted for the opponents it faced, with recent games counting more. Each quarterback has his own rating, so a change of starter moves the passing number. An offence\'s expected efficiency in a matchup is its pass share times (its passing plus the opponent\'s pass defence) plus its run share times the rushing pair. The difference between the two teams, plus home field and rest, becomes points. Every coefficient is fitted only on earlier games.</p></div>'
+  +'<div><h3>Projected scores for the NBA and college football</h3><p>Every team has a rating in points: how much better than average it is. After each game both ratings move a fraction of the miss. A game\'s projected margin is the rating difference plus home advantage; the total comes from the league average and each team\'s scoring tendency. The two give the projected score. The model covers the NFL, NBA and college football and knows results only.</p></div>'
   +'<div><h3>Kalshi\'s line</h3><p>Kalshi lists a ladder of markets for each game: who wins, wins by more than 3.5, over 44.5 points, and so on. The price of each is the market\'s chance. Where the ladder crosses 50% is Kalshi\'s margin and total. It is shown beside every projection because it has been the better forecast.</p></div>'
   +'<div><h3>What is not in the score</h3><p>Injuries, quarterback changes, rest, travel and weather are not in the projection. The NFL unit rankings, pass rates, tempo and recent form on a matchup page are plain season statistics from play-by-play data. They describe the game and do not change the projected score.</p></div>'
   +'<div><h3>A record you can check</h3><p>Each run saves the projection for every game that has not started. The last save before kickoff is the one that counts, and it cannot be changed afterwards. The backtest on the Results page is labelled separately because it was not saved at the time.</p></div>'

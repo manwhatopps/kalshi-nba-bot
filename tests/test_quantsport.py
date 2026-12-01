@@ -445,3 +445,56 @@ def test_board_only_grades_projections_saved_before_kickoff(tmp_path):
                                   dict(mu=-2.0, total=40.0, home_pts=30, away_pts=10, mkt_margin=4.0, mkt_total=44.0, mkt_p_home=0.62)]))
     assert s["winners"] == 1 and s["mkt_winners"] == 2 and s["ats_w"] == 1 and s["ats_n"] == 2 and s["ou_w"] == 2
     assert s["margin_err_same"] == pytest.approx((4 + 22) / 2) and s["mkt_margin_err"] == pytest.approx((6 + 16) / 2)
+
+
+def _toy_nfl(seed=0, games=260):
+    """Four teams with known passing strength; team A's passing was earned by a strong quarterback."""
+    rng = np.random.default_rng(seed)
+    teams, strength = ["A", "B", "C", "D"], {"A": 0.20, "B": 0.05, "C": -0.05, "D": -0.20}
+    rows, qrows = [], []
+    for i in range(games):
+        h, a = rng.choice(teams, 2, replace=False)
+        date = pd.Timestamp("2025-09-01") + pd.Timedelta(days=int(i * 1.5))
+        for off, de, home in ((h, a, 1.0), (a, h, 0.0)):
+            n = 35
+            epa = n * (strength[off] - 0.5 * strength[de] + 0.02 * (home - 0.5) + rng.normal(0, 0.08))
+            rows.append(dict(game_id=f"g{i}", posteam=off, defteam=de, home_team=h, db=float(n), db_epa=epa, ru=25.0, ru_epa=25 * rng.normal(0, 0.05),
+                             date=date, season=2025, week=1, location="Home", home=home))
+            qrows.append(dict(game_id=f"g{i}", posteam=off, id=f"qb_{off}", name=f"Q.{off}", n=n, epa=epa, date=date))
+    return pd.DataFrame(rows), pd.DataFrame(qrows)
+
+
+def test_nfl_model_recovers_team_strength_and_its_parts_add_up_to_the_pick():
+    from quantsport.models import nfl_eff as E
+    t, q = _toy_nfl()
+    rt = E.ratings(t, q, pd.Timestamp("2027-01-01"))
+    off = rt["P"]["off"]
+    assert off["A"] > off["B"] > off["C"] > off["D"]                                   # the passing order it was built with
+    assert rt["P"]["deff"]["A"] < rt["P"]["deff"]["D"]                                 # a good team allows less
+    coef = dict(hfa=2.0, k=60.0, rest=0.0, t0=45.0, kt=40.0, sigma=13.0, sigma_t=13.0)
+    usual = E.predict(rt, coef, "B", "A", "qb_B", "qb_A")
+    assert usual["mu"] < 0 and usual["p_home"] < 0.5                                   # the stronger visitor is favoured
+    assert sum(p["pts"] for p in usual["parts"]) == pytest.approx(usual["mu"], abs=0.2)  # the reasons are the pick (parts under 0.05 are not listed)
+    assert not any("quarterback change" in p["label"] for p in usual["parts"])
+    backup = E.predict(rt, coef, "B", "A", "qb_B", "never_seen")
+    chg = [p for p in backup["parts"] if "quarterback change" in p["label"]]
+    assert len(chg) == 1 and chg[0]["pts"] > 0 and backup["mu"] > usual["mu"]          # losing the strong quarterback moves the number toward the home side
+    assert usual["proj_home"] + usual["proj_away"] == pytest.approx(usual["total"])
+
+
+def test_a_pick_only_leaves_kalshis_line_when_the_model_has_earned_it():
+    from quantsport.models import nfl_eff as E
+    assert E.blend_weight({"add_to_line": {"coef": 0.4, "z": 1.3}}) == 0.0             # a weight that could be noise moves nothing
+    assert E.blend_weight({"add_to_line": {"coef": -0.2, "z": -3.0}}) == 0.0
+    assert E.blend_weight({"add_to_line": {"coef": 0.3, "z": 2.6}}) == pytest.approx(0.3)
+    assert E.blend_weight({}) == 0.0
+    d = pd.DataFrame(dict(mu=[4.0, 4.0, -6.0, 1.0], spread_line=[2.0, 2.0, -1.0, 1.0], margin=[7.0, 0.0, -10.0, 3.0]))
+    g = {(x["lo"], x["hi"]): x for x in E.gap_record(d)}
+    assert g[(1.5, 3.0)]["n"] == 2 and g[(1.5, 3.0)]["model_side"] == 1 and g[(5.0, 99.0)]["model_side"] == 1 and g[(3.0, 5.0)]["n"] == 0
+    from quantsport import board
+    r = pd.Series(dict(home="NYG", away="SF", mu=-1.1, mkt_margin=-6.2, mkt_p_home=0.28, p_home=0.47))
+    saved = {"add_to_line": {"coef": -0.1, "z": -0.7}, "gaps": [{"lo": 5.0, "hi": 99.0, "n": 70, "model_side": 39, "share": 39 / 70}]}
+    eff = {"NYG|SF": dict(parts=[dict(label="SF passing against NYG pass defence", pts=-5.8), dict(label="Home field", pts=0.9)], flags=[], qb_home="J.McCarthy", qb_away="M.Jones")}
+    w = board.why("NFL", r, None, eff, saved, {})
+    assert w["follows"] == "Kalshi's line" and w["pick_side"] == "SF" and w["pick_margin"] == 6.2 and w["pick_conf"] == pytest.approx(0.72)
+    assert "39 times" in w["basis"] and w["parts"][0]["pts"] == -5.8                  # the biggest reason is listed first, and the history is quoted

@@ -5,6 +5,7 @@
   settle        grade open paper positions and past decisions
   performance   the performance audit: P&L by tier, calibration by sport and market
   positions     where each open card stands now, and the hedge when one leg is left (read-only)
+  nflmodel      the NFL efficiency model, walk-forward, against the points model and the closing line
   board         the game board: save every upcoming game's projection beside Kalshi's line, rebuild data/board/
   backtest      walk-forward tests, the negative control, Monte Carlo of the card programme
   dashboard     write data/quantsport/dashboard.html from the latest run
@@ -29,6 +30,7 @@ def main() -> None:
     sub.add_parser("performance")
     sub.add_parser("positions")
     sub.add_parser("board")
+    sub.add_parser("nflmodel")
     sub.add_parser("backtest")
     sub.add_parser("dashboard")
     sub.add_parser("tickets")
@@ -65,6 +67,9 @@ def main() -> None:
         from bot.kalshi import data_client
         from . import monitor
         print(monitor.report(monitor.status(data_client(), store.connect())))
+    elif args.cmd == "nflmodel":
+        from .models import nfl_eff
+        nfl_eff.evaluate()
     elif args.cmd == "board":
         from . import board_page
         print(board_page.refresh())

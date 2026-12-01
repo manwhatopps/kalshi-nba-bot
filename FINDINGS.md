@@ -827,6 +827,43 @@ each player had actually been away showed what the 1,235 bets were:
 The lesson is the same as section 21's: a category has to be read for what its bets actually are before it is
 trusted, and sample size counted in events, not rows.
 
+## 28. How a game pick is made, and an NFL model that can say why (`python -m quantsport nflmodel`, 2026-12-01)
+
+The owner pointed at a public predictions site as the target. Its data shows how it works: it relays one published
+forecast per game, makes no adjustments of its own, and stays close to the betting line (on the 56 games where it
+records a line: 42 winners against 44 for the favourite, margin miss 9.7 against 9.5). The useful part to build is
+therefore not the page but a pick logic that can give its reasons and that is honest about the line.
+
+**The model.** `quantsport/models/nfl_eff.py`, from five seasons of nflverse play-by-play. For passing and for
+rushing, every offence and defence gets an opponent-adjusted rating in EPA per play (ridge regression, recent games
+weighted more). Each quarterback has his own rating, so a change of starter moves the passing number. A matchup's
+expected EPA per play is pass share x (pass offence + opponent pass defence) + run share x the rushing pair; the
+difference between the teams plus home field becomes points. Settings were chosen on 2023-24 only; every
+coefficient is fitted on earlier games. A projection is the sum of named parts, in points.
+
+**Walk-forward, 884 games (2023-26), against the closing betting line:**
+
+| | winners | margin miss | total miss |
+|---|---|---|---|
+| play-by-play model | 65.0% | 10.12 | 10.43 |
+| points-rating model | 64.3% | 10.13 | 10.59 |
+| closing line | 68.4% | 9.66 | 10.17 |
+
+* It is no more accurate than the simple points model on the margin, a little better on totals. What it adds is
+  the reasons, and one input that measurably helps: the quarterback adjustment improved the margin miss by about
+  0.1 point on both the tuning seasons and the check seasons.
+* Rest days were tested and left out: a rest term made 2023-24 worse and 2025-26 slightly better.
+* **It adds nothing once the line is known.** margin ~ line + model: the line's weight is 1.25, the model's -0.11
+  (z -0.7). When the model and the line disagreed by 1.5-3 points the result fell on the model's side 45.5% of the
+  time (286 games), at 3-5 points 41.1% (151), at 5+ points 55.7% (70). Overall 45.6% of 507: the line was the
+  better guide, significantly so.
+
+**The pick rule (`board.why`).** Three steps for every game: (1) the model's margin and its parts; (2) Kalshi's
+line; (3) the pick follows Kalshi's line unless the model has earned a weight over two standard errors once the
+line is known. No model has, so every pick sits on Kalshi's line today, and each game says so with the history of
+gaps that size. A gap is treated as something the model cannot see, never as a bet. The game board shows all three
+steps on each matchup page; the model's own projection is what gets saved before kickoff and graded.
+
 ## Bottom line
 * **One confirmed rule:** the in-game NBA double-double under. A walk-forward backtest that never
   sees the future activated it on 2026-04-01 and it has returned +15.6% on 605 bets since. It is

@@ -94,6 +94,7 @@ def snapshot(e: pd.DataFrame, con=None) -> int:
     con = con or store.connect()
     con.executescript(SCHEMA)
     now = pd.Timestamp.now(tz="UTC")
+    eff = nfl_reasons(refresh=True) if (e.sport == "NFL").any() else {}
     n = 0
     for key, g in e[e.game_key.isin(list(teams))].groupby("game_key"):
         P = preds.get(key)
@@ -103,12 +104,89 @@ def snapshot(e: pd.DataFrame, con=None) -> int:
         away, home, codes = teams[key]
         home_code = next(c for c, nm in codes.items() if nm == home)
         m = market_line(g, home_code)
+        mu, total, sigma, p_home, version = P.mu, P.total, P.sigma, P.p_win(True), MODEL_VERSION
+        x = eff.get(f"{home}|{away}") if g.sport.iloc[0] == "NFL" else None
+        if x:                                           # NFL: the play-by-play model, which can say why (models/nfl_eff.py)
+            mu, total, sigma, p_home, version = x["mu"], x["total"], x["sigma"], x["p_home"], x["version"]
         con.execute("INSERT OR REPLACE INTO board_picks VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                     (key, g.sport.iloc[0], now.isoformat(timespec="seconds"), start.isoformat(timespec="seconds"), home, away, 0,
-                     (P.total + P.mu) / 2, (P.total - P.mu) / 2, P.mu, P.total, P.sigma, P.p_win(True), m["p_home"], m["margin"], m["total"], MODEL_VERSION))
+                     (total + mu) / 2, (total - mu) / 2, mu, total, sigma, p_home, m["p_home"], m["margin"], m["total"], version))
         n += 1
     con.commit()
     return n
+
+
+def nfl_reasons(refresh: bool = False) -> dict:
+    """{'HOME|AWAY': this week's efficiency-model projection with its named parts}, cached in data/board/nfl_reasons.json."""
+    f = OUT / "nfl_reasons.json"
+    if not refresh and f.exists():
+        return json.loads(f.read_text())
+    try:
+        from .models import nfl_eff
+        up = nfl_eff.upcoming()
+        out = {f"{h}|{a}": {k: v for k, v in p.items() if k != "units"} | dict(version=nfl_eff.VERSION) for (h, a), p in up["games"].items()}
+        OUT.mkdir(parents=True, exist_ok=True)
+        f.write_text(json.dumps(out))
+        return out
+    except Exception as ex:
+        print(f"  ! NFL efficiency model unavailable: {str(ex)[:120]}")
+        return json.loads(f.read_text()) if f.exists() else {}
+
+
+def why(sport: str, r, R, eff: dict, saved: dict, bt_score: dict) -> dict:
+    """How this game's pick was made, in the order it was made: the model's number and its parts, Kalshi's number, how
+    disagreements of this size have gone before, and so which number the pick follows."""
+    home, away = r.home, r.away
+    x = eff.get(f"{home}|{away}") if sport == "NFL" else None
+    if x:
+        parts = sorted(x["parts"], key=lambda p_: -abs(p_["pts"]))
+        model = "play-by-play efficiency model"
+        notes = list(x.get("flags", []))
+        qbs = [f"{tm}: {q}" for tm, q in ((away, x.get("qb_away")), (home, x.get("qb_home"))) if q]
+        if qbs:
+            notes.insert(0, "Quarterbacks projected to start: " + "; ".join(qbs))
+        rd = x.get("rest_days")
+        if rd and rd[0] != rd[1]:
+            notes.append(f"Rest: {home} {rd[0]} days, {away} {rd[1]} days")
+    else:
+        hfa = float(R.p["hfa"]) if R else 0.0
+        gap_r = (R.r.get(home, 0.0) - R.r.get(away, 0.0)) if R else 0.0
+        parts = [dict(label=f"Team ratings: {home} {R.r.get(home, 0.0):+.1f}, {away} {R.r.get(away, 0.0):+.1f}", pts=float(gap_r)), dict(label="Home advantage", pts=hfa)] if R else []
+        model, notes = "points-rating model (final scores only)", []
+    gap = None if r.mkt_margin != r.mkt_margin or r.mkt_margin is None else float(r.mu - r.mkt_margin)
+    w = 0.0
+    hist = None
+    if sport == "NFL" and saved:
+        from .models import nfl_eff
+        w = nfl_eff.blend_weight(saved)
+        if gap is not None:
+            hist = next((g for g in saved.get("gaps", []) if g["lo"] <= abs(gap) < g["hi"]), None)
+    has_line = gap is not None
+    pick_mu = (r.mkt_margin + w * gap) if has_line else float(r.mu)
+    p_pick = r.mkt_p_home if (r.mkt_p_home == r.mkt_p_home and r.mkt_p_home is not None) else r.p_home
+    side = home if pick_mu > 0 else away
+    conf = p_pick if pick_mu > 0 else 1 - p_pick
+    if not has_line:
+        basis = "Kalshi has no margin line for this game, so the pick is the model's own number."
+    elif abs(gap) < 1.5:
+        basis = f"The model and Kalshi are within {abs(gap):.1f} points of each other, so they are saying the same thing."
+    else:
+        lean = home if gap > 0 else away
+        if hist and hist.get("n"):
+            rng = f"{hist['lo']:g} to {hist['hi']:g}" if hist["hi"] < 90 else f"{hist['lo']:g} or more"
+            past = (f"In {hist['n']} past games where this model and the betting line were {rng} points apart, the result fell on the model's side "
+                    f"{hist['model_side']} times ({hist['share']:.0%}).")
+        elif bt_score.get("ats_n"):
+            past = (f"This season, in {bt_score['ats_n']} games where the model and Kalshi differed by a point or more, the result fell on the model's side "
+                    f"{bt_score['ats_w']} times ({bt_score['ats_w'] / bt_score['ats_n']:.0%}).")
+        else:
+            past = "There is no record yet of how gaps like this have gone."
+        basis = (f"The model is {abs(gap):.1f} points more on {lean} than Kalshi. {past} "
+                 + ("That is not better than a coin flip, so the pick stays with Kalshi's line and the gap is treated as something the model cannot see."
+                    if w == 0 else f"The model has earned a weight of {w:.2f}, so the pick moves that share of the way."))
+    return dict(model=model, parts=[dict(label=p_["label"], pts=round(p_["pts"], 2)) for p_ in parts], notes=notes, gap=(None if gap is None else round(gap, 1)),
+                weight=w, follows=("Kalshi's line" if has_line and w == 0 else "the model" if not has_line else "a blend"),
+                pick_side=side, pick_margin=round(abs(pick_mu), 1), pick_conf=round(float(conf), 3), basis=basis)
 
 
 def picks(con=None) -> pd.DataFrame:
@@ -333,6 +411,14 @@ def build(con=None) -> dict:
         if d.get("decision") == "WAIT":
             watch.setdefault(d.get("game_key"), []).append(f"{d['side'].upper()} {d['title']} at {d['ask'] * 100:.0f}c (ours {d['p_est']:.0%}; wait for {d.get('wait_price', 0) * 100:.0f}c)")
     games, sports = [], {}
+    eff = nfl_reasons()
+    try:
+        from .models import nfl_eff
+        saved = json.loads(nfl_eff.SAVE.read_text()) if nfl_eff.SAVE.exists() else {}
+    except Exception:
+        saved = {}
+    bt = backtest()
+    bt_scores = {s_: (score(bt[bt.sport == s_]) if len(bt) else {}) for s_ in ("NFL", "NBA", "NCAAF")}
     for sport in ("NFL", "NBA", "NCAAF"):
         rec, last = _records(sport)
         R = rt.get(sport)
@@ -356,9 +442,9 @@ def build(con=None) -> dict:
                         home_pts=(int(r.home_pts) if final else None), away_pts=(int(r.away_pts) if final else None),
                         rating_home=_r(R.r.get(r.home), 1) if R else None, rating_away=_r(R.r.get(r.away), 1) if R else None,
                         rank_home=rk.get(r.home), rank_away=rk.get(r.away), form_home=last.get(r.home, []), form_away=last.get(r.away, []),
-                        watch=watch.get(r.game_key, []), notes=(_notes(sport, r.home, r.away) if not r.locked else []))
+                        watch=watch.get(r.game_key, []), notes=(_notes(sport, r.home, r.away) if not r.locked else []),
+                        model_version=r.model_version, why=why(sport, r, R, eff, saved, bt_scores.get(sport, {})))
             games.append(item)
-    bt = backtest()
     record = dict(live={s: score(p[p.sport == s]) for s in ("NFL", "NBA", "NCAAF")} if len(p) else {},
                   backtest={s: score(bt[bt.sport == s]) for s in ("NFL", "NBA", "NCAAF")} if len(bt) else {},
                   first_pick=(p.first_recorded.min() if len(p) else None))
@@ -366,6 +452,7 @@ def build(con=None) -> dict:
         b = bt[bt.sport == "NFL"].copy()
         b["week"] = b.date.dt.to_period("W-TUE").astype(str)
         record["nfl_weeks"] = [dict(week=w, **score(x)) for w, x in b.groupby("week")][-8:]
+    record["nfl_model"] = saved
     out = dict(made=now.isoformat(timespec="minutes"), games=sorted(games, key=lambda x: x["start"]), sports=sports, profiles=prof,
                units=[dict(key=k, label=l, what=w, high_good=hg) for k, l, w, hg in UNITS], record=record,
                model_version=latest.get("model_version", ""))
