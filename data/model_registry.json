@@ -54,5 +54,61 @@
   "gain_check": -0.1459,
   "promoted": false,
   "rule": "needs 0.03 points on both halves"
+ },
+ {
+  "when": "2026-12-01T22:25+00:00",
+  "sport": "nfl",
+  "trials": 20,
+  "champion": {
+   "tune": 10.214886878984174,
+   "tune_n": 420,
+   "check": 9.848876554620492,
+   "check_n": 464
+  },
+  "challenger": {
+   "tune": 10.109662317858334,
+   "tune_n": 420,
+   "check": 10.000884466891852,
+   "check_n": 464
+  },
+  "challenger_params": {
+   "half_life": 257.9971,
+   "ridge": 265.6825,
+   "ridge_def": 4.4026,
+   "qb_half_life": 771.6577,
+   "qb_n0": 815.286,
+   "qb_prior": -0.1176
+  },
+  "gain_tune": 0.1052,
+  "gain_check": -0.152,
+  "promoted": false,
+  "rule": "needs 0.03 points on both halves"
+ },
+ {
+  "when": "2026-12-01T22:28+00:00",
+  "sport": "nba",
+  "trials": 15,
+  "champion": {
+   "tune": 11.208879126019433,
+   "tune_n": 1230,
+   "check": 11.012238305318633,
+   "check_n": 293
+  },
+  "challenger": {
+   "tune": 11.203989141195837,
+   "tune_n": 1230,
+   "check": 11.068403746886736,
+   "check_n": 293
+  },
+  "challenger_params": {
+   "half_life": 68.6675,
+   "ridge": 9.8034,
+   "p_half": 442.3997,
+   "n0": 814.1076
+  },
+  "gain_tune": 0.0049,
+  "gain_check": -0.0562,
+  "promoted": false,
+  "rule": "needs 0.03 points on both halves"
  }
 ]
