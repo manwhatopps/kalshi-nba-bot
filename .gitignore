@@ -39,6 +39,8 @@ data/prior_download*.log
 !data/board/
 !data/nfl_eff.json
 !data/nba_eff.json
+!data/model_registry.json
+!data/model_params.json
 !data/replay_*.json
 !data/nba_injury_flags.parquet
 !data/quantsport.db

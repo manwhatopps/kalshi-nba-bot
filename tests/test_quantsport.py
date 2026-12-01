@@ -542,3 +542,29 @@ def test_nfl_quarterback_rating_remembers_longer_than_the_team_rating():
     short = E.ratings(t, pd.concat([old, q]), pd.Timestamp("2027-01-01"), dict(E.PARAMS, qb_half_life=60.0))
     assert long_["qb"]["qb_A"] > short["qb"]["qb_A"]                # the long memory still credits him for it
     assert E.PARAMS["ridge_def"] > 1.0 and E.PARAMS["qb_half_life"] > E.PARAMS["half_life"]
+
+
+def test_injury_report_uses_only_editions_issued_before_5pm_on_game_day(monkeypatch):
+    from quantsport import sdv
+    rows = [dict(person_id=1.0, current_status="Questionable", game_date="2026-11-30", report_datetime="2026-11-30 13:30"),
+            dict(person_id=1.0, current_status="Out", game_date="2026-11-30", report_datetime="2026-11-30 18:30"),          # after our 5pm run: not known yet
+            dict(person_id=2.0, current_status="Out", game_date="2026-11-30", report_datetime="2026-11-29 17:30"),          # the day before counts
+            dict(person_id=3.0, current_status="Probable", game_date="2026-11-30", report_datetime="2026-11-30 09:30"),
+            dict(person_id=3.0, current_status="Available", game_date="2026-11-30", report_datetime="2026-11-30 16:30"),    # the later edition wins
+            dict(person_id=None, current_status=None, game_date="2026-11-30", report_datetime="2026-11-30 10:30")]         # "not yet submitted"
+    monkeypatch.setattr(sdv, "get", lambda tag, name, max_age_h=0: pd.DataFrame(rows))
+    r = sdv.injury_reports(seasons=(2027,)).set_index("pid").status.to_dict()
+    assert r == {1: "Questionable", 2: "Out", 3: "Available"}
+    logs = pd.DataFrame(dict(game_date=pd.to_datetime(["2026-11-30"] * 2), player_id=[1, 3], minutes=[20.0, 30.0]))
+    pr = sdv.play_rates(sdv.injury_reports(seasons=(2027,)), logs)
+    assert pr["Questionable"]["rate"] == 1.0 and pr["Out"]["rate"] == 0.0 and pr["Out"]["n"] == 1
+
+
+def test_a_challenger_needs_to_win_on_both_halves_to_replace_the_champion():
+    from quantsport import tune
+    assert tune.MARGIN >= 0.02                                           # small wins are noise at these sample sizes
+    for sport in ("nfl", "nba"):
+        mod = tune._model(sport)
+        assert all(k in mod.PARAMS for k in tune.SPACE[sport])           # the search only touches real settings
+        assert all(lo <= mod.PARAMS[k] <= hi for k, (lo, hi) in tune.SPACE[sport].items())   # and the champion sits inside the search space
+    assert set(tune.SPLIT["nfl"][0]).isdisjoint(tune.SPLIT["nfl"][1]) and set(tune.SPLIT["nba"][0]).isdisjoint(tune.SPLIT["nba"][1])

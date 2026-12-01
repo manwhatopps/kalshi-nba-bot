@@ -6,6 +6,7 @@
   performance   the performance audit: P&L by tier, calibration by sport and market
   positions     where each open card stands now, and the hedge when one leg is left (read-only)
   replay        run finished games back through the pick logic as our scans saw them: --start YYYY-MM-DD --end YYYY-MM-DD
+  tune          automated search over a model's settings; a challenger replaces the champion only if better on both halves
   nbamodel      the NBA model (team efficiency + players available + results), walk-forward, against Kalshi's line
   nflmodel      the NFL efficiency model, walk-forward, against the points model and the closing line
   board         the game board: save every upcoming game's projection beside Kalshi's line, rebuild data/board/
@@ -34,6 +35,9 @@ def main() -> None:
     sub.add_parser("board")
     sub.add_parser("nflmodel")
     sub.add_parser("nbamodel")
+    tn = sub.add_parser("tune")
+    tn.add_argument("--sport", choices=["nfl", "nba"], required=True)
+    tn.add_argument("--trials", type=int, default=40)
     rp = sub.add_parser("replay")
     rp.add_argument("--start", required=True)
     rp.add_argument("--end", required=True)
@@ -76,6 +80,9 @@ def main() -> None:
     elif args.cmd == "replay":
         from . import replay
         replay.run(args.start, args.end)
+    elif args.cmd == "tune":
+        from . import tune
+        tune.run(args.sport, args.trials)
     elif args.cmd == "nbamodel":
         from .models import nba_eff
         nba_eff.evaluate()

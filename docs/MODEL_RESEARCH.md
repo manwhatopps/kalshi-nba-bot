@@ -70,3 +70,23 @@ Settings are chosen on the tuning seasons by margin miss and confirmed on the ch
 about 0.05 points are noise at these sample sizes (about 420 NFL games or 1,230 NBA games per half). Winner
 percentage is reported but not tuned on: the NFL change that improved margin miss, log-loss and Brier in both halves
 lowered the raw winner count by 1.6 points, which is 14 games in 884.
+
+## Tools and data environments (surveyed 2026-12-01)
+
+What a model is "put into" matters less than what it is fed. The gap to the line is information the line has and
+the model does not (who is playing, mostly), so data sources come first and optimisers second.
+
+| Tool or source | What it is | Status here |
+|---|---|---|
+| sportsdataverse release library (GitHub, MIT) | One parquet file per league, table and season. NBA: the official injury report with every hourly edition for three seasons, player impact ratings, play-by-play, lineups, depth charts, shots. NFL: weekly ratings, QBR, depth charts, injuries, next-gen stats. College football: betting lines | **in use** via `quantsport/sdv.py`; the injury report is in the NBA model. The rest is catalogued for later |
+| Official NBA injury report, 5pm edition | Availability as it was actually known before each game | **adopted**: worth 0.11-0.16 points of margin miss; the walk-forward test no longer needs to know who played. Our own count of 30,738 listings: out 0.1% played, doubtful 1%, questionable 46%, probable 88% |
+| Player impact ratings (RAPM, BPM, SPM, a projected rating) | Season ratings that include defence | tested as the prior-season value of each player: no gain over our box-score value on both seasons (best case 11.21 / 11.00 vs 11.21 / 11.01) |
+| Optuna | Automated search over settings (Bayesian, far fewer tries than a grid) | **in use** as the tuning bench, `python -m quantsport tune`: searches on the tuning seasons, scores once on the check seasons, promotes only a challenger that gains 0.03 points on both. Every run is logged in `data/model_registry.json` |
+| Walk-forward benches | `nflmodel`, `nbamodel`, `replay` | **in use**: the only place a change is judged |
+| Gymnasium environment (`bot/sim_env.py`) | Replays real nights to compare staking rules | in use for bankroll rules; it does not improve predictions |
+| LightGBM / XGBoost | Gradient-boosted trees | installed; public projects found trees worse than a regularised linear stack for NBA winners (0.6246 vs 0.5978 log loss [R]); not adopted |
+| Bayesian state-space ratings (PyMC, Stan) | Team strength as a slowly drifting hidden value, with uncertainty | not built; a public NFL version sits 0.28 behind the line against our 0.36, so it is the main modelling candidate left |
+| the-odds-api | Sportsbook lines and their history | reachable but needs the owner's key (paid above a small free tier); would give opening lines and line moves |
+| Open-Meteo | Free weather forecasts | blocked by this environment's network rules; would let wind go into NFL totals before kickoff |
+| A language model reading injury and beat news | Turn free text into availability and minutes limits | not built; costs money per call, so it needs the owner's approval |
+| Scheduled retraining | The daily run already re-fits ratings and coefficients on every finished game | in use; the tuning bench can be added to it weekly |

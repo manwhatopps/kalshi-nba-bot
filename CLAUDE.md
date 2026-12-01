@@ -75,6 +75,12 @@ rating. A new input goes into either model only if it helps on both the tuning s
 2023-24 / 2025-26; NBA 2025-26 / 2026-27), judged on margin miss. `docs/MODEL_RESEARCH.md` lists what the best public
 models do and what was tested and rejected here: read it before trying an idea again. No public model beats the
 closing line; the aim is to get close to it and explain the game. Never present a model-versus-Kalshi gap as a bet.
+NBA availability in the walk-forward test is the official injury report as of 5pm ET on game day (`quantsport/sdv.py`,
+open data downloaded at run time to data/ext/sdv/, never committed); live games use ESPN's report with the same
+measured play rates. `python -m quantsport tune --sport nfl|nba` is the tuning bench (Optuna): a challenger replaces
+the live settings only if it gains 0.03 points of margin miss on both halves; every run is logged in
+`data/model_registry.json` and promoted settings live in `data/model_params.json`. Do not loosen that rule: the first
+NFL search found settings 0.12 better on the tuning seasons and 0.15 worse on the check seasons (FINDINGS 31).
 `python -m quantsport replay --start D --end D` runs finished games back through the pick logic using the line our
 own scans saw before kickoff (data/qs_scans/); the daily run replays the last seven days and the board's Results page
 shows it (FINDINGS 29). Judge the logic there and in `nflmodel`, never on a hand-picked game.
@@ -101,7 +107,7 @@ lacks the full raw history.
 
 ## Network
 Needs: api.elections.kalshi.com, huggingface.co, us.aws.cdn.hf.co, cas-bridge.xethub.hf.co, site.api.espn.com
-(NBA injury report). stats.nba.com
+(NBA injury report), github.com release downloads (nflverse, sportsdataverse). stats.nba.com
 blocks cloud IPs; the Hugging Face game-log dataset is the stats source.
 
 Kalshi's public (no key) rate limit allows only about 15 market-listing calls a minute (measured 2026-11-29; a listing
@@ -111,4 +117,4 @@ on disk for `KALSHI_LIST_TTL` seconds (default 900; 0 = off) under `data/ext/kal
 checked. An authenticated read-only key would lift the limit; that is the owner's step.
 
 ## Tests
-`python -m pytest -q tests` (46 tests, ~20 s).
+`python -m pytest -q tests` (48 tests, ~30 s).

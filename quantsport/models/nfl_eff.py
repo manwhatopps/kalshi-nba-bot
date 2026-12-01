@@ -39,6 +39,10 @@ SEASONS = (2022, 2023, 2024, 2025, 2026)
 # weights, bye and division modifiers, ratings fitted to earlier closing lines, and adding the points model's margin.
 PARAMS = dict(half_life=120.0, ridge=150.0, ridge_def=2.0, qb_half_life=900.0, qb_n0=500.0, qb_prior=-0.06, qb_beta=1.0, min_fit=150, use_rest=False)
 SAVE = botcfg.DATA_DIR / "nfl_eff.json"
+try:                                   # settings promoted by the tuning bench (quantsport/tune.py), if any
+    PARAMS.update(json.loads((botcfg.DATA_DIR / "model_params.json").read_text()).get("nfl", {}))
+except Exception:
+    pass
 VERSION = "nfl-eff-1"
 
 

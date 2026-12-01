@@ -15,8 +15,11 @@ that a team is the players who are in uniform tonight, weighted by the minutes t
 Settings were chosen on 2025-26 and checked on 2026-27. Back-to-backs, rest difference, plus-minus per minute, a
 "share of the usual rotation present" term and BPM-style weights were all tested; none improved both seasons.
 
-For a game not yet played, availability comes from the injury report: out 0%, doubtful 2%, questionable 57%,
-probable 93% chance of playing (rates measured by a public project, see the research note).
+Availability is the official NBA injury report as it stood at 5pm Eastern on game day (every hourly edition for
+three seasons is open data: `quantsport/sdv.py`), so the walk-forward test knows only what was public before the game.
+A listed player counts for his measured chance of playing: out 0%, doubtful 1%, questionable 46%, probable 88%,
+"available" 78% (our own count over three seasons). The report is worth about 0.1-0.15 points of margin miss; knowing
+who actually played instead of the 5pm report is no better. Tonight's games use ESPN's live report with the same rates.
 `python -m quantsport nbamodel` runs the walk-forward test against the points model and Kalshi's line.
 """
 from __future__ import annotations
@@ -29,8 +32,13 @@ import pandas as pd
 from bot import config as botcfg
 
 PARAMS = dict(half_life=80.0, ridge=6.0, p_half=400.0, n0=200.0, usual_half=30.0, min_fit=300, refit=30)
-PLAY = {"out": 0.0, "doubtful": 0.02, "questionable": 0.57, "probable": 0.93, "day-to-day": 0.57}
+# chance of playing by 5pm status, measured on 30,738 listings over three seasons (sdv.play_rates); re-measured by evaluate()
+PLAY = {"out": 0.001, "doubtful": 0.011, "questionable": 0.463, "probable": 0.883, "available": 0.777, "day-to-day": 0.463}
 SAVE = botcfg.DATA_DIR / "nba_eff.json"
+try:                                   # settings promoted by the tuning bench (quantsport/tune.py), if any
+    PARAMS.update(json.loads((botcfg.DATA_DIR / "model_params.json").read_text()).get("nba", {}))
+except Exception:
+    pass
 VERSION = "nba-eff-1"
 NEW_PLAYER = (12.0, -0.05)            # minutes and value per minute for someone with no history
 
@@ -144,13 +152,28 @@ def walk(par: dict = PARAMS, data=None) -> pd.DataFrame:
     ix = {t: i for i, t in enumerate(teams)}
     tg = tg.assign(dv=tg.game_date.values.astype("datetime64[D]").astype(int), oi=tg.team.map(ix), di=tg.opponent.map(ix))
     by_game = {k: v for k, v in L.groupby("game_id")}
+    status, covered = {}, set()
+    try:                                                   # the official report as it stood at 5pm on each game day
+        from .. import sdv
+        rep_ = sdv.injury_reports()
+        days_ = rep_.gd.values.astype("datetime64[D]").astype(int)
+        status = {(int(d_), int(p_)): str(s_).lower() for d_, p_, s_ in zip(days_, rep_.pid.values, rep_.status.values)}
+        covered = set(int(d_) for d_ in days_)
+    except Exception as e:
+        print(f"  ! official injury reports unavailable, using who actually played: {str(e)[:80]}")
     st, out, rt = State(par), [], None
     for day, gd in g.groupby(g.game_date.values.astype("datetime64[D]").astype(int), sort=True):
         rt = team_ratings(tg, day, teams, par)
         lg = st.league()
         for r in gd.itertuples():
             pl = by_game[r.game_id]
-            f = dict(box_h=st.strength(list(pl[pl.team == r.home].player_id.values), lg), box_a=st.strength(list(pl[pl.team == r.away].player_id.values), lg))
+            f = {}
+            for side, tm in (("h", r.home), ("a", r.away)):
+                ros = st.roster(tm, day)
+                if day in covered and ros:                  # roster x chance of playing, from the report before the game
+                    f["box_" + side] = st.strength(ros, lg, {p: PLAY.get(status.get((day, int(p)), ""), 1.0) for p in ros})
+                else:                                       # no report on file for that day (or a team's first game): who played
+                    f["box_" + side] = st.strength(list(pl[pl.team == tm].player_id.values), lg)
             f |= matchup(rt, ix, r.home, r.away) if rt is not None else dict(eff=np.nan, eff_total=np.nan)
             out.append(dict(game_id=r.game_id, date=r.game_date, season=r.season, home=r.home, away=r.away, margin=float(r.margin), total=float(r.total), **f))
         for r in gd.itertuples():
@@ -215,7 +238,7 @@ def upcoming(games: list[tuple[str, str]], data=None, par: dict = PARAMS, report
             report = NI.fetch(log=False)
         except Exception:
             report = pd.DataFrame(columns=["key", "tag", "injury"])
-    status = dict(zip(report.key, report.tag)) if len(report) else {}
+    status = dict(zip(report.key, report.tag)) if len(report) else {}       # ESPN's live tags: out / doubtful / questionable / probable / day-to-day
     a, b_eff, b_elo, b_box = coef["margin"]
     out = {}
     for home, away in games:

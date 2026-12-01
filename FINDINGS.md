@@ -926,6 +926,31 @@ explain and to flag.
 **Known weakness.** The NBA model underreacts to injuries: a star ruled out moves it about a point where Kalshi
 moves several.
 
+## 31. Tools and data to make the models better, and what each was worth (2026-12-01)
+
+**What matters is what the model is fed.** The gap to the line is mostly information about who is playing, so the
+search was for data first and tooling second (full table in `docs/MODEL_RESEARCH.md`).
+
+* **An open data library with what the NBA model lacked.** The sportsdataverse release library on GitHub (MIT)
+  publishes the official NBA injury report with every hourly edition for three seasons, plus player impact
+  ratings, play-by-play, lineups and depth charts, and NFL and college tables. `quantsport/sdv.py` reads it.
+* **The injury report is now in the NBA model, as it stood at 5pm Eastern on game day.** Our own count over 30,738
+  listings: a player listed out played 0.1% of the time, doubtful 1%, questionable 46%, probable 88%. With a full
+  roster and no injury information the model misses the margin by 11.32 (2025-26) and 11.17 (2026-27); with the
+  5pm report 11.21 and 11.01. Knowing who actually played instead is no better (11.16 / 11.06), so the earlier
+  test was not flattered by hindsight. On games with a Kalshi line: 11.19 against Kalshi's 10.88.
+* **Player impact ratings did not help.** Prior-season RAPM, BPM, SPM and a projected rating were each tried as
+  the player value; none improved both seasons over our box-score value.
+* **An automated tuning bench with a guard.** `python -m quantsport tune` runs an Optuna search on the tuning
+  seasons, scores the winner once on the check seasons and promotes it only if it gains 0.03 points on both. First
+  runs: the NFL search found settings 0.12 better on 2023-24 that were 0.15 worse on 2025-26; the NBA search found
+  nothing (+0.005 / -0.056). Neither was promoted. The settings chosen by hand are at the plateau: more searching
+  buys overfitting, not accuracy.
+* **Not usable yet:** sportsbook line history (needs the owner's odds-API key), weather forecasts (host blocked),
+  a language model reading injury news (costs money per call). Each needs the owner's say-so.
+* **Next modelling candidate:** a state-space team rating; a public NFL version sits 0.28 behind the line against
+  our 0.36.
+
 ## Bottom line
 * **One confirmed rule:** the in-game NBA double-double under. A walk-forward backtest that never
   sees the future activated it on 2026-04-01 and it has returned +15.6% on 605 bets since. It is
