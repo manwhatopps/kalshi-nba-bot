@@ -71,6 +71,9 @@ the line is known (`models/nfl_eff.blend_weight`; currently zero). NFL uses the 
 (`models/nfl_eff.py`, `python -m quantsport nflmodel`), which matches the points model's accuracy and can say why.
 A new input (rest, weather, injuries) goes into that model only if it helps on both the tuning seasons (2023-24) and
 the check seasons (2025-26). Never present a model-versus-Kalshi gap as a bet.
+`python -m quantsport replay --start D --end D` runs finished games back through the pick logic using the line our
+own scans saw before kickoff (data/qs_scans/); the daily run replays the last seven days and the board's Results page
+shows it (FINDINGS 29). Judge the logic there and in `nflmodel`, never on a hand-picked game.
 Keep it honest: the page says on every view that the model has not beaten Kalshi, backtest results are labelled as a
 backtest, and NFL unit stats describe the matchup without feeding the score. Our own name and design: do not copy
 another site's branding, logos or data feed.
@@ -104,4 +107,4 @@ on disk for `KALSHI_LIST_TTL` seconds (default 900; 0 = off) under `data/ext/kal
 checked. An authenticated read-only key would lift the limit; that is the owner's step.
 
 ## Tests
-`python -m pytest -q tests` (43 tests, ~15 s).
+`python -m pytest -q tests` (44 tests, ~15 s).

@@ -453,6 +453,13 @@ def build(con=None) -> dict:
         b["week"] = b.date.dt.to_period("W-TUE").astype(str)
         record["nfl_weeks"] = [dict(week=w, **score(x)) for w, x in b.groupby("week")][-8:]
     record["nfl_model"] = saved
+    try:                                             # the latest replay of finished games through the pick logic (quantsport/replay.py)
+        rp = json.loads((botcfg.DATA_DIR / "replay_latest.json").read_text())
+        record["replay"] = dict(start=rp["start"], end=rp["end"], summary=rp["summary"],
+                                games=[{k: g[k] for k in ("sport", "kick", "home", "away", "home_pts", "away_pts", "margin", "model_mu", "kalshi_mu", "pick", "pick_won", "pick_conf", "gap")}
+                                       | dict(top=(g["parts"][0] if g["parts"] else None)) for g in rp["games"]])
+    except Exception:
+        pass
     out = dict(made=now.isoformat(timespec="minutes"), games=sorted(games, key=lambda x: x["start"]), sports=sports, profiles=prof,
                units=[dict(key=k, label=l, what=w, high_good=hg) for k, l, w, hg in UNITS], record=record,
                model_version=latest.get("model_version", ""))

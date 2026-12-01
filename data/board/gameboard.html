@@ -84,6 +84,7 @@ td.drv{width:34%;min-width:110px} .track{position:relative;display:block;height:
 .track::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--muted)}
 .track i{position:absolute;top:0;bottom:0;border-radius:999px;background:var(--away)} .track i.h{background:var(--accent)}
 .why{border-color:var(--accent)}
+details summary{cursor:pointer;font-weight:600;color:var(--accent)} details .scroll{margin-top:8px}
 ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:.88rem} li{overflow-wrap:anywhere}
 .method{max-width:68ch;display:flex;flex-direction:column;gap:14px} .method h3{margin-bottom:2px}
 footer{color:var(--muted);font-size:.8rem;border-top:1px solid var(--line);padding-top:12px}
@@ -200,6 +201,16 @@ function recRow(label,s){ if(!s||!s.games) return '<tr><td>'+label+'</td><td col
   return '<tr><td>'+label+'</td><td>'+s.games+'</td><td>'+w+'</td><td>'+mw+'</td><td>'+(s.margin_err_same!=null?s.margin_err_same.toFixed(1):s.margin_err.toFixed(1))+'</td><td>'+(s.mkt_margin_err!=null?s.mkt_margin_err.toFixed(1):'–')+'</td><td>'+ats+'</td><td>'+ou+'</td></tr>'}
 function recTable(title,note,R){ return '<div class="panel"><h2>'+title+'</h2><p class="small muted">'+note+'</p><div class="scroll"><table><thead><tr><th>Sport</th><th>Games</th><th>Our winners</th><th>Kalshi favourite won</th><th>Our margin miss</th><th>Kalshi margin miss</th><th>Against Kalshi\'s spread</th><th>Against Kalshi\'s total</th></tr></thead><tbody>'
   +SPORTS.map(s=>recRow(s[1],R&&R[s[0]])).join('')+'</tbody></table></div></div>'}
+function replayPanel(P){ if(!P||!P.summary) return ''; const fr=(a,b)=>b?a+'/'+b+' ('+Math.round(100*a/b)+'%)':'–';
+  const row=(label,s)=>(!s||!s.games)?'':'<tr><td>'+label+'</td><td>'+s.games+'</td><td>'+fr(s.pick_w,s.pick_n)+'</td><td>'+Math.round(100*s.avg_conf)+'%</td><td>'+fr(s.model_w,s.pick_n)+'</td><td>'+(s.model_miss_same!=null?s.model_miss_same.toFixed(1):'–')+'</td><td>'+(s.kalshi_miss!=null?s.kalshi_miss.toFixed(1):'–')+'</td><td>'+(s.gap15_n?fr(s.gap15_model,s.gap15_n):'–')+'</td><td>'+(s.bets?sign(s.roi*100,1)+'% ± '+(s.roi_se*100).toFixed(0):'–')+'</td></tr>';
+  const nfl=(P.games||[]).filter(g=>g.sport==='NFL');
+  return '<div class="panel"><h2>Replay: '+esc(P.start)+' to '+esc(P.end)+'</h2><p class="small muted">Every finished game in that stretch run back through the pick logic. The model sees only earlier games; Kalshi\'s line is the one our own scan saw before kickoff; the pick follows Kalshi.</p>'
+  +'<div class="scroll"><table><thead><tr><th>Sport</th><th>Games</th><th>Picks won</th><th>Prices implied</th><th>Model alone</th><th>Model margin miss</th><th>Kalshi margin miss</th><th>Model\'s side when 1.5+ apart</th><th>Betting every pick</th></tr></thead><tbody>'
+  +row('NFL',P.summary.NFL)+row('NBA',P.summary.NBA)+row('College football',P.summary.NCAAF)+row('<b>All</b>',P.summary.ALL)+'</tbody></table></div>'
+  +'<p class="small muted">"Betting every pick" is the return per $1 from buying the picked side at the price we saw, after Kalshi\'s fee. Following the market earns about minus the fee on average; one weekend swings widely around that.</p>'
+  +(nfl.length?'<details><summary>NFL game by game</summary><div class="scroll"><table><thead><tr><th>Game</th><th>Model</th><th>Kalshi</th><th>Final</th><th>Pick</th><th>Biggest reason in the model</th></tr></thead><tbody>'
+    +nfl.map(g=>{const ld=m=>m==null?'–':(Math.abs(m)<0.05?'Even':(m>0?g.home:g.away)+' by '+Math.abs(m).toFixed(1));
+      return '<tr><td>'+esc(g.away)+' at '+esc(g.home)+'</td><td>'+esc(ld(g.model_mu))+'</td><td>'+esc(ld(g.kalshi_mu))+'</td><td>'+esc(g.away)+' '+g.away_pts+', '+esc(g.home)+' '+g.home_pts+'</td><td><span class="tag '+(g.pick_won?'good':'bad')+'">'+esc(g.pick)+' '+(g.pick_won?'won':'lost')+'</span></td><td style="white-space:normal">'+(g.top?esc(g.top.label)+' ('+sign(g.top.pts,1)+')':'')+'</td></tr>'}).join('')+'</tbody></table></div></details>':'')+'</div>'}
 function nflModel(M){ if(!M||!M.table) return ''; const a=M.add_to_line||{}, p=v=>v==null?'–':(v*100).toFixed(1)+'%';
   return '<div class="panel"><h2>NFL play-by-play model against the betting line</h2><p class="small muted">Every game since 2023 projected from play-by-play before it, compared with the closing betting line and with the simpler points-rating model.</p>'
   +'<div class="scroll"><table><thead><tr><th>Season</th><th>Games</th><th>Model winners</th><th>Points model</th><th>Line favourite</th><th>Model margin miss</th><th>Points model</th><th>Line</th><th>Model vs the line</th></tr></thead><tbody>'
@@ -210,6 +221,7 @@ function results(){ const R=D.record||{}, wk=R.nfl_weeks||[];
   app.innerHTML='<div><p class="eyebrow">The record</p><h1>Results</h1></div>'
   +recTable('Saved before kickoff','Only projections saved before the game started count here. Saving began '+(R.first_pick?esc(when(R.first_pick)):'today')+', so this table fills in as games finish.',R.live)
   +recTable('This season, backtest','The same model run back over this season, each game projected from ratings as they stood before it. Not saved publicly at the time, so it is a test of the method, not a record. Kalshi\'s line is its last pre-game price.',R.backtest)
+  +replayPanel(R.replay)
   +nflModel(R.nfl_model)
   +'<div class="panel"><h3>How to read it</h3><ul class="plain"><li><b>Margin miss</b> is the average number of points the projected margin was off by. Lower is better; compare the two columns.</li><li><b>Against Kalshi\'s spread / total</b> counts only games where we differed from Kalshi by a point or more, and asks which side of Kalshi\'s number the result fell on. 50% is a coin flip; a bettor needs about 52% just to cover fees.</li><li>Nothing here has shown the model beats Kalshi. That is why the fund stays in cash unless a tested rule says otherwise.</li></ul></div>'
   +(wk.length?'<div class="panel"><h2>NFL by week, backtest</h2><div class="scroll"><table><thead><tr><th>Week of</th><th>Games</th><th>Our winners</th><th>Kalshi favourite won</th><th>Our margin miss</th><th>Kalshi margin miss</th></tr></thead><tbody>'

@@ -498,3 +498,16 @@ def test_a_pick_only_leaves_kalshis_line_when_the_model_has_earned_it():
     w = board.why("NFL", r, None, eff, saved, {})
     assert w["follows"] == "Kalshi's line" and w["pick_side"] == "SF" and w["pick_margin"] == 6.2 and w["pick_conf"] == pytest.approx(0.72)
     assert "39 times" in w["basis"] and w["parts"][0]["pts"] == -5.8                  # the biggest reason is listed first, and the history is quoted
+
+
+def test_replay_scorecard_counts_picks_gaps_and_the_cost_of_betting_them():
+    from quantsport import replay
+    g = lambda **kw: dict(sport="NFL", margin=7.0, total=45.0, model_mu=3.0, model_total=44.0, kalshi_mu=1.0, kalshi_total=43.0, kalshi_p_home=0.55, pick="H", pick_conf=0.55,
+                          pick_won=True, model_won=True, gap=2.0, bet_cost=0.57, bet_pnl=0.43, parts=[dict(label="H passing", pts=2.0)]) | kw
+    s = replay.summarise([g(), g(margin=-3.0, pick_won=False, model_won=False, bet_pnl=-0.57),
+                          g(model_mu=-2.0, gap=-3.0, margin=-6.0, pick_won=False, model_won=True, bet_pnl=-0.57, parts=[dict(label="A quarterback change: X starting", pts=-2.0)])])
+    assert s["pick_w"] == 1 and s["pick_n"] == 3 and s["model_w"] == 2
+    assert s["gap15_n"] == 3 and s["gap15_model"] == 2 and s["gap3_n"] == 1 and s["gap3_model"] == 1          # result on the model's side of Kalshi's number
+    assert s["diff_winner_n"] == 1 and s["diff_winner_model"] == 1 and s["qb_change_n"] == 1
+    assert s["pnl"] == pytest.approx(0.43 - 0.57 - 0.57) and s["roi"] == pytest.approx((0.43 - 1.14) / 1.71)
+    assert s["top_reason_right"] == 2                                                                        # +2 with a home win, +2 with a home loss, -2 with an away win

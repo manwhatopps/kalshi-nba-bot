@@ -864,6 +864,36 @@ line is known. No model has, so every pick sits on Kalshi's line today, and each
 gaps that size. A gap is treated as something the model cannot see, never as a bet. The game board shows all three
 steps on each matchup page; the model's own projection is what gets saved before kickoff and graded.
 
+## 29. The pick logic replayed over Thanksgiving week (`python -m quantsport replay`, 2026-12-01)
+
+Every finished game from Wed Nov 25 to Mon Nov 30 that our daily scans saw before kickoff, run back through the pick
+logic: the model sees only earlier games, Kalshi's line is the one our own scan had in front of it (a median of 20
+hours before NFL and college kickoffs, 3 hours before NBA tips), and the pick follows Kalshi.
+
+| | games | picks won | prices implied | model alone | margin miss: model / Kalshi | model's side when 1.5+ apart | betting every pick |
+|---|---|---|---|---|---|---|---|
+| NFL | 16 | 11 (69%) | 68% | 10 (62%) | 8.2 / 8.1 | 5 of 9 | -2.0% +/- 17 |
+| NBA | 35 | 18 (51%) | 66% | 19 (54%) | 9.6 / 9.4 | 10 of 17 | -24.0% +/- 12 |
+| College football | 64 | 49 (77%) | 72% | 49 (77%) | 11.8 / 11.9 | 25 of 42 | +4.4% +/- 7 |
+| All | 115 | 78 (68%) | 69% | 78 (68%) | 10.7 / 10.7 | 40 of 68 | -4.7% +/- 6 |
+
+* **The picks did what the prices said they would:** 68% winners against 69% implied. That is the logic working as
+  designed, and it is also why following it is not a way to make money: buying every pick at the price we saw
+  returned -4.7% (+/- 5.9), which is the fee plus noise.
+* **The model alone matched the picks on winners (78 each) and on margin (10.7 each).** In one week that says the
+  model is not broken; it does not say it is as good as the line. Over 884 NFL games it is half a point worse.
+* **Where they disagreed, the model had a good week:** the result fell on its side of Kalshi's number in 40 of 68
+  games (59%), and 20 of 34 when 3+ points apart. Against that, the three-season record is 45.6% of 507 (section
+  28). One week of 68 games has a standard error of 6 points, so this is inside the noise and changes no rule. It
+  is worth watching: the replay now runs every day over the previous seven days.
+* **NBA favourites had a bad week:** 18 of 35 when the prices implied 66%. Games priced 60%+ went 16 of 24, near
+  what was implied; the coin-flip games went 3 of 13. Nothing in the logic explains that and nothing should.
+* **NFL reasons.** The model's single biggest reason pointed at the team that won in 11 of 16 games. In the 9 games
+  with a quarterback change the model missed the margin by 9.8 points and Kalshi by 9.7: the model's quarterback
+  adjustment gets it level with the market on those games, not ahead.
+* Caveat on what "replayed" means: NFL starters are taken from the schedule file, which is filled in after the
+  game, so a late quarterback switch is known to the replay when it would not have been known to us.
+
 ## Bottom line
 * **One confirmed rule:** the in-game NBA double-double under. A walk-forward backtest that never
   sees the future activated it on 2026-04-01 and it has returned +15.6% on 605 bets since. It is
