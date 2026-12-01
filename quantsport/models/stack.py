@@ -124,7 +124,10 @@ def market_table(fits: dict | None = None, rebuild: bool = False) -> pd.DataFram
         else:
             continue
         out.append(dict(ticker=r.ticker, sport=r.league, kind=r.kind, game=r.game, date=r.date, title=r.title, line=line, p_mkt=r.pre,
-                        p_model=pm, y=r.y, n_games=min(int(g.n_home), int(g.n_away))))
+                        p_model=pm, y=r.y, n_games=min(int(g.n_home), int(g.n_away)),
+                        # the game itself, so the board can rebuild Kalshi's line and grade the projection (quantsport/board.py)
+                        home=g.home, away=g.away, is_home=(None if is_home is None else bool(is_home)), mu=float(g.mu), total_hat=float(g.total),
+                        home_pts=float(g.home_pts), away_pts=float(g.away_pts)))
     d = pd.DataFrame(out)
     d.to_parquet(TABLE, index=False)
     return d

@@ -85,3 +85,11 @@ no better than paying the ask. A WAIT decision therefore means "buy if the ask i
 is NO BET, questionable is WAIT, and none of them can be a card leg. The report is read at run time; a status can
 change in the hour before tip-off, so re-run close to the game before acting on any NBA prop. Needs the host
 `site.api.espn.com` in the environment's allowed hosts.
+
+## Game board (added 2026-12-01)
+`python -m quantsport board` (also in the daily run) refreshes the game board: every NFL, NBA and college football
+game Kalshi lists, with the rating model's projected score, Kalshi's own margin, total and win chance read off its
+price ladder, and a matchup page (NFL: unit rankings, pass rate, tempo and weekly form from play-by-play). Each run
+saves the projection for games that have not started; the last save before kickoff is locked and graded on the Results
+view. The season backtest is shown separately and labelled. The page is `data/board/gameboard.html` plus
+`data/board/board.json`.

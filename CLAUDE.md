@@ -59,6 +59,16 @@ Read `docs/ARCHITECTURE.md` and `docs/OPERATING_GUIDE.md` first. Rules that must
 - `quantsport/execution.py` is the only path to an order: live_review mode + key + a signed, one-use approval
   typed by the owner at a terminal. Never issue an approval on the owner's behalf.
 
+## Game board (`quantsport/board.py`, `board_page.py`, added 2026-12-01)
+The owner's stated target: a public-style predictions site (game board, matchup page per game, a record that only
+counts picks saved before kickoff). `python -m quantsport board` saves every upcoming game's projection beside
+Kalshi's line (`board_picks` in data/quantsport.db; a started game can never be re-saved), builds
+`data/board/board.json` and `data/board/gameboard.html`. Published at https://claude.ai/artifact/RpcqUkzYy3joNBF96Egq3H
+(publish gameboard.html with files {"board.json": data/board/board.json}; same file path keeps the URL).
+Keep it honest: the page says on every view that the model has not beaten Kalshi, backtest results are labelled as a
+backtest, and NFL unit stats describe the matchup without feeding the score. Our own name and design: do not copy
+another site's branding, logos or data feed.
+
 ## Rules
 - **Paper only.** Never place real orders (`place --live`, `slip --quote --live`) unless the owner explicitly says to in the
   current conversation, with a stake limit. Defaults: `KALSHI_ENV=demo`, $2 per combo, $10 per day.
@@ -88,4 +98,4 @@ on disk for `KALSHI_LIST_TTL` seconds (default 900; 0 = off) under `data/ext/kal
 checked. An authenticated read-only key would lift the limit; that is the owner's step.
 
 ## Tests
-`python -m pytest -q tests` (39 tests, ~4 s).
+`python -m pytest -q tests` (41 tests, ~4 s).

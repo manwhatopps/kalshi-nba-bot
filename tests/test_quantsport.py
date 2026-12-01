@@ -408,3 +408,40 @@ def test_market_listings_are_cached_briefly_and_carry_when_they_were_read(tmp_pa
     monkeypatch.setenv("KALSHI_LIST_TTL", "0")
     k.markets("KXTEST")
     assert len(calls) == 3                                                        # asking for fresh, or turning the cache off, always calls Kalshi
+
+
+def test_kalshis_line_is_read_off_its_ladder_of_prices():
+    from quantsport import board
+    assert board.crossing([(2.5, 0.60), (3.5, 0.40)]) == pytest.approx(3.0)             # halfway between the two rungs
+    assert board.crossing([(2.5, 0.70), (3.5, 0.60)]) is None                            # never reaches 50%: say nothing, do not extrapolate
+    g = pd.DataFrame([dict(kind="winner", side="yes", team_code="HOU", line=float("nan"), mid=0.64),
+                      dict(kind="winner", side="yes", team_code="BAL", line=float("nan"), mid=0.36),
+                      dict(kind="spread", side="yes", team_code="HOU", line=2.5, mid=0.55), dict(kind="spread", side="yes", team_code="HOU", line=6.5, mid=0.35),
+                      dict(kind="spread", side="yes", team_code="BAL", line=2.5, mid=0.25),      # the away side winning by 3+: home margin under -2.5
+                      dict(kind="total", side="yes", team_code="", line=41.5, mid=0.58), dict(kind="total", side="yes", team_code="", line=44.5, mid=0.46),
+                      dict(kind="total", side="no", team_code="", line=44.5, mid=0.54)])
+    m = board.market_line(g, "HOU")
+    assert m["p_home"] == 0.64 and m["margin"] == pytest.approx(3.5) and m["total"] == pytest.approx(43.5)
+    assert board.market_line(g, "BAL")["margin"] == pytest.approx(-3.5)                 # the same game seen from the other bench
+
+
+def test_board_only_grades_projections_saved_before_kickoff(tmp_path):
+    from quantsport import board
+    con = store.connect(tmp_path / "b.db")
+    con.executescript(board.SCHEMA)
+    past = (pd.Timestamp.now(tz="UTC") - pd.Timedelta(hours=5)).isoformat(timespec="seconds")
+    soon = (pd.Timestamp.now(tz="UTC") + pd.Timedelta(hours=5)).isoformat(timespec="seconds")
+    row = lambda key, rec, start, mu: (key, "NFL", rec, start, "HOU", "BAL", 0, 24.0 + mu / 2, 24.0 - mu / 2, mu, 48.0, 13.0, 0.6, 0.55, 2.0, 47.0, "t")
+    for r in (row("NFL:G1", "2026-11-28T10:00:00+00:00", past, 1.0), row("NFL:G1", "2026-11-29T10:00:00+00:00", past, 3.0), row("NFL:G2", "2026-11-29T10:00:00+00:00", soon, -2.0)):
+        con.execute("INSERT INTO board_picks VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", r)
+    con.commit()
+    p = board.picks(con).set_index("game_key")
+    assert p.loc["NFL:G1", "mu"] == 3.0 and p.loc["NFL:G1", "first_mu"] == 1.0 and p.loc["NFL:G1", "revisions"] == 2    # the last save before kickoff is the pick
+    assert bool(p.loc["NFL:G1", "locked"]) and not bool(p.loc["NFL:G2", "locked"])
+    e = pd.DataFrame([dict(game_key="NFL:G1", sport="NFL", start=pd.Timestamp(past), kind="winner", side="yes", team_code="HOU", line=float("nan"), mid=0.9)])
+    e.attrs["teams"], e.attrs["preds"] = {"NFL:G1": ("BAL", "HOU", {"HOU": "HOU", "BAL": "BAL"})}, {"NFL:G1": R.Pred(9.0, 13.0, 48.0, 13.0, 10, 10)}
+    assert board.snapshot(e, con) == 0 and board.picks(con).set_index("game_key").loc["NFL:G1", "mu"] == 3.0            # a started game can never be re-saved
+    s = board.score(pd.DataFrame([dict(mu=3.0, total=48.0, home_pts=27, away_pts=20, mkt_margin=1.0, mkt_total=45.0, mkt_p_home=0.55),
+                                  dict(mu=-2.0, total=40.0, home_pts=30, away_pts=10, mkt_margin=4.0, mkt_total=44.0, mkt_p_home=0.62)]))
+    assert s["winners"] == 1 and s["mkt_winners"] == 2 and s["ats_w"] == 1 and s["ats_n"] == 2 and s["ou_w"] == 2
+    assert s["margin_err_same"] == pytest.approx((4 + 22) / 2) and s["mkt_margin_err"] == pytest.approx((6 + 16) / 2)

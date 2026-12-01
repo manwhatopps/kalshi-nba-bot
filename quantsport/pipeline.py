@@ -68,6 +68,11 @@ def run(mode: str | None = None, hours: float | None = None, top: int = 12, verb
     e = _leg_facts(k, e, hours)
     e = estimate.add_estimates(e, cfg, categories={})
     how = e.attrs.get("how", {})
+    try:                                             # the game board's ledger: this run's projection and Kalshi line for every game not yet started
+        from . import board
+        board.snapshot(e, con)
+    except Exception as ex:
+        print(f"  ! game board snapshot failed: {str(ex)[:100]}")
     # portfolio manager
     st = risk.state(con, cfg)
     guard, guard_note = risk.calibration_guard(con, cfg)
