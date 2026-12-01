@@ -61,6 +61,21 @@ class Settings:
     max_spread_for_price: float = 0.06    # a market with a wider bid-ask gap has no usable price
     stale_order_seconds: float = 120.0
     odds_api_key: str = ""
+    # ---- sharp sportsbook consensus signal
+    odds_fixture: str = ""                # path to saved Odds API responses: used instead of the network when set
+    odds_regions: str = "us,us2,eu"
+    odds_bookmakers: str = ""             # optional comma list; empty = every book in the regions
+    devig_method: str = "power"           # power | multiplicative | shin
+    min_books: int = 3                    # books quoting both sides of the exact line before a fair value is trusted
+    max_book_std: float = 0.03            # books disagreeing by more than this (probability) = stale or bad line
+    consensus_se_shade: float = 1.0       # standard errors of the consensus shaved off the side being bought (0 = off)
+    min_taker_ev_pct: float = 2.5
+    min_maker_ev_pct: float = 2.0
+    cancel_fair_drop: float = 0.015       # pull a resting bid when its fair value falls this much
+    cancel_before_tipoff_mins: float = 15.0
+    consensus_poll_seconds: float = 60.0
+    protected_exit_rate: float = 0.02     # only used with --allow-protected
+    protected_haircut: float = 0.01       # probability shaved off either side of a protected contract
     discord_webhook_url: str = ""
     telegram_bot_token: str = ""
     telegram_chat_id: str = ""
@@ -89,6 +104,12 @@ def load(**override) -> Settings:
         min_orderbook_liquidity_usd=_f("MIN_ORDERBOOK_LIQUIDITY_USD", 50), min_contracts=int(_f("MIN_CONTRACTS", 5)),
         max_net_ev_pct=_f("MAX_NET_EV_PCT", 25.0), max_spread_for_price=_f("MAX_SPREAD_FOR_PRICE", 0.06),
         stale_order_seconds=_f("STALE_ORDER_SECONDS", 120), odds_api_key=os.environ.get("ODDS_API_KEY", ""),
+        odds_fixture=os.environ.get("ODDS_API_FIXTURE", ""), odds_regions=os.environ.get("ODDS_REGIONS", "us,us2,eu"),
+        odds_bookmakers=os.environ.get("ODDS_BOOKMAKERS", ""), devig_method=os.environ.get("DEVIG_METHOD", "power").lower(),
+        min_books=int(_f("MIN_BOOKS", 3)), max_book_std=_f("MAX_BOOK_STD", 0.03), consensus_se_shade=_f("CONSENSUS_SE_SHADE", 1.0), min_taker_ev_pct=_f("MIN_TAKER_EV_PCT", 2.5),
+        min_maker_ev_pct=_f("MIN_MAKER_EV_PCT", 2.0), cancel_fair_drop=_f("CANCEL_FAIR_DROP", 0.015),
+        cancel_before_tipoff_mins=_f("CANCEL_BEFORE_TIPOFF_MINS", 15), consensus_poll_seconds=_f("CONSENSUS_POLL_SECONDS", 60),
+        protected_exit_rate=_f("PROTECTED_EXIT_RATE", 0.02), protected_haircut=_f("PROTECTED_HAIRCUT", 0.01),
         discord_webhook_url=os.environ.get("DISCORD_WEBHOOK_URL", ""), telegram_bot_token=os.environ.get("TELEGRAM_BOT_TOKEN", ""),
         telegram_chat_id=os.environ.get("TELEGRAM_CHAT_ID", ""))
     return Settings(**{**s.__dict__, **override}) if override else s

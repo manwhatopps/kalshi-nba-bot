@@ -46,8 +46,7 @@ def surprises(X: pd.DataFrame, sport: str) -> pd.DataFrame:
     ok = (X.games_played >= 5) & X.minutes.notna()
     for s in STATS[sport]:
         sd = X[f"{s}_std10"].clip(lower=max(0.5, float(X[s].std()) * 0.25))
-        z = ((X[s] - X[f"{s}_avg10"]) / sd).where(ok).clip(-3, 3)
-        out[s] = (z - z.mean()) / z.std()
+        out[s] = ((X[s] - X[f"{s}_avg10"]) / sd).where(ok).clip(-3, 3)
     return out
 
 
@@ -91,42 +90,53 @@ class CorrelationModel:
     sport: str
     table: dict = field(default_factory=dict)      # (relation, posA, statA, posB, statB) -> (rho, n)
     by_position: bool = False
+    positions: dict = field(default_factory=dict)  # name key -> position, so legs built from market names can be placed
 
     def fit(self, X: pd.DataFrame) -> "CorrelationModel":
         self.by_position = self.sport == "nfl"
         stats = list(STATS[self.sport])
         Z = surprises(X, self.sport)
         Z["pos"] = Z.position if self.by_position else "*"
-        sums, counts = defaultdict(float), defaultdict(float)
+        if "name_key" in X:
+            last = X.sort_values("game_date").drop_duplicates("name_key", keep="last")
+            self.positions = dict(zip(last.name_key, last.position))
+        # A proper correlation per pair type: sum(xy) / sqrt(sum(x^2) * sum(y^2)) over the pairs of that type, so each
+        # stat is scaled by its spread among the players it is paired for (a quarterback's passing yards are scaled
+        # among quarterbacks, not among receivers who never pass).
+        acc = defaultdict(lambda: np.zeros(4))                               # key -> [sum xy, sum x^2, sum y^2, pairs]
 
-        def add(rel, pa, a, pb, b, sxy, n):
+        def add(rel, pa, a, pb, b, sxy, sxx, syy, n):
             if n > 0:
-                sums[(rel, pa, a, pb, b)] += sxy
-                counts[(rel, pa, a, pb, b)] += n
+                acc[(rel, pa, a, pb, b)] += (sxy, sxx, syy, n)
 
         for _, g in Z.groupby("game_id", sort=False):
             teams = {}
             for (team, pos), t in g.groupby(["team", "pos"], sort=False):
                 v = t[stats].to_numpy(float)
-                m = ~np.isnan(v)
-                v0 = np.where(m, v, 0.0)
-                teams.setdefault(team, {})[pos] = (v0.sum(0), m.sum(0).astype(float), v0.T @ v0, m.T.astype(float) @ m.astype(float))
+                m = (~np.isnan(v)).astype(float)
+                v0 = np.where(m > 0, v, 0.0)
+                teams.setdefault(team, {})[pos] = (v0.sum(0), m.sum(0), v0.T @ v0, m.T @ m, (v0 ** 2).T @ m, (v0 ** 2).sum(0))
             names = list(teams)
             for team in names:
-                for pa, (sa, na, xa, ca) in teams[team].items():
+                for pa, (sa, na, xa, ca, qa, q2a) in teams[team].items():
                     for i, a in enumerate(stats):
                         for j, b in enumerate(stats):
                             if i != j:
-                                add("same", pa, a, pa, b, xa[i, j], ca[i, j])
-                            add("team", pa, a, pa, b, sa[i] * sa[j] - xa[i, j], na[i] * na[j] - ca[i, j])
-                            for pb, (sb, nb, _, _) in teams[team].items():
+                                add("same", pa, a, pa, b, xa[i, j], qa[i, j], qa[j, i], ca[i, j])
+                            add("team", pa, a, pa, b, sa[i] * sa[j] - xa[i, j], q2a[i] * na[j] - qa[i, j], na[i] * q2a[j] - qa[j, i],
+                                na[i] * na[j] - ca[i, j])
+                            for pb, (sb, nb, _, _, _, q2b) in teams[team].items():
                                 if pb != pa:
-                                    add("team", pa, a, pb, b, sa[i] * sb[j], na[i] * nb[j])
+                                    add("team", pa, a, pb, b, sa[i] * sb[j], q2a[i] * nb[j], na[i] * q2b[j], na[i] * nb[j])
                             for other in names:
                                 if other != team:
-                                    for pb, (sb, nb, _, _) in teams[other].items():
-                                        add("opp", pa, a, pb, b, sa[i] * sb[j], na[i] * nb[j])
-        self.table = {k: (float(sums[k] / counts[k] * counts[k] / (counts[k] + SHRINK_N)), int(counts[k])) for k in counts}
+                                    for pb, (sb, nb, _, _, _, q2b) in teams[other].items():
+                                        add("opp", pa, a, pb, b, sa[i] * sb[j], q2a[i] * nb[j], na[i] * q2b[j], na[i] * nb[j])
+        self.table = {}
+        for k, (sxy, sxx, syy, n) in acc.items():
+            if sxx > 1e-9 and syy > 1e-9 and n >= 30:
+                r = float(np.clip(sxy / np.sqrt(sxx * syy), -1, 1))
+                self.table[k] = (r * n / (n + SHRINK_N), int(n))
         return self
 
     def rho(self, a: Leg, b: Leg) -> float:
@@ -160,3 +170,19 @@ class CorrelationModel:
         r = [dict(relation=k[0], a=f"{k[1]} {k[2]}".strip("* "), b=f"{k[3]} {k[4]}".strip("* "), rho=v[0], pairs=v[1]) for k, v in self.table.items()]
         d = pd.DataFrame(r)
         return d.reindex(d.rho.abs().sort_values(ascending=False).index).head(n) if len(d) else d
+
+    def to_json(self, path) -> None:
+        import json
+        from pathlib import Path
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
+        Path(path).write_text(json.dumps(dict(sport=self.sport, by_position=self.by_position, positions=self.positions,
+                                              table=[[*k, round(v[0], 5), v[1]] for k, v in self.table.items()])))
+
+    @classmethod
+    def from_json(cls, path) -> "CorrelationModel | None":
+        import json
+        from pathlib import Path
+        if not Path(path).exists():
+            return None
+        d = json.loads(Path(path).read_text())
+        return cls(d["sport"], {tuple(r[:5]): (r[5], r[6]) for r in d["table"]}, d["by_position"], d.get("positions", {}))

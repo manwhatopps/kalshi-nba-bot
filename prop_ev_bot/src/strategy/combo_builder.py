@@ -104,3 +104,21 @@ def build(legs: list[Leg], corr: CorrelationModel | None, lim: E.Limits, *, size
                 out.append(c)
     key = lambda c: (c.joint_p / c.reference_price) if c.reference_price else c.lift
     return sorted(out, key=key, reverse=True)[:top]
+
+
+def judge_quote(joint_p: float, quote_price, lim: E.Limits, *, contracts: int = 100, fee_type: str = "quadratic", multiplier=1) -> dict:
+    """Is a maker's combo quote worth taking? Net EV is measured against the joint fair probability after Kalshi's taker
+    fee on the combo market, exactly as for a single contract."""
+    px = Decimal(str(quote_price))
+    if not (0 < px < 1):
+        return dict(accept=False, net_ev_pct=-100.0, break_even=1.0, reason="not a valid price")
+    ev, be, fee = E._ev(joint_p, px, contracts, E._fee_kw(fee_type, multiplier, "taker"))
+    ok = ev * 100 >= lim.min_ev_pct_combo
+    return dict(accept=bool(ok), net_ev_pct=ev * 100, break_even=be, fee=fee,
+                reason="" if ok else f"net EV {ev * 100:.1f}% is under the {lim.min_ev_pct_combo:.1f}% combo minimum")
+
+
+def sharp_combos(legs: list[Leg], corr: CorrelationModel | None, lim: E.Limits, **kw) -> list[Combo]:
+    """Combos whose leg probabilities are sportsbook-consensus fair values (each leg's `prob`), joined with the measured
+    box-score correlations through the Gaussian copula. The copula keeps every marginal exactly as the books price it."""
+    return build([l for l in legs if 0 < l.prob < 1], corr, lim, sizes=kw.pop("sizes", (2, 3)), **kw)

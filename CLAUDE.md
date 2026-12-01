@@ -90,8 +90,8 @@ another site's branding, logos or data feed.
 
 ## Prop +EV bot (`prop_ev_bot/`, added 2026-12-01)
 A self-contained Kalshi-only player prop and combo bot built to the owner's spec; its own README is the guide. Run from
-inside the folder with the repo's venv: `python -m pytest tests` (97 tests), `python main.py --sport nba|nfl --mode
-backtest|scan|trade`. It reads this repo's `data/prop_pre*.parquet`, `data/results*.parquet` and `data/game_pre.parquet`
+inside the folder with the repo's venv: `python -m pytest tests` (140 tests), `python main.py --sport nba|nfl --mode
+backtest|scan|trade [--signal sharp_consensus|ml]`. It reads this repo's `data/prop_pre*.parquet`, `data/results*.parquet` and `data/game_pre.parquet`
 as its Kalshi price history; everything else it downloads to `prop_ev_bot/data/` (ignored by git).
 Rules that must not be weakened (FINDINGS 32):
 - The probability it bets on is Kalshi's price moved toward the model by the weight the model earned on earlier
@@ -100,6 +100,13 @@ Rules that must not be weakened (FINDINGS 32):
 - A market with a bid-ask gap over 6c has no price; an edge over 25% is a data error; a resting bid is never credited
   with the spread; prices are re-read from the order book before a decision.
 - Standard and protected (`...PROT`) markets are separate contracts with separate prices and are never mixed.
+- `--signal sharp_consensus` (default since 2026-12-01, owner's request) prices from de-vigged sportsbook lines
+  (`src/signals/sharp_consensus.py`): exact half-point line only (Over 6.5 = Kalshi 7+), at least 3 books on both sides,
+  disagreement guard, protected markets excluded unless `--allow-protected`. Maker-first router (`ev_engine.route`): edge
+  is fair minus (bid + maker fee), never the spread; resting bids are pulled on a 1.5c fair-value drop, a pulled line, or
+  15 minutes before the start (`bot.cancel_stale_orders`). It is UNPROVEN: no sportsbook history exists to backtest it and
+  it has only run on mock prices (no `ODDS_API_KEY`; the key is a URL parameter and belongs only in the owner's `.env`).
+  Never describe its output as an edge until it has a paper record. Production refuses to trade on mock prices.
 - Real money needs `--env prod --confirm-live` and `KALSHI_ENV=prod`, `LIVE_TRADING_ENABLED=true`, `PAPER_MODE=false`
   in `.env`, all at once. The demo order path and the combo RFQ path are tested against a mocked exchange only: the
   first real run must be on Demo, and the RFQ quote-side reading must be confirmed there with one small combo.

@@ -974,6 +974,19 @@ midpoint looked like a 1,400% edge), and a resting bid inside the spread must no
 25). Both are now guards with tests. Also found in the price history: when the last YES print and the last NO print add
 to under $1, one of them is stale; those markets are scored but not traded.
 
+## 33. A second signal for the prop bot: sportsbook consensus (built 2026-12-01, not yet tested on real prices)
+
+Because finding 32 says the box-score model lacks what the market knows, the owner asked for a top-down signal: fair
+value from de-vigged sportsbook lines (`prop_ev_bot/src/signals/sharp_consensus.py`), traded maker-first with resting
+bids that are cancelled when the books move. It is built and covered by tests, and both sports scan end to end, but
+only on mock book prices: there is no sportsbook key here and no archive of book prop prices to backtest against. It is
+a hypothesis, not a finding. What would make it one: a paper record of its bids against Kalshi's closing price and the
+results. Finding 25 still stands as the warning: resting bids on these markets were measured to suffer adverse selection.
+
+One bug found on the way: the NFL correlation table was scaling each stat across all positions (most players have zero
+passing yards), which inflated position pairs: quarterback passing yards against one receiver's yards read 0.75 and is
+0.24. The combo joint probabilities printed in the first NFL scan were too high for that reason.
+
 ## Bottom line
 * **One confirmed rule:** the in-game NBA double-double under. A walk-forward backtest that never
   sees the future activated it on 2026-04-01 and it has returned +15.6% on 605 bets since. It is

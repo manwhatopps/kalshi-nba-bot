@@ -4,7 +4,71 @@ Kalshi only. It prices player props (and combos) from a distribution model, char
 order-book slippage, and trades only what is still worth it afterwards. **It starts in paper mode on the Demo exchange
 and cannot send a real-money order unless four separate switches are turned on.**
 
-## What the backtest says (read this first)
+## Signal 1 (default): sharp sportsbook consensus, maker first
+
+Added 2026-12-01 because of the result below: the box-score model cannot see lineups, injuries or sharp money, and
+sportsbooks can. `--signal sharp_consensus` prices each Kalshi prop from de-vigged sportsbook prices instead of from the
+model; `--signal ml` keeps the old path.
+
+**Status: built and tested, not yet proven.** There is no archive of sportsbook prop prices here, so this signal has no
+backtest. Every run so far used mock book prices. Treat it as a hypothesis to paper-trade, then run on Demo, before any
+money: it has earned nothing yet.
+
+How a contract gets a fair value (`src/signals/sharp_consensus.py`):
+
+* **Exact line only.** Over 6.5 is Kalshi's `7+` YES and Under 6.5 its NO. Over 6.5 is never used for `6+` or `8+`, and a
+  whole-number line (which can push) is never used. No exact line, no price.
+* **Same player, same game.** Names lose accents, punctuation and Jr./Sr./III and go through a nickname table; the game
+  date and both teams must agree.
+* **De-vig per book**, power method by default (`--devig multiplicative|shin`).
+* **At least 3 books** quoting both sides of that exact line (`MIN_BOOKS`). One-sided prices (most books' anytime
+  touchdown, alternate lines) cannot be de-vigged and are skipped.
+* **Weighted consensus**: Pinnacle and Circa 3, BetOnline 2, DraftKings, FanDuel and LowVig 1.5, most others 1, soft
+  books less. Kalshi itself is never counted.
+* **Disagreement guard**: if the books' no-vig numbers spread by more than `MAX_BOOK_STD` (3 points) the line is treated
+  as stale and rejected.
+* **Protected markets are not compared** unless `--allow-protected`, which converts the standard fair value to the
+  protected contract's worth and then shaves `PROTECTED_HAIRCUT` off the side being bought.
+
+How it is traded (`route()` in `src/strategy/ev_engine.py`):
+
+* **Maker (first choice, spread of 2c or more):** rest at the highest price that still leaves `MIN_MAKER_EV_PCT` (2%)
+  between fair value and the bid plus the exact maker fee. Edge is `fair - (bid + maker fee)` and nothing else: the
+  width of Kalshi's spread is never counted. The bid never crosses (at most 1c under the ask) and is not posted behind
+  the current best bid.
+* **Taker (1c spreads):** only if the book-walked average price returns `MIN_TAKER_EV_PCT` (2.5%) after the exact taker
+  fee and the best price level holds `MIN_ORDERBOOK_LIQUIDITY_USD`.
+* **Stale-quote protection** (`cancel_stale_orders()` in `src/execution/bot.py`), run every `CONSENSUS_POLL_SECONDS`
+  before anything new is placed. A resting bid is cancelled when its fair value has fallen 1.5c, when the books stop
+  giving a trusted price for that exact line (pulled, fewer than 3 books, or disagreeing), or 15 minutes before the
+  start. The bid is also sent with that cutoff as its expiry, so Kalshi removes it even if the bot is down.
+* **Combos:** each leg's probability is the book fair value; legs are joined with the measured correlations through the
+  Gaussian copula, and a maker's quote is accepted only at or below the walk-away price after the combo fee.
+
+Two choices of mine that go beyond the brief; both can be switched off:
+
+* `CONSENSUS_SE_SHADE=1.0` takes one standard error of the consensus off the side being bought, so an edge smaller than
+  the books' own disagreement is not acted on. Set 0 to use the consensus as it is.
+* Maker is preferred whenever the spread allows it, even when taking would also clear, because it pays no taker fee.
+
+What you need to run it for real:
+
+* `ODDS_API_KEY` from the-odds-api.com in your own `.env`. The key is sent as a URL parameter; the code never logs a URL.
+* Budget for credits. As I understand their pricing, one game costs markets x regions per request: the default nine
+  markets and three regions is 27 credits a game, so an 8-game slate polled every minute is about 13,000 credits an hour.
+  Naming up to ten books in `ODDS_BOOKMAKERS` counts as one region. Check this against your plan before polling.
+* Expect far fewer matches than the mock shows: books post one main two-way line per player and stat, Kalshi lists a
+  ladder, and only the exact line is used.
+* With no key and no `ODDS_API_FIXTURE`, the scan runs on **mock** book prices built from Kalshi's own midpoints. The
+  output is labelled MOCK, proves only that the pipeline runs, and production refuses to trade on it.
+
+```bash
+python main.py --sport nba --mode scan --signal sharp_consensus            # the default signal
+python main.py --sport nba --mode scan --odds-fixture saved_odds.json      # saved Odds API responses instead of the network
+python main.py --sport nba --mode trade --env demo --cycles 30             # maker-first loop; PAPER_MODE=true sends nothing
+```
+
+## Signal 2: the box-score model (`--signal ml`), and what its backtest says
 
 Walk-forward test on real Kalshi pre-game taker prices, every prediction made on games the model had not seen
 (`python main.py --sport nba --mode backtest`, run 2026-12-01):
@@ -34,10 +98,11 @@ cd prop_ev_bot
 python -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env                 # defaults: KALSHI_ENV=demo, PAPER_MODE=true, LIVE_TRADING_ENABLED=false
-python -m pytest tests               # 97 tests, about 40 seconds, no network
+python -m pytest tests               # 140 tests, about 40 seconds, no network
 
-python main.py --sport nba --mode backtest            # walk-forward test on real Kalshi prices
-python main.py --sport nba --mode scan                # read-only scan of today's markets, no API key
+python main.py --sport nba --mode backtest            # walk-forward test of the box-score model on real Kalshi prices
+python main.py --sport nba --mode scan                # read-only scan, sportsbook-consensus signal (mock books without a key)
+python main.py --sport nba --mode scan --signal ml    # read-only scan priced by the box-score model
 python main.py --sport nfl --mode scan --days 6
 python main.py --sport nba --mode trade --env demo    # Demo exchange; with PAPER_MODE=true nothing is sent
 ```
@@ -79,6 +144,7 @@ request is made: `--env prod` **and** `--confirm-live` on the command line, and 
 | Features | `src/features/pipeline.py` | Rolling form, minutes and usage, rest, pace, defence versus position, market lines, teammates listed out. Every input is dated before the game |
 | Model | `src/models/prop_model.py` | LightGBM quantile regressions (points, PRA, yards) and count models (rebounds, assists, threes, receptions, touchdowns) giving a full distribution, so any line can be priced; isotonic calibration on a later slice, clamped to 0.15 |
 | Weight | `src/models/blend.py` | How far the model may move Kalshi's price: fitted on earlier markets, less three standard errors |
+| Sharp signal | `src/signals/sharp_consensus.py` | The Odds API client, exact line mapping, name matching, de-vig (power, multiplicative, Shin), weighted multi-book consensus and its guards |
 | Correlation | `src/models/correlation.py` | Measured same-game correlations and a Gaussian copula for the joint probability of a combo |
 | EV engine | `src/strategy/ev_engine.py` | Both sides, book VWAP for the size it would buy, quarter Kelly, taker versus resting bid, lot-size and liquidity guards, per-trade / game / player / day limits |
 | Combo builder | `src/strategy/combo_builder.py` | Legal leg sets, joint probability, walk-away price |
@@ -132,6 +198,6 @@ Checked against docs.kalshi.com on 2026-12-01; the code follows the documentatio
   repository found combo makers quote well under fair value, so expect quotes to be rejected.
 * The backtest fills at the price a real taker paid about an hour before the game, with at most 200 contracts per
   market, and does not simulate resting orders.
-* No sportsbook benchmark is active without `ODDS_API_KEY`; nothing depends on it.
+* The sportsbook-consensus signal has never been run on real book prices or backtested; see its section above.
 * Demo trading and the live RFQ flow are covered by tests against a mocked exchange. They have not been run against
   Kalshi with a real key, because no key exists in the build environment.
