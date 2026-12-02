@@ -140,4 +140,4 @@ on disk for `KALSHI_LIST_TTL` seconds (default 900; 0 = off) under `data/ext/kal
 checked. An authenticated read-only key would lift the limit; that is the owner's step.
 
 ## Tests
-`python -m pytest -q tests` (48 tests, ~30 s).
+`python -m pytest -q tests` (49 tests, ~30 s).

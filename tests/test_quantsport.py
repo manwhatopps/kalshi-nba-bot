@@ -447,6 +447,21 @@ def test_board_only_grades_projections_saved_before_kickoff(tmp_path):
     assert s["margin_err_same"] == pytest.approx((4 + 22) / 2) and s["mkt_margin_err"] == pytest.approx((6 + 16) / 2)
 
 
+def test_board_grades_the_right_meeting_when_teams_play_twice(monkeypatch):
+    from quantsport import board
+    res = pd.DataFrame([dict(date=pd.Timestamp("2026-11-10"), home="BOS", away="NYK", home_pts=110.0, away_pts=100.0),
+                        dict(date=pd.Timestamp("2026-12-01"), home="BOS", away="NYK", home_pts=95.0, away_pts=120.0)])
+    monkeypatch.setattr(board.G, "results", lambda sport: res)
+    monkeypatch.setitem(board.SEASON_START, "NBA", "2026-10-01")
+    p = pd.DataFrame([dict(sport="NBA", home="BOS", away="NYK", start="2026-11-11T00:30:00+00:00", locked=True),     # the evening of Nov 10
+                      dict(sport="NBA", home="BOS", away="NYK", start="2026-12-02T00:30:00+00:00", locked=True),
+                      dict(sport="NBA", home="BOS", away="NYK", start="2026-12-20T00:30:00+00:00", locked=True),     # not played yet
+                      dict(sport="NBA", home="BOS", away="NYK", start="2026-12-02T00:30:00+00:00", locked=False)])
+    g = board.grade(p)
+    assert list(g.home_pts[:2]) == [110.0, 95.0] and list(g.away_pts[:2]) == [100.0, 120.0]       # the earlier game keeps its own score
+    assert g.home_pts[2:].isna().all()
+
+
 def _toy_nfl(seed=0, games=260):
     """Four teams with known passing strength; team A's passing was earned by a strong quarterback."""
     rng = np.random.default_rng(seed)

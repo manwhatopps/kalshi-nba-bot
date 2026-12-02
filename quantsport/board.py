@@ -234,12 +234,15 @@ def grade(p: pd.DataFrame) -> pd.DataFrame:
         except Exception:
             res = pd.DataFrame(columns=["date", "home", "away", "home_pts", "away_pts"])
         res = res[res.date >= pd.Timestamp(SEASON_START[sport])]
-        idx = {(r.home, r.away): r for r in res.itertuples()}
+        idx = {}
+        for r in res.itertuples():                              # the same teams meet in the same building more than once a season
+            idx.setdefault((r.home, r.away), []).append(r)
         hp, ap = [], []
         for r in g.itertuples():
-            f = idx.get((r.home, r.away))
             day = pd.to_datetime(r.start, utc=True).tz_convert("America/New_York").tz_localize(None).normalize()
-            ok = f is not None and abs((f.date - day).days) <= 1 and r.locked
+            near = [x for x in idx.get((r.home, r.away), []) if abs((x.date - day).days) <= 1]
+            f = min(near, key=lambda x: abs((x.date - day).days)) if near else None
+            ok = f is not None and r.locked
             hp.append(f.home_pts if ok else np.nan)
             ap.append(f.away_pts if ok else np.nan)
         out.append(g.assign(home_pts=hp, away_pts=ap))
