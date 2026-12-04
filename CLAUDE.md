@@ -124,6 +124,10 @@ results from Kalshi, grades paper trades, re-runs the studies, builds tonight's 
 `reports/YYYY-MM-DD.md`. Afterwards commit `data/ledger/`, `reports/`, and the summary parquet/json files
 under `data/` that `.gitignore` allow-lists, then push to `main`.
 
+**Trade source closed off (found 2026-12-04):** the Hugging Face dataset `TimeSeventeen/Kalshi` is now gated with manual approval, so
+downloads without an approved account return 401 and the last day of fills on disk is 2026-12-01. The fill-based studies stop
+updating until the owner requests access on the dataset page and provides a token. Do not look for a way around the gate.
+
 Raw trade files (`data/trades/`, ~25 MB per day) are not in git. Summaries (`data/fills_agg.parquet`,
 `data/first_touch.parquet`) are, and are updated incrementally — never rebuild them on a machine that
 lacks the full raw history.
