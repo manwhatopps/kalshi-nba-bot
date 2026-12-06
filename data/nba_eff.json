@@ -1,6 +1,6 @@
 {
  "version": "nba-eff-1",
- "made": "2026-12-05T21:52+00:00",
+ "made": "2026-12-06T22:10+00:00",
  "params": {
   "half_life": 80.0,
   "ridge": 6.0,
@@ -13,13 +13,13 @@
  "table": [
   {
    "season": "all",
-   "games": 2477,
-   "eff_winners": 0.6794509487,
-   "elo_winners": 0.6717803795,
-   "eff_miss": 11.2063054784,
-   "elo_miss": 11.3034200389,
-   "eff_total_miss": 14.851304123,
-   "elo_total_miss": 14.8339314201,
+   "games": 2479,
+   "eff_winners": 0.6793061718,
+   "elo_winners": 0.6712384026,
+   "eff_miss": 11.2103633236,
+   "elo_miss": 11.3077497344,
+   "eff_total_miss": 14.8576898787,
+   "elo_total_miss": 14.8388436923,
    "line_games": 1478,
    "line_winners": 0.6948579161,
    "line_miss": 10.8805168247,
@@ -27,7 +27,7 @@
    "ats": 0.4793296089,
    "ats_n": 895.0,
    "line_total_miss": 14.561249004,
-   "eff_total_miss_line_games": 15.047084674
+   "eff_total_miss_line_games": 15.0471320678
   },
   {
    "season": "2024-25",
@@ -54,8 +54,8 @@
    "elo_winners": 0.6837398374,
    "eff_miss": 11.208879126,
    "elo_miss": 11.3336145912,
-   "eff_total_miss": 15.0246252547,
-   "elo_total_miss": 14.9476186483,
+   "eff_total_miss": 15.0237672205,
+   "elo_total_miss": 14.9458696887,
    "line_games": 1225,
    "line_winners": 0.6946938776,
    "line_miss": 10.8787025436,
@@ -63,17 +63,17 @@
    "ats": 0.4746666667,
    "ats_n": 750.0,
    "line_total_miss": 14.586585494,
-   "eff_total_miss_line_games": 15.0272867424
+   "eff_total_miss_line_games": 15.026423544
   },
   {
    "season": "2026-27",
-   "games": 324,
-   "eff_winners": 0.6790123457,
-   "elo_winners": 0.6543209877,
-   "eff_miss": 10.857907422,
-   "elo_miss": 11.086960795,
-   "eff_total_miss": 15.1044065284,
-   "elo_total_miss": 15.0432631358,
+   "games": 326,
+   "eff_winners": 0.6779141104,
+   "elo_winners": 0.6503067485,
+   "eff_miss": 10.8909018831,
+   "elo_miss": 11.121213045,
+   "eff_total_miss": 15.1546502883,
+   "elo_total_miss": 15.0859320924,
    "line_games": 253,
    "line_winners": 0.6956521739,
    "line_miss": 10.8893013872,
@@ -81,7 +81,7 @@
    "ats": 0.5034482759,
    "ats_n": 145.0,
    "line_total_miss": 14.4386724671,
-   "eff_total_miss_line_games": 15.1428659714
+   "eff_total_miss_line_games": 15.1473187598
   }
  ],
  "add_to_line": {
