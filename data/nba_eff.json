@@ -1,6 +1,6 @@
 {
  "version": "nba-eff-1",
- "made": "2026-12-07T21:54+00:00",
+ "made": "2026-12-08T22:00+00:00",
  "params": {
   "half_life": 80.0,
   "ridge": 6.0,
@@ -13,21 +13,21 @@
  "table": [
   {
    "season": "all",
-   "games": 2479,
-   "eff_winners": 0.6793061718,
-   "elo_winners": 0.6712384026,
-   "eff_miss": 11.2103633236,
-   "elo_miss": 11.3077497344,
-   "eff_total_miss": 14.8576898787,
-   "elo_total_miss": 14.8388436923,
+   "games": 2490,
+   "eff_winners": 0.6787148594,
+   "elo_winners": 0.6710843373,
+   "eff_miss": 11.21505561,
+   "elo_miss": 11.3124915337,
+   "eff_total_miss": 14.8443410824,
+   "elo_total_miss": 14.8263722537,
    "line_games": 1478,
    "line_winners": 0.6948579161,
    "line_miss": 10.8805168247,
-   "eff_miss_line_games": 11.1888968375,
+   "eff_miss_line_games": 11.1898806728,
    "ats": 0.4793296089,
    "ats_n": 895.0,
    "line_total_miss": 14.561249004,
-   "eff_total_miss_line_games": 15.0471320678
+   "eff_total_miss_line_games": 15.0469007633
   },
   {
    "season": "2024-25",
@@ -36,8 +36,8 @@
    "elo_winners": 0.661971831,
    "eff_miss": 11.3251737165,
    "elo_miss": 11.3391659714,
-   "eff_total_miss": 14.5314881193,
-   "elo_total_miss": 14.6089490077,
+   "eff_total_miss": 14.531301198,
+   "elo_total_miss": 14.6042006599,
    "line_games": 0,
    "line_winners": null,
    "line_miss": null,
@@ -54,8 +54,8 @@
    "elo_winners": 0.6837398374,
    "eff_miss": 11.208879126,
    "elo_miss": 11.3336145912,
-   "eff_total_miss": 15.0237672205,
-   "elo_total_miss": 14.9458696887,
+   "eff_total_miss": 15.026157326,
+   "elo_total_miss": 14.9518342103,
    "line_games": 1225,
    "line_winners": 0.6946938776,
    "line_miss": 10.8787025436,
@@ -63,47 +63,47 @@
    "ats": 0.4746666667,
    "ats_n": 750.0,
    "line_total_miss": 14.586585494,
-   "eff_total_miss_line_games": 15.026423544
+   "eff_total_miss_line_games": 15.0286054106
   },
   {
    "season": "2026-27",
-   "games": 326,
-   "eff_winners": 0.6779141104,
-   "elo_winners": 0.6503067485,
-   "eff_miss": 10.8909018831,
-   "elo_miss": 11.121213045,
-   "eff_total_miss": 15.1546502883,
-   "elo_total_miss": 15.0859320924,
+   "games": 337,
+   "eff_winners": 0.6735905045,
+   "elo_winners": 0.649851632,
+   "eff_miss": 10.9359994172,
+   "elo_miss": 11.1623376263,
+   "eff_total_miss": 15.0381150693,
+   "elo_total_miss": 14.9769543737,
    "line_games": 253,
    "line_winners": 0.6956521739,
    "line_miss": 10.8893013872,
-   "eff_miss_line_games": 11.1216777896,
+   "eff_miss_line_games": 11.1274252546,
    "ats": 0.5034482759,
    "ats_n": 145.0,
    "line_total_miss": 14.4386724671,
-   "eff_total_miss_line_games": 15.1473187598
+   "eff_total_miss_line_games": 15.1354126672
   }
  ],
  "add_to_line": {
-  "coef": -0.08414897448035534,
-  "z": -0.6708391661319267,
-  "line": 1.104072947018584,
+  "coef": -0.08579098018677846,
+  "z": -0.6839093400424859,
+  "line": 1.1054739037436692,
   "n": 1478
  },
  "gaps": [
   {
    "lo": 1.5,
    "hi": 3.0,
-   "n": 455,
-   "model_side": 213,
-   "share": 0.46813186813186813
+   "n": 456,
+   "model_side": 214,
+   "share": 0.4692982456140351
   },
   {
    "lo": 3.0,
    "hi": 5.0,
-   "n": 294,
-   "model_side": 143,
-   "share": 0.48639455782312924
+   "n": 293,
+   "model_side": 142,
+   "share": 0.48464163822525597
   },
   {
    "lo": 5.0,

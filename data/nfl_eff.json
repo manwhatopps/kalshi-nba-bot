@@ -1,6 +1,6 @@
 {
  "version": "nfl-eff-1",
- "made": "2026-12-07T21:54+00:00",
+ "made": "2026-12-08T21:55+00:00",
  "params": {
   "half_life": 120.0,
   "ridge": 150.0,
@@ -15,18 +15,18 @@
  "table": [
   {
    "season": "all",
-   "games": 897,
-   "eff_winners": 0.6312849162,
-   "elo_winners": 0.6413407821,
-   "line_winners": 0.6815642458,
-   "eff_miss": 10.0155180731,
-   "elo_miss": 10.1210501752,
-   "line_miss": 9.6477146042,
-   "eff_total_miss": 10.462094,
-   "elo_total_miss": 10.6125849255,
-   "line_total_miss": 10.1984392419,
-   "ats": 0.4669338677,
-   "ats_n": 499
+   "games": 898,
+   "eff_winners": 0.6316964286,
+   "elo_winners": 0.6417410714,
+   "line_winners": 0.6819196429,
+   "eff_miss": 10.0292527192,
+   "elo_miss": 10.1299695935,
+   "line_miss": 9.6597995546,
+   "eff_total_miss": 10.4546306959,
+   "elo_total_miss": 10.6083557263,
+   "line_total_miss": 10.1920935412,
+   "ats": 0.466,
+   "ats_n": 500
   },
   {
    "season": "2023",
@@ -68,44 +68,44 @@
    "elo_miss": 10.1653914158,
    "line_miss": 9.6701754386,
    "eff_total_miss": 10.5784949977,
-   "elo_total_miss": 10.7330295028,
+   "elo_total_miss": 10.7324844963,
    "line_total_miss": 10.4228070175,
    "ats": 0.4397590361,
    "ats_n": 166
   },
   {
    "season": "2026",
-   "games": 192,
-   "eff_winners": 0.6492146597,
-   "elo_winners": 0.6335078534,
-   "line_winners": 0.6753926702,
-   "eff_miss": 9.4526536695,
-   "elo_miss": 9.6432769798,
-   "line_miss": 9.265625,
-   "eff_total_miss": 11.2735913151,
-   "elo_total_miss": 11.2259291286,
-   "line_total_miss": 10.546875,
-   "ats": 0.4736842105,
-   "ats_n": 95
+   "games": 193,
+   "eff_winners": 0.6510416667,
+   "elo_winners": 0.6354166667,
+   "line_winners": 0.6770833333,
+   "eff_miss": 9.5194753102,
+   "elo_miss": 9.6872532015,
+   "line_miss": 9.3238341969,
+   "eff_total_miss": 11.234661033,
+   "elo_total_miss": 11.2038781531,
+   "line_total_miss": 10.5155440415,
+   "ats": 0.46875,
+   "ats_n": 96
   }
  ],
  "add_to_line": {
-  "coef": -0.01968367876296796,
-  "z": -0.11978205817992593,
-  "line": 1.169126273884328,
-  "n": 897
+  "coef": -0.026302583647504128,
+  "z": -0.160056311308629,
+  "line": 1.177257767445196,
+  "n": 898
  },
  "elo_add_to_line": {
-  "coef": -0.08429169322632221,
-  "z": -0.6214704493005622
+  "coef": -0.07783211133623394,
+  "z": -0.5737239929012258
  },
  "gaps": [
   {
    "lo": 1.5,
    "hi": 3.0,
-   "n": 277,
+   "n": 278,
    "model_side": 127,
-   "share": 0.4584837545126354
+   "share": 0.4568345323741007
   },
   {
    "lo": 3.0,

@@ -1,6 +1,6 @@
 {
- "run_id": "20261207T215239-f70d",
- "ts": "2026-12-07T21:53:31+00:00",
+ "run_id": "20261208T215358-c7b1",
+ "ts": "2026-12-08T21:54:40+00:00",
  "mode": "paper",
  "cfg": {
   "mode": "paper",
@@ -97,7 +97,7 @@
   "cash": 99.54544557162247,
   "exposure": 0.0,
   "realized": -0.45455442837753735,
-  "day": 2.4953233368169627,
+  "day": 0.0,
   "week": 1.4953233368169627,
   "week_spend": {
    "diversified": 1.0,
@@ -121,7 +121,7 @@
   "cash": 99.54544557162247,
   "exposure": 0.0,
   "realized": -0.45455442837753735,
-  "day": 2.4953233368169627,
+  "day": 0.0,
   "week": 1.4953233368169627,
   "week_spend": {
    "diversified": 1.0,
@@ -139,123 +139,123 @@
   "open": 0,
   "settled": 9
  },
- "guard": "calibration fine (Brier 0.1155 vs price 0.1154 on 311 settled)",
- "scanned": 6791,
- "games": 26,
- "listing_age_min": 6.45174555,
- "identified": 26,
+ "guard": "calibration fine (Brier 0.1135 vs price 0.1139 on 328 settled)",
+ "scanned": 6360,
+ "games": 37,
+ "listing_age_min": 3.7826177166666666,
+ "identified": 37,
  "summary": [
   {
    "sport": "NBA",
    "kind": "other",
-   "sides": 840,
-   "games": 6,
-   "best_ret": -0.010226235531915122
+   "sides": 280,
+   "games": 2,
+   "best_ret": -0.007239436358904041
   },
   {
    "sport": "NBA",
    "kind": "prop",
-   "sides": 3113,
-   "games": 6,
+   "sides": 1367,
+   "games": 2,
    "best_ret": -0.0057464825127461336
   },
   {
    "sport": "NBA",
    "kind": "spread",
-   "sides": 393,
-   "games": 6,
-   "best_ret": -0.009479335726120398
+   "sides": 130,
+   "games": 2,
+   "best_ret": -0.007239436358904041
   },
   {
    "sport": "NBA",
    "kind": "team_total",
-   "sides": 456,
-   "games": 6,
-   "best_ret": -0.013977394907298154
+   "sides": 152,
+   "games": 2,
+   "best_ret": -0.008732593816379522
   },
   {
    "sport": "NBA",
    "kind": "total",
-   "sides": 348,
-   "games": 6,
-   "best_ret": -0.006492950685367023
+   "sides": 116,
+   "games": 2,
+   "best_ret": -0.0057464825127461336
   },
   {
    "sport": "NBA",
    "kind": "winner",
-   "sides": 76,
-   "games": 19,
-   "best_ret": -0.01546242175517142
+   "sides": 72,
+   "games": 18,
+   "best_ret": -0.018464903195348378
   },
   {
    "sport": "NCAAF",
    "kind": "spread",
    "sides": 52,
    "games": 1,
-   "best_ret": -0.021782366573276618
+   "best_ret": -0.019599004723955156
   },
   {
    "sport": "NCAAF",
    "kind": "team_total",
    "sides": 40,
    "games": 1,
-   "best_ret": -0.028761135487302133
+   "best_ret": -0.026977481149847805
   },
   {
    "sport": "NCAAF",
    "kind": "total",
    "sides": 38,
    "games": 1,
-   "best_ret": -0.022670947710838187
+   "best_ret": -0.018373554048663757
   },
   {
    "sport": "NCAAF",
    "kind": "winner",
-   "sides": 20,
-   "games": 5,
-   "best_ret": -0.019970414201183576
+   "sides": 24,
+   "games": 6,
+   "best_ret": -0.02696188809313223
   },
   {
    "sport": "NFL",
    "kind": "other",
-   "sides": 104,
-   "games": 1,
-   "best_ret": -0.010226235531915122
+   "sides": 733,
+   "games": 11,
+   "best_ret": -0.0107934546827322
   },
   {
    "sport": "NFL",
    "kind": "prop",
-   "sides": 1009,
-   "games": 2,
-   "best_ret": 0.2161574959681795
-  },
-  {
-   "sport": "NFL",
-   "kind": "spread",
-   "sides": 108,
-   "games": 2,
-   "best_ret": -0.00798597261002527
-  },
-  {
-   "sport": "NFL",
-   "kind": "team_total",
-   "sides": 110,
-   "games": 2,
+   "sides": 1436,
+   "games": 11,
    "best_ret": -0.0057464825127461336
   },
   {
    "sport": "NFL",
+   "kind": "spread",
+   "sides": 661,
+   "games": 13,
+   "best_ret": -0.008732593816379522
+  },
+  {
+   "sport": "NFL",
+   "kind": "team_total",
+   "sides": 713,
+   "games": 13,
+   "best_ret": -0.0107934546827322
+  },
+  {
+   "sport": "NFL",
    "kind": "total",
-   "sides": 76,
-   "games": 2,
-   "best_ret": -0.00798597261002527
+   "sides": 494,
+   "games": 13,
+   "best_ret": -0.010226235531915122
   },
   {
    "sport": "NFL",
    "kind": "winner",
-   "sides": 8,
-   "games": 2,
-   "best_ret": -0.027564012872533787
+   "sides": 52,
+   "games": 13,
+   "best_ret": -0.010226235531915122
   }
  ],
  "how": {
@@ -278,208 +278,12 @@
  },
  "decisions": [
   {
-   "ticker": "KXNFLREC-26DEC07DALSEA-DALBSPANNFORD89-3",
-   "side": "no",
-   "sport": "NFL",
-   "kind": "prop",
-   "game_key": "NFL:26DEC07DALSEA",
-   "title": "Brevyn Spann-Ford: 3+ receptions",
-   "tier": "core",
-   "decision": "WAIT",
-   "reason": "worth buying only at 61c or less (now 64c): positive at our estimate, not at the cautious one",
-   "p_est": 0.7013708626708614,
-   "p_se": 0.026098422580874102,
-   "p_market": 0.635,
-   "p_model": null,
-   "ask": 0.64,
-   "fee": 0.016128000000000003,
-   "ev": 0.04524286267086136,
-   "ev_low": -0.033052405071760965,
-   "ret": 0.06895432395944291,
-   "kelly": 0.13156890549640948,
-   "stake": 0.0,
-   "contracts": 0,
-   "wait_price": 0.61,
-   "source": "category: tight-end reception unders",
-   "vetoes": [],
-   "proposal": {
-    "stake": 0.0,
-    "tier": "core",
-    "kind": "single",
-    "games": [
-     "NFL:26DEC07DALSEA"
-    ],
-    "teams": [],
-    "players": [
-     "NFL:DALBSPANNFORD89"
-    ],
-    "sport": "NFL",
-    "ev_low": -0.033052405071760965,
-    "spread": 0.01,
-    "depth_dollars": 2804.4415999999997,
-    "quote_age_s": 0.000155,
-    "rules": "If Brevyn Spann-Ford records 3+ receptions in the Dallas vs Seattle Pro Football game originally scheduled for Dec 7, 2026, then the market resolves to Yes."
-   },
-   "max_loss": 0.0,
-   "pays": 0.0,
-   "thesis": {
-    "facts": [
-     "Kalshi asks 64c for NO; the market's own implied chance (mid) is 63.5%",
-     "last 6 games: reached 3+ receptions in 1 of them (average 2.0, last game 1); the price implies 36% tonight",
-     "injury report: his team's game statuses are posted and he has none (expected to play)",
-     "injury report: the lead player at his position is out or doubtful, so his share of the work should rise",
-     "DAL is priced 30% to win (underdog)"
-    ],
-    "model_outputs": [
-     "our probability 70.1% +/- 2.6% (Kalshi's price (player props: every projection model tested here lost to the price; FINDINGS 2, 17, 19, 21))"
-    ],
-    "assumptions": [
-     "the standard error covers model error as well as sampling error",
-     "the quote can still be had at the size shown"
-    ],
-    "judgments": [
-     "worth buying only at 61c or less (now 64c): positive at our estimate, not at the cautious one"
-    ],
-    "supporting": [
-     "PREFER: tight-end reception unders returned +8.0% last season and +7.4% this season after fees (all NFL unders: -1.8%)"
-    ],
-    "contradicting": [],
-    "availability": [
-     "injury report: his team's game statuses are posted and he has none (expected to play) (official weekly report via nflverse, read today)",
-     "injury report: the lead player at his position is out or doubtful, so his share of the work should rise (official weekly report via nflverse, read today)",
-     "NOT VERIFIED: game-day inactives and the starting lineup, which come out 90 minutes before kickoff. Kalshi settles a no-show leg at a fair price, so a scratch does not zero the bet."
-    ],
-    "failure_scenarios": [
-     "a late scratch or minutes limit",
-     "the game script departs from the usual (blowout, overtime)",
-     "the measured edge was a product of looking at many rules"
-    ],
-    "steps": [
-     "1 market: Brevyn Spann-Ford: 3+ receptions [KXNFLREC-26DEC07DALSEA-DALBSPANNFORD89-3], buy NO. Rule: If Brevyn Spann-Ford records 3+ receptions in the Dallas vs Seattle Pro Football game originally scheduled for Dec 7, 2026, then the market resolves to Yes.",
-     "2 price: ask 0.64, bid 0.63, spread 0.01, quote 0s old",
-     "3 book: 4382 contracts offered within 2c of the ask (about $2,804); average fill 0.640",
-     "4 sports data: no model output for this market",
-     "5 availability: injury report: his team's game statuses are posted and he has none (expected to play) (official weekly report via nflverse, read today) | injury report: the lead player at his position is out or doubtful, so his share of the work should rise (official weekly report via nflverse, read today) | NOT VERIFIED: game-day inactives and the starting lineup, which come out 90 minutes before kickoff. Kalshi settles a no-show leg at a fair price, so a scratch does not zero the bet.",
-     "6 evidence: 1 supporting, 0 contradicting, 5 facts",
-     "7 our probability: 70.1%, standard error 2.6%",
-     "8 versus market: ours 70.1%, market mid 63.5%, ask 64.0%",
-     "9 costs: fee 1.61c a contract, spread 1c, slippage 0.0c; break-even chance 65.6%",
-     "10 uncertainty: cautious estimate 62.3% (3 standard errors below)",
-     "11 portfolio: $0.00 already on this game, $0.00 on this team, $0.00 open in total",
-     "12 expected value: +0.045 per contract at our estimate (+6.9% per $1); -0.033 at the cautious estimate",
-     "13 size: full Kelly 13.2%; 0.25 x Kelly on the cautious estimate, capped at 5%, risk scale 1 -> 0.00% of bankroll = $0.00 (0 contracts)",
-     "14 hedge: the other side costs 37c; buying both costs 101c plus two fees for a certain $1, so a hedge only makes sense after the price has moved in our favour",
-     "15 decision: WAIT. worth buying only at 61c or less (now 64c): positive at our estimate, not at the cautious one",
-     "16 recorded with this evidence and model version"
-    ],
-    "hedge": "other side at 37c",
-    "correlated": "$0.00 on this game, $0.00 on this team"
-   }
-  },
-  {
-   "ticker": "KXNFLREC-26DEC07DALSEA-SEAABARNER88-4",
-   "side": "no",
-   "sport": "NFL",
-   "kind": "prop",
-   "game_key": "NFL:26DEC07DALSEA",
-   "title": "AJ Barner: 4+ receptions",
-   "tier": "core",
-   "decision": "WAIT",
-   "reason": "worth buying only at 60c or less (now 63c): positive at our estimate, not at the cautious one",
-   "p_est": 0.6913708626708613,
-   "p_se": 0.026098422580874102,
-   "p_market": 0.625,
-   "p_model": null,
-   "ask": 0.63,
-   "fee": 0.016317,
-   "ev": 0.04505386267086134,
-   "ev_low": -0.03324140507176096,
-   "ret": 0.06970861461304799,
-   "kelly": 0.12738486913666,
-   "stake": 0.0,
-   "contracts": 0,
-   "wait_price": 0.6,
-   "source": "category: tight-end reception unders",
-   "vetoes": [],
-   "proposal": {
-    "stake": 0.0,
-    "tier": "core",
-    "kind": "single",
-    "games": [
-     "NFL:26DEC07DALSEA"
-    ],
-    "teams": [],
-    "players": [
-     "NFL:SEAABARNER88"
-    ],
-    "sport": "NFL",
-    "ev_low": -0.03324140507176096,
-    "spread": 0.01,
-    "depth_dollars": 2014.2990000000002,
-    "quote_age_s": 3e-05,
-    "rules": "If AJ Barner records 4+ receptions in the Dallas vs Seattle Pro Football game originally scheduled for Dec 7, 2026, then the market resolves to Yes."
-   },
-   "max_loss": 0.0,
-   "pays": 0.0,
-   "thesis": {
-    "facts": [
-     "Kalshi asks 63c for NO; the market's own implied chance (mid) is 62.5%",
-     "last 6 games: reached 4+ receptions in 2 of them (average 3.0, last game 4); the price implies 38% tonight",
-     "injury report: his team's game statuses are posted and he has none (expected to play)",
-     "SEA is priced 70% to win (favourite)"
-    ],
-    "model_outputs": [
-     "our probability 69.1% +/- 2.6% (Kalshi's price (player props: every projection model tested here lost to the price; FINDINGS 2, 17, 19, 21))"
-    ],
-    "assumptions": [
-     "the standard error covers model error as well as sampling error",
-     "the quote can still be had at the size shown"
-    ],
-    "judgments": [
-     "worth buying only at 60c or less (now 63c): positive at our estimate, not at the cautious one"
-    ],
-    "supporting": [
-     "PREFER: tight-end reception unders returned +8.0% last season and +7.4% this season after fees (all NFL unders: -1.8%)"
-    ],
-    "contradicting": [],
-    "availability": [
-     "injury report: his team's game statuses are posted and he has none (expected to play) (official weekly report via nflverse, read today)",
-     "NOT VERIFIED: game-day inactives and the starting lineup, which come out 90 minutes before kickoff. Kalshi settles a no-show leg at a fair price, so a scratch does not zero the bet."
-    ],
-    "failure_scenarios": [
-     "a late scratch or minutes limit",
-     "the game script departs from the usual (blowout, overtime)",
-     "the measured edge was a product of looking at many rules"
-    ],
-    "steps": [
-     "1 market: AJ Barner: 4+ receptions [KXNFLREC-26DEC07DALSEA-SEAABARNER88-4], buy NO. Rule: If AJ Barner records 4+ receptions in the Dallas vs Seattle Pro Football game originally scheduled for Dec 7, 2026, then the market resolves to Yes.",
-     "2 price: ask 0.63, bid 0.62, spread 0.01, quote 0s old",
-     "3 book: 3197 contracts offered within 2c of the ask (about $2,014); average fill 0.630",
-     "4 sports data: no model output for this market",
-     "5 availability: injury report: his team's game statuses are posted and he has none (expected to play) (official weekly report via nflverse, read today) | NOT VERIFIED: game-day inactives and the starting lineup, which come out 90 minutes before kickoff. Kalshi settles a no-show leg at a fair price, so a scratch does not zero the bet.",
-     "6 evidence: 1 supporting, 0 contradicting, 4 facts",
-     "7 our probability: 69.1%, standard error 2.6%",
-     "8 versus market: ours 69.1%, market mid 62.5%, ask 63.0%",
-     "9 costs: fee 1.63c a contract, spread 1c, slippage 0.0c; break-even chance 64.6%",
-     "10 uncertainty: cautious estimate 61.3% (3 standard errors below)",
-     "11 portfolio: $0.00 already on this game, $0.00 on this team, $0.00 open in total",
-     "12 expected value: +0.045 per contract at our estimate (+7.0% per $1); -0.033 at the cautious estimate",
-     "13 size: full Kelly 12.7%; 0.25 x Kelly on the cautious estimate, capped at 5%, risk scale 1 -> 0.00% of bankroll = $0.00 (0 contracts)",
-     "14 hedge: the other side costs 38c; buying both costs 101c plus two fees for a certain $1, so a hedge only makes sense after the price has moved in our favour",
-     "15 decision: WAIT. worth buying only at 60c or less (now 63c): positive at our estimate, not at the cautious one",
-     "16 recorded with this evidence and model version"
-    ],
-    "hedge": "other side at 38c",
-    "correlated": "$0.00 on this game, $0.00 on this team"
-   }
-  },
-  {
-   "ticker": "KXNBAPTS-26DEC07GSWNOP-GSWDMELTON8-20",
+   "ticker": "KXNBA2D-26DEC08BOSATL-BOSDWHITE9",
    "side": "no",
    "sport": "NBA",
    "kind": "prop",
-   "game_key": "NBA:26DEC07GSWNOP",
-   "title": "De'Anthony Melton: 20+ points",
+   "game_key": "NBA:26DEC08BOSATL",
+   "title": "Derrick White: Double Double",
    "tier": "core",
    "decision": "NO BET",
    "reason": "expected value -0.016 per contract: the price is our estimate, so the fee and the spread are a pure cost",
@@ -503,18 +307,20 @@
     "tier": "core",
     "kind": "single",
     "games": [
-     "NBA:26DEC07GSWNOP"
+     "NBA:26DEC08BOSATL"
     ],
-    "teams": [],
+    "teams": [
+     "NBA:BOSDWHITE"
+    ],
     "players": [
-     "NBA:GSWDMELTON8"
+     "NBA:BOSDWHITE9"
     ],
     "sport": "NBA",
     "ev_low": -0.10581651999999998,
     "spread": 0.01,
-    "depth_dollars": 45.504999999999995,
-    "quote_age_s": 2.5e-05,
-    "rules": "If De'Anthony Melton records 20+ points in the Golden State vs New Orleans Pro Basketball game originally scheduled for Dec 7, 2026, then the market resolves to Yes."
+    "depth_dollars": 96.89999999999999,
+    "quote_age_s": 3e-05,
+    "rules": "If Derrick White records a double double in the Boston vs Atlanta Pro Basketball game originally scheduled for Dec 8, 2026, then the market resolves to Yes."
    },
    "max_loss": 0.0,
    "pays": 0.0,
@@ -543,9 +349,9 @@
      "our estimate is the market's own price, so being 'right' still loses the fee"
     ],
     "steps": [
-     "1 market: De'Anthony Melton: 20+ points [KXNBAPTS-26DEC07GSWNOP-GSWDMELTON8-20], buy NO. Rule: If De'Anthony Melton records 20+ points in the Golden State vs New Orleans Pro Basketball game originally scheduled for Dec 7, 2026, then the market resolves to Yes.",
+     "1 market: Derrick White: Double Double [KXNBA2D-26DEC08BOSATL-BOSDWHITE9], buy NO. Rule: If Derrick White records a double double in the Boston vs Atlanta Pro Basketball game originally scheduled for Dec 8, 2026, then the market resolves to Yes.",
      "2 price: ask 0.95, bid 0.94, spread 0.01, quote 0s old",
-     "3 book: 48 contracts offered within 2c of the ask (about $46); average fill 0.958",
+     "3 book: 102 contracts offered within 2c of the ask (about $97); average fill 0.958",
      "4 sports data: no model output for this market",
      "5 availability: NOT VERIFIED: tonight's injury report and starting lineup (no timestamped injury feed for this sport or week). Kalshi settles a no-show leg at a fair price, so a scratch does not zero the bet.",
      "6 evidence: 0 supporting, 0 contradicting, 1 facts",
@@ -565,19 +371,19 @@
    }
   },
   {
-   "ticker": "KXNBA2D-26DEC07GSWNOP-NOPTMURPHY25",
-   "side": "no",
+   "ticker": "KXNBATEAMTOTAL-26DEC08SASMEM-SAS98",
+   "side": "yes",
    "sport": "NBA",
-   "kind": "prop",
-   "game_key": "NBA:26DEC07GSWNOP",
-   "title": "Trey Murphy III: Double Double",
+   "kind": "team_total",
+   "game_key": "NBA:26DEC08SASMEM",
+   "title": "San Antonio over 97.5 points scored",
    "tier": "core",
    "decision": "NO BET",
    "reason": "expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost",
    "p_est": 0.945,
    "p_se": 0.03,
    "p_market": 0.945,
-   "p_model": null,
+   "p_model": 0.9007958544666348,
    "ask": 0.95,
    "fee": 0.0033250000000000033,
    "ev": -0.008325000000000008,
@@ -594,486 +400,28 @@
     "tier": "core",
     "kind": "single",
     "games": [
-     "NBA:26DEC07GSWNOP"
+     "NBA:26DEC08SASMEM"
     ],
     "teams": [
-     "NBA:NOPTMURPHY"
+     "NBA:SAS"
     ],
-    "players": [
-     "NBA:NOPTMURPHY25"
-    ],
-    "sport": "NBA",
-    "ev_low": -0.09832499999999998,
-    "spread": 0.01,
-    "depth_dollars": 691.6,
-    "quote_age_s": 8e-06,
-    "rules": "If Trey Murphy III records a double double in the Golden State vs New Orleans Pro Basketball game originally scheduled for Dec 7, 2026, then the market resolves to Yes."
-   },
-   "max_loss": 0.0,
-   "pays": 0.0,
-   "thesis": {
-    "facts": [
-     "Kalshi asks 95c for NO; the market's own implied chance (mid) is 94.5%"
-    ],
-    "model_outputs": [
-     "our probability 94.5% +/- 3.0% (Kalshi's price (player props: every projection model tested here lost to the price; FINDINGS 2, 17, 19, 21))"
-    ],
-    "assumptions": [
-     "the standard error covers model error as well as sampling error",
-     "the quote can still be had at the size shown"
-    ],
-    "judgments": [
-     "expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost"
-    ],
-    "supporting": [],
-    "contradicting": [],
-    "availability": [
-     "NOT VERIFIED: tonight's injury report and starting lineup (no timestamped injury feed for this sport or week). Kalshi settles a no-show leg at a fair price, so a scratch does not zero the bet."
-    ],
-    "failure_scenarios": [
-     "a late scratch or minutes limit",
-     "the game script departs from the usual (blowout, overtime)",
-     "our estimate is the market's own price, so being 'right' still loses the fee"
-    ],
-    "steps": [
-     "1 market: Trey Murphy III: Double Double [KXNBA2D-26DEC07GSWNOP-NOPTMURPHY25], buy NO. Rule: If Trey Murphy III records a double double in the Golden State vs New Orleans Pro Basketball game originally scheduled for Dec 7, 2026, then the market resolves to Yes.",
-     "2 price: ask 0.95, bid 0.94, spread 0.01, quote 0s old",
-     "3 book: 728 contracts offered within 2c of the ask (about $692); average fill 0.950",
-     "4 sports data: no model output for this market",
-     "5 availability: NOT VERIFIED: tonight's injury report and starting lineup (no timestamped injury feed for this sport or week). Kalshi settles a no-show leg at a fair price, so a scratch does not zero the bet.",
-     "6 evidence: 0 supporting, 0 contradicting, 1 facts",
-     "7 our probability: 94.5%, standard error 3.0%",
-     "8 versus market: ours 94.5%, market mid 94.5%, ask 95.0%",
-     "9 costs: fee 0.33c a contract, spread 1c, slippage 0.0c; break-even chance 95.3%",
-     "10 uncertainty: cautious estimate 85.5% (3 standard errors below)",
-     "11 portfolio: $0.00 already on this game, $0.00 on this team, $0.00 open in total",
-     "12 expected value: -0.008 per contract at our estimate (-0.9% per $1); -0.098 at the cautious estimate",
-     "13 size: full Kelly 0.0%; 0.25 x Kelly on the cautious estimate, capped at 5%, risk scale 1 -> 0.00% of bankroll = $0.00 (0 contracts)",
-     "14 hedge: the other side costs 6c; buying both costs 101c plus two fees for a certain $1, so a hedge only makes sense after the price has moved in our favour",
-     "15 decision: NO BET. expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost",
-     "16 recorded with this evidence and model version"
-    ],
-    "hedge": "other side at 6c",
-    "correlated": "$0.00 on this game, $0.00 on this team"
-   }
-  },
-  {
-   "ticker": "KXNBA2D-26DEC07BKNCHI-BKNDWOLF2",
-   "side": "no",
-   "sport": "NBA",
-   "kind": "prop",
-   "game_key": "NBA:26DEC07BKNCHI",
-   "title": "Danny Wolf: Double Double",
-   "tier": "core",
-   "decision": "NO BET",
-   "reason": "expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost",
-   "p_est": 0.945,
-   "p_se": 0.03,
-   "p_market": 0.945,
-   "p_model": null,
-   "ask": 0.95,
-   "fee": 0.0033250000000000033,
-   "ev": -0.008325000000000008,
-   "ev_low": -0.09832499999999998,
-   "ret": -0.008732593816379522,
-   "kelly": 0.0,
-   "stake": 0.0,
-   "contracts": 0,
-   "wait_price": 0.85,
-   "source": "price",
-   "vetoes": [],
-   "proposal": {
-    "stake": 0.0,
-    "tier": "core",
-    "kind": "single",
-    "games": [
-     "NBA:26DEC07BKNCHI"
-    ],
-    "teams": [
-     "NBA:BKNDWOLF"
-    ],
-    "players": [
-     "NBA:BKNDWOLF2"
-    ],
-    "sport": "NBA",
-    "ev_low": -0.09832499999999998,
-    "spread": 0.01,
-    "depth_dollars": 217.54999999999998,
-    "quote_age_s": 7e-06,
-    "rules": "If Danny Wolf records a double double in the Brooklyn vs Chicago Pro Basketball game originally scheduled for Dec 7, 2026, then the market resolves to Yes."
-   },
-   "max_loss": 0.0,
-   "pays": 0.0,
-   "thesis": {
-    "facts": [
-     "Kalshi asks 95c for NO; the market's own implied chance (mid) is 94.5%"
-    ],
-    "model_outputs": [
-     "our probability 94.5% +/- 3.0% (Kalshi's price (player props: every projection model tested here lost to the price; FINDINGS 2, 17, 19, 21))"
-    ],
-    "assumptions": [
-     "the standard error covers model error as well as sampling error",
-     "the quote can still be had at the size shown"
-    ],
-    "judgments": [
-     "expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost"
-    ],
-    "supporting": [],
-    "contradicting": [],
-    "availability": [
-     "NOT VERIFIED: tonight's injury report and starting lineup (no timestamped injury feed for this sport or week). Kalshi settles a no-show leg at a fair price, so a scratch does not zero the bet."
-    ],
-    "failure_scenarios": [
-     "a late scratch or minutes limit",
-     "the game script departs from the usual (blowout, overtime)",
-     "our estimate is the market's own price, so being 'right' still loses the fee"
-    ],
-    "steps": [
-     "1 market: Danny Wolf: Double Double [KXNBA2D-26DEC07BKNCHI-BKNDWOLF2], buy NO. Rule: If Danny Wolf records a double double in the Brooklyn vs Chicago Pro Basketball game originally scheduled for Dec 7, 2026, then the market resolves to Yes.",
-     "2 price: ask 0.95, bid 0.94, spread 0.01, quote 0s old",
-     "3 book: 229 contracts offered within 2c of the ask (about $218); average fill 0.950",
-     "4 sports data: no model output for this market",
-     "5 availability: NOT VERIFIED: tonight's injury report and starting lineup (no timestamped injury feed for this sport or week). Kalshi settles a no-show leg at a fair price, so a scratch does not zero the bet.",
-     "6 evidence: 0 supporting, 0 contradicting, 1 facts",
-     "7 our probability: 94.5%, standard error 3.0%",
-     "8 versus market: ours 94.5%, market mid 94.5%, ask 95.0%",
-     "9 costs: fee 0.33c a contract, spread 1c, slippage 0.0c; break-even chance 95.3%",
-     "10 uncertainty: cautious estimate 85.5% (3 standard errors below)",
-     "11 portfolio: $0.00 already on this game, $0.00 on this team, $0.00 open in total",
-     "12 expected value: -0.008 per contract at our estimate (-0.9% per $1); -0.098 at the cautious estimate",
-     "13 size: full Kelly 0.0%; 0.25 x Kelly on the cautious estimate, capped at 5%, risk scale 1 -> 0.00% of bankroll = $0.00 (0 contracts)",
-     "14 hedge: the other side costs 6c; buying both costs 101c plus two fees for a certain $1, so a hedge only makes sense after the price has moved in our favour",
-     "15 decision: NO BET. expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost",
-     "16 recorded with this evidence and model version"
-    ],
-    "hedge": "other side at 6c",
-    "correlated": "$0.00 on this game, $0.00 on this team"
-   }
-  },
-  {
-   "ticker": "KXNBAAST-26DEC07BKNCHI-BKNMPORTER17-6",
-   "side": "no",
-   "sport": "NBA",
-   "kind": "prop",
-   "game_key": "NBA:26DEC07BKNCHI",
-   "title": "Michael Porter Jr.: 6+ assists",
-   "tier": "core",
-   "decision": "NO BET",
-   "reason": "expected value -0.021 per contract: the price is our estimate, so the fee and the spread are a pure cost",
-   "p_est": 0.945,
-   "p_se": 0.03,
-   "p_market": 0.945,
-   "p_model": null,
-   "ask": 0.95,
-   "fee": 0.002429279999999995,
-   "ev": -0.021429280000000123,
-   "ev_low": -0.11142928000000007,
-   "ret": -0.022173665930320448,
-   "kelly": 0.0,
-   "stake": 0.0,
-   "contracts": 0,
-   "wait_price": 0.85,
-   "source": "price",
-   "vetoes": [],
-   "proposal": {
-    "stake": 0.0,
-    "tier": "core",
-    "kind": "single",
-    "games": [
-     "NBA:26DEC07BKNCHI"
-    ],
-    "teams": [],
-    "players": [
-     "NBA:BKNMPORTER17"
-    ],
-    "sport": "NBA",
-    "ev_low": -0.11142928000000007,
-    "spread": 0.01,
-    "depth_dollars": 25.65,
-    "quote_age_s": 5e-06,
-    "rules": "If Michael Porter Jr. records 6+ assists in the Brooklyn vs Chicago Pro Basketball game originally scheduled for Dec 7, 2026, then the market resolves to Yes."
-   },
-   "max_loss": 0.0,
-   "pays": 0.0,
-   "thesis": {
-    "facts": [
-     "Kalshi asks 95c for NO; the market's own implied chance (mid) is 94.5%"
-    ],
-    "model_outputs": [
-     "our probability 94.5% +/- 3.0% (Kalshi's price (player props: every projection model tested here lost to the price; FINDINGS 2, 17, 19, 21))"
-    ],
-    "assumptions": [
-     "the standard error covers model error as well as sampling error",
-     "the quote can still be had at the size shown"
-    ],
-    "judgments": [
-     "expected value -0.021 per contract: the price is our estimate, so the fee and the spread are a pure cost"
-    ],
-    "supporting": [],
-    "contradicting": [],
-    "availability": [
-     "NOT VERIFIED: tonight's injury report and starting lineup (no timestamped injury feed for this sport or week). Kalshi settles a no-show leg at a fair price, so a scratch does not zero the bet."
-    ],
-    "failure_scenarios": [
-     "a late scratch or minutes limit",
-     "the game script departs from the usual (blowout, overtime)",
-     "our estimate is the market's own price, so being 'right' still loses the fee"
-    ],
-    "steps": [
-     "1 market: Michael Porter Jr.: 6+ assists [KXNBAAST-26DEC07BKNCHI-BKNMPORTER17-6], buy NO. Rule: If Michael Porter Jr. records 6+ assists in the Brooklyn vs Chicago Pro Basketball game originally scheduled for Dec 7, 2026, then the market resolves to Yes.",
-     "2 price: ask 0.95, bid 0.94, spread 0.01, quote 0s old",
-     "3 book: 27 contracts offered within 2c of the ask (about $26); average fill 0.964",
-     "4 sports data: no model output for this market",
-     "5 availability: NOT VERIFIED: tonight's injury report and starting lineup (no timestamped injury feed for this sport or week). Kalshi settles a no-show leg at a fair price, so a scratch does not zero the bet.",
-     "6 evidence: 0 supporting, 0 contradicting, 1 facts",
-     "7 our probability: 94.5%, standard error 3.0%",
-     "8 versus market: ours 94.5%, market mid 94.5%, ask 95.0%",
-     "9 costs: fee 0.24c a contract, spread 1c, slippage 1.4c; break-even chance 96.6%",
-     "10 uncertainty: cautious estimate 85.5% (3 standard errors below)",
-     "11 portfolio: $0.00 already on this game, $0.00 on this team, $0.00 open in total",
-     "12 expected value: -0.021 per contract at our estimate (-2.2% per $1); -0.111 at the cautious estimate",
-     "13 size: full Kelly 0.0%; 0.25 x Kelly on the cautious estimate, capped at 5%, risk scale 1 -> 0.00% of bankroll = $0.00 (0 contracts)",
-     "14 hedge: the other side costs 6c; buying both costs 101c plus two fees for a certain $1, so a hedge only makes sense after the price has moved in our favour",
-     "15 decision: NO BET. expected value -0.021 per contract: the price is our estimate, so the fee and the spread are a pure cost",
-     "16 recorded with this evidence and model version"
-    ],
-    "hedge": "other side at 6c",
-    "correlated": "$0.00 on this game, $0.00 on this team"
-   }
-  },
-  {
-   "ticker": "KXNBAREB-26DEC07GSWNOP-GSWDMELTON8-8",
-   "side": "no",
-   "sport": "NBA",
-   "kind": "prop",
-   "game_key": "NBA:26DEC07GSWNOP",
-   "title": "De'Anthony Melton: 8+ rebounds",
-   "tier": "core",
-   "decision": "NO BET",
-   "reason": "expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost",
-   "p_est": 0.945,
-   "p_se": 0.03,
-   "p_market": 0.945,
-   "p_model": null,
-   "ask": 0.95,
-   "fee": 0.0033250000000000033,
-   "ev": -0.008325000000000008,
-   "ev_low": -0.09832499999999998,
-   "ret": -0.008732593816379522,
-   "kelly": 0.0,
-   "stake": 0.0,
-   "contracts": 0,
-   "wait_price": 0.85,
-   "source": "price",
-   "vetoes": [],
-   "proposal": {
-    "stake": 0.0,
-    "tier": "core",
-    "kind": "single",
-    "games": [
-     "NBA:26DEC07GSWNOP"
-    ],
-    "teams": [],
-    "players": [
-     "NBA:GSWDMELTON8"
-    ],
-    "sport": "NBA",
-    "ev_low": -0.09832499999999998,
-    "spread": 0.01,
-    "depth_dollars": 9.5,
-    "quote_age_s": 4e-06,
-    "rules": "If De'Anthony Melton records 8+ rebounds in the Golden State vs New Orleans Pro Basketball game originally scheduled for Dec 7, 2026, then the market resolves to Yes."
-   },
-   "max_loss": 0.0,
-   "pays": 0.0,
-   "thesis": {
-    "facts": [
-     "Kalshi asks 95c for NO; the market's own implied chance (mid) is 94.5%"
-    ],
-    "model_outputs": [
-     "our probability 94.5% +/- 3.0% (Kalshi's price (player props: every projection model tested here lost to the price; FINDINGS 2, 17, 19, 21))"
-    ],
-    "assumptions": [
-     "the standard error covers model error as well as sampling error",
-     "the quote can still be had at the size shown"
-    ],
-    "judgments": [
-     "expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost"
-    ],
-    "supporting": [],
-    "contradicting": [],
-    "availability": [
-     "NOT VERIFIED: tonight's injury report and starting lineup (no timestamped injury feed for this sport or week). Kalshi settles a no-show leg at a fair price, so a scratch does not zero the bet."
-    ],
-    "failure_scenarios": [
-     "a late scratch or minutes limit",
-     "the game script departs from the usual (blowout, overtime)",
-     "our estimate is the market's own price, so being 'right' still loses the fee"
-    ],
-    "steps": [
-     "1 market: De'Anthony Melton: 8+ rebounds [KXNBAREB-26DEC07GSWNOP-GSWDMELTON8-8], buy NO. Rule: If De'Anthony Melton records 8+ rebounds in the Golden State vs New Orleans Pro Basketball game originally scheduled for Dec 7, 2026, then the market resolves to Yes.",
-     "2 price: ask 0.95, bid 0.94, spread 0.01, quote 0s old",
-     "3 book: 10 contracts offered within 2c of the ask (about $10); average fill 0.950",
-     "4 sports data: no model output for this market",
-     "5 availability: NOT VERIFIED: tonight's injury report and starting lineup (no timestamped injury feed for this sport or week). Kalshi settles a no-show leg at a fair price, so a scratch does not zero the bet.",
-     "6 evidence: 0 supporting, 0 contradicting, 1 facts",
-     "7 our probability: 94.5%, standard error 3.0%",
-     "8 versus market: ours 94.5%, market mid 94.5%, ask 95.0%",
-     "9 costs: fee 0.33c a contract, spread 1c, slippage 0.0c; break-even chance 95.3%",
-     "10 uncertainty: cautious estimate 85.5% (3 standard errors below)",
-     "11 portfolio: $0.00 already on this game, $0.00 on this team, $0.00 open in total",
-     "12 expected value: -0.008 per contract at our estimate (-0.9% per $1); -0.098 at the cautious estimate",
-     "13 size: full Kelly 0.0%; 0.25 x Kelly on the cautious estimate, capped at 5%, risk scale 1 -> 0.00% of bankroll = $0.00 (0 contracts)",
-     "14 hedge: the other side costs 6c; buying both costs 101c plus two fees for a certain $1, so a hedge only makes sense after the price has moved in our favour",
-     "15 decision: NO BET. expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost",
-     "16 recorded with this evidence and model version"
-    ],
-    "hedge": "other side at 6c",
-    "correlated": "$0.00 on this game, $0.00 on this team"
-   }
-  },
-  {
-   "ticker": "KXNFLRECYDS-26DEC07DALSEA-SEAABARNER88-70",
-   "side": "no",
-   "sport": "NFL",
-   "kind": "prop",
-   "game_key": "NFL:26DEC07DALSEA",
-   "title": "AJ Barner: 70+ receiving yards",
-   "tier": "core",
-   "decision": "NO BET",
-   "reason": "expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost",
-   "p_est": 0.945,
-   "p_se": 0.03,
-   "p_market": 0.945,
-   "p_model": null,
-   "ask": 0.95,
-   "fee": 0.0033250000000000033,
-   "ev": -0.008325000000000008,
-   "ev_low": -0.09832499999999998,
-   "ret": -0.008732593816379522,
-   "kelly": 0.0,
-   "stake": 0.0,
-   "contracts": 0,
-   "wait_price": 0.85,
-   "source": "price",
-   "vetoes": [],
-   "proposal": {
-    "stake": 0.0,
-    "tier": "core",
-    "kind": "single",
-    "games": [
-     "NFL:26DEC07DALSEA"
-    ],
-    "teams": [],
-    "players": [
-     "NFL:SEAABARNER88"
-    ],
-    "sport": "NFL",
-    "ev_low": -0.09832499999999998,
-    "spread": 0.01,
-    "depth_dollars": 651.3389999999999,
-    "quote_age_s": 4e-06,
-    "rules": "If AJ Barner records 70+ receiving yards in the Dallas vs Seattle Pro Football game originally scheduled for Dec 7, 2026, then the market resolves to Yes."
-   },
-   "max_loss": 0.0,
-   "pays": 0.0,
-   "thesis": {
-    "facts": [
-     "Kalshi asks 95c for NO; the market's own implied chance (mid) is 94.5%"
-    ],
-    "model_outputs": [
-     "our probability 94.5% +/- 3.0% (Kalshi's price (player props: every projection model tested here lost to the price; FINDINGS 2, 17, 19, 21))"
-    ],
-    "assumptions": [
-     "the standard error covers model error as well as sampling error",
-     "the quote can still be had at the size shown"
-    ],
-    "judgments": [
-     "expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost"
-    ],
-    "supporting": [],
-    "contradicting": [],
-    "availability": [
-     "NOT VERIFIED: tonight's injury report and starting lineup (no timestamped injury feed for this sport or week). Kalshi settles a no-show leg at a fair price, so a scratch does not zero the bet."
-    ],
-    "failure_scenarios": [
-     "a late scratch or minutes limit",
-     "the game script departs from the usual (blowout, overtime)",
-     "our estimate is the market's own price, so being 'right' still loses the fee"
-    ],
-    "steps": [
-     "1 market: AJ Barner: 70+ receiving yards [KXNFLRECYDS-26DEC07DALSEA-SEAABARNER88-70], buy NO. Rule: If AJ Barner records 70+ receiving yards in the Dallas vs Seattle Pro Football game originally scheduled for Dec 7, 2026, then the market resolves to Yes.",
-     "2 price: ask 0.95, bid 0.94, spread 0.01, quote 0s old",
-     "3 book: 686 contracts offered within 2c of the ask (about $651); average fill 0.950",
-     "4 sports data: no model output for this market",
-     "5 availability: NOT VERIFIED: tonight's injury report and starting lineup (no timestamped injury feed for this sport or week). Kalshi settles a no-show leg at a fair price, so a scratch does not zero the bet.",
-     "6 evidence: 0 supporting, 0 contradicting, 1 facts",
-     "7 our probability: 94.5%, standard error 3.0%",
-     "8 versus market: ours 94.5%, market mid 94.5%, ask 95.0%",
-     "9 costs: fee 0.33c a contract, spread 1c, slippage 0.0c; break-even chance 95.3%",
-     "10 uncertainty: cautious estimate 85.5% (3 standard errors below)",
-     "11 portfolio: $0.00 already on this game, $0.00 on this team, $0.00 open in total",
-     "12 expected value: -0.008 per contract at our estimate (-0.9% per $1); -0.098 at the cautious estimate",
-     "13 size: full Kelly 0.0%; 0.25 x Kelly on the cautious estimate, capped at 5%, risk scale 1 -> 0.00% of bankroll = $0.00 (0 contracts)",
-     "14 hedge: the other side costs 6c; buying both costs 101c plus two fees for a certain $1, so a hedge only makes sense after the price has moved in our favour",
-     "15 decision: NO BET. expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost",
-     "16 recorded with this evidence and model version"
-    ],
-    "hedge": "other side at 6c",
-    "correlated": "$0.00 on this game, $0.00 on this team"
-   }
-  },
-  {
-   "ticker": "KXNFLTOTAL-26DEC10MINNE-61",
-   "side": "no",
-   "sport": "NFL",
-   "kind": "total",
-   "game_key": "NFL:26DEC10MINNE",
-   "title": "Full Game: over 60.5 points scored?",
-   "tier": "core",
-   "decision": "NO BET",
-   "reason": "expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost",
-   "p_est": 0.945,
-   "p_se": 0.03,
-   "p_market": 0.945,
-   "p_model": 0.9275647847943301,
-   "ask": 0.95,
-   "fee": 0.0033250000000000033,
-   "ev": -0.008325000000000008,
-   "ev_low": -0.09832499999999998,
-   "ret": -0.008732593816379522,
-   "kelly": 0.0,
-   "stake": 0.0,
-   "contracts": 0,
-   "wait_price": 0.85,
-   "source": "price",
-   "vetoes": [],
-   "proposal": {
-    "stake": 0.0,
-    "tier": "core",
-    "kind": "single",
-    "games": [
-     "NFL:26DEC10MINNE"
-    ],
-    "teams": [],
     "players": [],
-    "sport": "NFL",
+    "sport": "NBA",
     "ev_low": -0.09832499999999998,
     "spread": 0.01,
-    "depth_dollars": 13.299999999999999,
-    "quote_age_s": 6e-06,
-    "rules": "If Minnesota and New England collectively score more than 60.5 points in the Minnesota vs New England Pro Football game originally scheduled for Dec 10, 2026, then the market resolves to Yes."
+    "depth_dollars": 7162.049999999999,
+    "quote_age_s": 7e-06,
+    "rules": "If San Antonio scores more than 97.5 points in the San Antonio vs Memphis Pro Basketball game originally scheduled for Dec 8, 2026, then the market resolves to Yes."
    },
    "max_loss": 0.0,
    "pays": 0.0,
    "thesis": {
     "facts": [
-     "Kalshi asks 95c for NO; the market's own implied chance (mid) is 94.5%"
+     "Kalshi asks 95c for YES; the market's own implied chance (mid) is 94.5%"
     ],
     "model_outputs": [
-     "rating model: 92.8% (market 94.5%, difference -1.7%)",
-     "the rating model agrees with the price by 1.7% (this model has not beaten the price on settled markets, so it is context only)",
-     "our probability 94.5% +/- 3.0% (Kalshi's price. The rating model was tested on 4,987 settled NFL total markets and did not improve on the price (log-loss 0.597 vs 0.583; weight after the price +0.13, z +0.5))"
+     "rating model: 90.1% (market 94.5%, difference -4.4%)",
+     "our probability 94.5% +/- 3.0% (Kalshi's price. The rating model was tested on 3,514 settled NBA team total markets and did not improve on the price (log-loss 0.599 vs 0.574; weight after the price -0.37, z -1.6))"
     ],
     "assumptions": [
      "the standard error covers model error as well as sampling error",
@@ -1083,7 +431,9 @@
      "expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost"
     ],
     "supporting": [],
-    "contradicting": [],
+    "contradicting": [
+     "the rating model is lower than the price by 4.4% (this model has not beaten the price on settled markets, so it is context only)"
+    ],
     "availability": [
      "NOT VERIFIED: injuries, quarterback or star availability, weather. The rating model knows results only."
     ],
@@ -1093,12 +443,12 @@
      "our estimate is the market's own price, so being 'right' still loses the fee"
     ],
     "steps": [
-     "1 market: Full Game: over 60.5 points scored? [KXNFLTOTAL-26DEC10MINNE-61], buy NO. Rule: If Minnesota and New England collectively score more than 60.5 points in the Minnesota vs New England Pro Football game originally scheduled for Dec 10, 2026, then the market resolves to Yes.",
+     "1 market: San Antonio over 97.5 points scored [KXNBATEAMTOTAL-26DEC08SASMEM-SAS98], buy YES. Rule: If San Antonio scores more than 97.5 points in the San Antonio vs Memphis Pro Basketball game originally scheduled for Dec 8, 2026, then the market resolves to Yes.",
      "2 price: ask 0.95, bid 0.94, spread 0.01, quote 0s old",
-     "3 book: 14 contracts offered within 2c of the ask (about $13); average fill 0.950",
-     "4 sports data: rating model output available (92.8%)",
+     "3 book: 7539 contracts offered within 2c of the ask (about $7,162); average fill 0.950",
+     "4 sports data: rating model output available (90.1%)",
      "5 availability: NOT VERIFIED: injuries, quarterback or star availability, weather. The rating model knows results only.",
-     "6 evidence: 0 supporting, 0 contradicting, 1 facts",
+     "6 evidence: 0 supporting, 1 contradicting, 1 facts",
      "7 our probability: 94.5%, standard error 3.0%",
      "8 versus market: ours 94.5%, market mid 94.5%, ask 95.0%",
      "9 costs: fee 0.33c a contract, spread 1c, slippage 0.0c; break-even chance 95.3%",
@@ -1115,12 +465,12 @@
    }
   },
   {
-   "ticker": "KXNFLRECYDS-26DEC07DALSEA-DALGPICKENS3-140",
-   "side": "no",
-   "sport": "NFL",
+   "ticker": "KXNBAREB-26DEC08BOSATL-BOSJTATUM0-4",
+   "side": "yes",
+   "sport": "NBA",
    "kind": "prop",
-   "game_key": "NFL:26DEC07DALSEA",
-   "title": "George Pickens: 140+ receiving yards",
+   "game_key": "NBA:26DEC08BOSATL",
+   "title": "Jayson Tatum: 4+ rebounds",
    "tier": "core",
    "decision": "NO BET",
    "reason": "expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost",
@@ -1144,18 +494,109 @@
     "tier": "core",
     "kind": "single",
     "games": [
-     "NFL:26DEC07DALSEA"
+     "NBA:26DEC08BOSATL"
     ],
     "teams": [],
     "players": [
-     "NFL:DALGPICKENS3"
+     "NBA:BOSJTATUM0"
     ],
-    "sport": "NFL",
+    "sport": "NBA",
     "ev_low": -0.09832499999999998,
     "spread": 0.01,
-    "depth_dollars": 2057.852,
+    "depth_dollars": 2054.2135,
+    "quote_age_s": 1.3e-05,
+    "rules": "If Jayson Tatum records 4+ rebounds in the Boston vs Atlanta Pro Basketball game originally scheduled for Dec 8, 2026, then the market resolves to Yes."
+   },
+   "max_loss": 0.0,
+   "pays": 0.0,
+   "thesis": {
+    "facts": [
+     "Kalshi asks 95c for YES; the market's own implied chance (mid) is 94.5%"
+    ],
+    "model_outputs": [
+     "our probability 94.5% +/- 3.0% (Kalshi's price (player props: every projection model tested here lost to the price; FINDINGS 2, 17, 19, 21))"
+    ],
+    "assumptions": [
+     "the standard error covers model error as well as sampling error",
+     "the quote can still be had at the size shown"
+    ],
+    "judgments": [
+     "expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost"
+    ],
+    "supporting": [],
+    "contradicting": [],
+    "availability": [
+     "NOT VERIFIED: tonight's injury report and starting lineup (no timestamped injury feed for this sport or week). Kalshi settles a no-show leg at a fair price, so a scratch does not zero the bet."
+    ],
+    "failure_scenarios": [
+     "a late scratch or minutes limit",
+     "the game script departs from the usual (blowout, overtime)",
+     "our estimate is the market's own price, so being 'right' still loses the fee"
+    ],
+    "steps": [
+     "1 market: Jayson Tatum: 4+ rebounds [KXNBAREB-26DEC08BOSATL-BOSJTATUM0-4], buy YES. Rule: If Jayson Tatum records 4+ rebounds in the Boston vs Atlanta Pro Basketball game originally scheduled for Dec 8, 2026, then the market resolves to Yes.",
+     "2 price: ask 0.95, bid 0.94, spread 0.01, quote 0s old",
+     "3 book: 2162 contracts offered within 2c of the ask (about $2,054); average fill 0.950",
+     "4 sports data: no model output for this market",
+     "5 availability: NOT VERIFIED: tonight's injury report and starting lineup (no timestamped injury feed for this sport or week). Kalshi settles a no-show leg at a fair price, so a scratch does not zero the bet.",
+     "6 evidence: 0 supporting, 0 contradicting, 1 facts",
+     "7 our probability: 94.5%, standard error 3.0%",
+     "8 versus market: ours 94.5%, market mid 94.5%, ask 95.0%",
+     "9 costs: fee 0.33c a contract, spread 1c, slippage 0.0c; break-even chance 95.3%",
+     "10 uncertainty: cautious estimate 85.5% (3 standard errors below)",
+     "11 portfolio: $0.00 already on this game, $0.00 on this team, $0.00 open in total",
+     "12 expected value: -0.008 per contract at our estimate (-0.9% per $1); -0.098 at the cautious estimate",
+     "13 size: full Kelly 0.0%; 0.25 x Kelly on the cautious estimate, capped at 5%, risk scale 1 -> 0.00% of bankroll = $0.00 (0 contracts)",
+     "14 hedge: the other side costs 6c; buying both costs 101c plus two fees for a certain $1, so a hedge only makes sense after the price has moved in our favour",
+     "15 decision: NO BET. expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost",
+     "16 recorded with this evidence and model version"
+    ],
+    "hedge": "other side at 6c",
+    "correlated": "$0.00 on this game, $0.00 on this team"
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26DEC08BOSATL-BOSNQUETA88-20",
+   "side": "no",
+   "sport": "NBA",
+   "kind": "prop",
+   "game_key": "NBA:26DEC08BOSATL",
+   "title": "Neemias Queta: 20+ points",
+   "tier": "core",
+   "decision": "NO BET",
+   "reason": "expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost",
+   "p_est": 0.945,
+   "p_se": 0.03,
+   "p_market": 0.945,
+   "p_model": null,
+   "ask": 0.95,
+   "fee": 0.0033250000000000033,
+   "ev": -0.008325000000000008,
+   "ev_low": -0.09832499999999998,
+   "ret": -0.008732593816379522,
+   "kelly": 0.0,
+   "stake": 0.0,
+   "contracts": 0,
+   "wait_price": 0.85,
+   "source": "price",
+   "vetoes": [],
+   "proposal": {
+    "stake": 0.0,
+    "tier": "core",
+    "kind": "single",
+    "games": [
+     "NBA:26DEC08BOSATL"
+    ],
+    "teams": [],
+    "players": [
+     "NBA:BOSNQUETA88"
+    ],
+    "sport": "NBA",
+    "ev_low": -0.09832499999999998,
+    "spread": 0.01,
+    "depth_dollars": 59.849999999999994,
     "quote_age_s": 6e-06,
-    "rules": "If George Pickens records 140+ receiving yards in the Dallas vs Seattle Pro Football game originally scheduled for Dec 7, 2026, then the market resolves to Yes."
+    "rules": "If Neemias Queta records 20+ points in the Boston vs Atlanta Pro Basketball game originally scheduled for Dec 8, 2026, then the market resolves to Yes."
    },
    "max_loss": 0.0,
    "pays": 0.0,
@@ -1184,9 +625,9 @@
      "our estimate is the market's own price, so being 'right' still loses the fee"
     ],
     "steps": [
-     "1 market: George Pickens: 140+ receiving yards [KXNFLRECYDS-26DEC07DALSEA-DALGPICKENS3-140], buy NO. Rule: If George Pickens records 140+ receiving yards in the Dallas vs Seattle Pro Football game originally scheduled for Dec 7, 2026, then the market resolves to Yes.",
+     "1 market: Neemias Queta: 20+ points [KXNBAPTS-26DEC08BOSATL-BOSNQUETA88-20], buy NO. Rule: If Neemias Queta records 20+ points in the Boston vs Atlanta Pro Basketball game originally scheduled for Dec 8, 2026, then the market resolves to Yes.",
      "2 price: ask 0.95, bid 0.94, spread 0.01, quote 0s old",
-     "3 book: 2166 contracts offered within 2c of the ask (about $2,058); average fill 0.950",
+     "3 book: 63 contracts offered within 2c of the ask (about $60); average fill 0.950",
      "4 sports data: no model output for this market",
      "5 availability: NOT VERIFIED: tonight's injury report and starting lineup (no timestamped injury feed for this sport or week). Kalshi settles a no-show leg at a fair price, so a scratch does not zero the bet.",
      "6 evidence: 0 supporting, 0 contradicting, 1 facts",
@@ -1206,19 +647,19 @@
    }
   },
   {
-   "ticker": "KXNFLSPREAD-26DEC07DALSEA-DAL14",
+   "ticker": "KXNFLSPREAD-26DEC13TENDET-TEN8",
    "side": "no",
    "sport": "NFL",
    "kind": "spread",
-   "game_key": "NFL:26DEC07DALSEA",
-   "title": "Dallas wins by over 13.5 points?",
+   "game_key": "NFL:26DEC13TENDET",
+   "title": "Tennessee wins by over 7.5 points?",
    "tier": "core",
    "decision": "NO BET",
    "reason": "expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost",
    "p_est": 0.945,
    "p_se": 0.03,
    "p_market": 0.945,
-   "p_model": 0.9522259164571679,
+   "p_model": 0.9484278093172169,
    "ask": 0.95,
    "fee": 0.0033250000000000033,
    "ev": -0.008325000000000008,
@@ -1235,18 +676,18 @@
     "tier": "core",
     "kind": "single",
     "games": [
-     "NFL:26DEC07DALSEA"
+     "NFL:26DEC13TENDET"
     ],
     "teams": [
-     "NFL:DAL"
+     "NFL:TEN"
     ],
     "players": [],
     "sport": "NFL",
     "ev_low": -0.09832499999999998,
     "spread": 0.01,
-    "depth_dollars": 32002.507499999996,
-    "quote_age_s": 6e-06,
-    "rules": "If Dallas wins by more than 13.5 points in the Dallas vs Seattle Pro Football game originally scheduled for Dec 7, 2026, then the market resolves to Yes."
+    "depth_dollars": 4105.9,
+    "quote_age_s": 1.8e-05,
+    "rules": "If Tennessee wins by more than 7.5 points in the Tennessee vs Detroit Pro Football game originally scheduled for Dec 13, 2026, then the market resolves to Yes."
    },
    "max_loss": 0.0,
    "pays": 0.0,
@@ -1255,8 +696,8 @@
      "Kalshi asks 95c for NO; the market's own implied chance (mid) is 94.5%"
     ],
     "model_outputs": [
-     "rating model: 95.2% (market 94.5%, difference +0.7%)",
-     "the rating model agrees with the price by 0.7% (this model has not beaten the price on settled markets, so it is context only)",
+     "rating model: 94.8% (market 94.5%, difference +0.3%)",
+     "the rating model agrees with the price by 0.3% (this model has not beaten the price on settled markets, so it is context only)",
      "our probability 94.5% +/- 3.0% (Kalshi's price. The rating model was tested on 6,603 settled NFL spread markets and did not improve on the price (log-loss 0.567 vs 0.540; weight after the price -0.40, z -1.8))"
     ],
     "assumptions": [
@@ -1277,10 +718,10 @@
      "our estimate is the market's own price, so being 'right' still loses the fee"
     ],
     "steps": [
-     "1 market: Dallas wins by over 13.5 points? [KXNFLSPREAD-26DEC07DALSEA-DAL14], buy NO. Rule: If Dallas wins by more than 13.5 points in the Dallas vs Seattle Pro Football game originally scheduled for Dec 7, 2026, then the market resolves to Yes.",
+     "1 market: Tennessee wins by over 7.5 points? [KXNFLSPREAD-26DEC13TENDET-TEN8], buy NO. Rule: If Tennessee wins by more than 7.5 points in the Tennessee vs Detroit Pro Football game originally scheduled for Dec 13, 2026, then the market resolves to Yes.",
      "2 price: ask 0.95, bid 0.94, spread 0.01, quote 0s old",
-     "3 book: 33687 contracts offered within 2c of the ask (about $32,003); average fill 0.950",
-     "4 sports data: rating model output available (95.2%)",
+     "3 book: 4322 contracts offered within 2c of the ask (about $4,106); average fill 0.950",
+     "4 sports data: rating model output available (94.8%)",
      "5 availability: NOT VERIFIED: injuries, quarterback or star availability, weather. The rating model knows results only.",
      "6 evidence: 0 supporting, 0 contradicting, 1 facts",
      "7 our probability: 94.5%, standard error 3.0%",
@@ -1299,194 +740,12 @@
    }
   },
   {
-   "ticker": "KXNFLREC-26DEC07DALSEA-DALGPICKENS3-10",
-   "side": "no",
-   "sport": "NFL",
-   "kind": "prop",
-   "game_key": "NFL:26DEC07DALSEA",
-   "title": "George Pickens: 10+ receptions",
-   "tier": "core",
-   "decision": "NO BET",
-   "reason": "expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost",
-   "p_est": 0.945,
-   "p_se": 0.03,
-   "p_market": 0.945,
-   "p_model": null,
-   "ask": 0.95,
-   "fee": 0.0033250000000000033,
-   "ev": -0.008325000000000008,
-   "ev_low": -0.09832499999999998,
-   "ret": -0.008732593816379522,
-   "kelly": 0.0,
-   "stake": 0.0,
-   "contracts": 0,
-   "wait_price": 0.85,
-   "source": "price",
-   "vetoes": [],
-   "proposal": {
-    "stake": 0.0,
-    "tier": "core",
-    "kind": "single",
-    "games": [
-     "NFL:26DEC07DALSEA"
-    ],
-    "teams": [],
-    "players": [
-     "NFL:DALGPICKENS3"
-    ],
-    "sport": "NFL",
-    "ev_low": -0.09832499999999998,
-    "spread": 0.01,
-    "depth_dollars": 1295.458,
-    "quote_age_s": 1.7e-05,
-    "rules": "If George Pickens records 10+ receptions in the Dallas vs Seattle Pro Football game originally scheduled for Dec 7, 2026, then the market resolves to Yes."
-   },
-   "max_loss": 0.0,
-   "pays": 0.0,
-   "thesis": {
-    "facts": [
-     "Kalshi asks 95c for NO; the market's own implied chance (mid) is 94.5%"
-    ],
-    "model_outputs": [
-     "our probability 94.5% +/- 3.0% (Kalshi's price (player props: every projection model tested here lost to the price; FINDINGS 2, 17, 19, 21))"
-    ],
-    "assumptions": [
-     "the standard error covers model error as well as sampling error",
-     "the quote can still be had at the size shown"
-    ],
-    "judgments": [
-     "expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost"
-    ],
-    "supporting": [],
-    "contradicting": [],
-    "availability": [
-     "NOT VERIFIED: tonight's injury report and starting lineup (no timestamped injury feed for this sport or week). Kalshi settles a no-show leg at a fair price, so a scratch does not zero the bet."
-    ],
-    "failure_scenarios": [
-     "a late scratch or minutes limit",
-     "the game script departs from the usual (blowout, overtime)",
-     "our estimate is the market's own price, so being 'right' still loses the fee"
-    ],
-    "steps": [
-     "1 market: George Pickens: 10+ receptions [KXNFLREC-26DEC07DALSEA-DALGPICKENS3-10], buy NO. Rule: If George Pickens records 10+ receptions in the Dallas vs Seattle Pro Football game originally scheduled for Dec 7, 2026, then the market resolves to Yes.",
-     "2 price: ask 0.95, bid 0.94, spread 0.01, quote 0s old",
-     "3 book: 1364 contracts offered within 2c of the ask (about $1,295); average fill 0.950",
-     "4 sports data: no model output for this market",
-     "5 availability: NOT VERIFIED: tonight's injury report and starting lineup (no timestamped injury feed for this sport or week). Kalshi settles a no-show leg at a fair price, so a scratch does not zero the bet.",
-     "6 evidence: 0 supporting, 0 contradicting, 1 facts",
-     "7 our probability: 94.5%, standard error 3.0%",
-     "8 versus market: ours 94.5%, market mid 94.5%, ask 95.0%",
-     "9 costs: fee 0.33c a contract, spread 1c, slippage 0.0c; break-even chance 95.3%",
-     "10 uncertainty: cautious estimate 85.5% (3 standard errors below)",
-     "11 portfolio: $0.00 already on this game, $0.00 on this team, $0.00 open in total",
-     "12 expected value: -0.008 per contract at our estimate (-0.9% per $1); -0.098 at the cautious estimate",
-     "13 size: full Kelly 0.0%; 0.25 x Kelly on the cautious estimate, capped at 5%, risk scale 1 -> 0.00% of bankroll = $0.00 (0 contracts)",
-     "14 hedge: the other side costs 6c; buying both costs 101c plus two fees for a certain $1, so a hedge only makes sense after the price has moved in our favour",
-     "15 decision: NO BET. expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost",
-     "16 recorded with this evidence and model version"
-    ],
-    "hedge": "other side at 6c",
-    "correlated": "$0.00 on this game, $0.00 on this team"
-   }
-  },
-  {
-   "ticker": "KXNFLTD-26DEC07DALSEA-SEAESAUBERT81-1",
-   "side": "no",
-   "sport": "NFL",
-   "kind": "prop",
-   "game_key": "NFL:26DEC07DALSEA",
-   "title": "Eric Saubert: 1+ touchdowns",
-   "tier": "core",
-   "decision": "NO BET",
-   "reason": "expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost",
-   "p_est": 0.945,
-   "p_se": 0.03,
-   "p_market": 0.945,
-   "p_model": null,
-   "ask": 0.95,
-   "fee": 0.0033250000000000033,
-   "ev": -0.008325000000000008,
-   "ev_low": -0.09832499999999998,
-   "ret": -0.008732593816379522,
-   "kelly": 0.0,
-   "stake": 0.0,
-   "contracts": 0,
-   "wait_price": 0.85,
-   "source": "price",
-   "vetoes": [],
-   "proposal": {
-    "stake": 0.0,
-    "tier": "core",
-    "kind": "single",
-    "games": [
-     "NFL:26DEC07DALSEA"
-    ],
-    "teams": [],
-    "players": [
-     "NFL:SEAESAUBERT81"
-    ],
-    "sport": "NFL",
-    "ev_low": -0.09832499999999998,
-    "spread": 0.01,
-    "depth_dollars": 53199.297,
-    "quote_age_s": 7e-06,
-    "rules": "If Eric Saubert scores at least 1+ touchdowns in the Dallas vs Seattle Pro Football game originally scheduled for Dec 7, 2026, then the market resolves to Yes."
-   },
-   "max_loss": 0.0,
-   "pays": 0.0,
-   "thesis": {
-    "facts": [
-     "Kalshi asks 95c for NO; the market's own implied chance (mid) is 94.5%"
-    ],
-    "model_outputs": [
-     "our probability 94.5% +/- 3.0% (Kalshi's price (player props: every projection model tested here lost to the price; FINDINGS 2, 17, 19, 21))"
-    ],
-    "assumptions": [
-     "the standard error covers model error as well as sampling error",
-     "the quote can still be had at the size shown"
-    ],
-    "judgments": [
-     "expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost"
-    ],
-    "supporting": [],
-    "contradicting": [],
-    "availability": [
-     "NOT VERIFIED: tonight's injury report and starting lineup (no timestamped injury feed for this sport or week). Kalshi settles a no-show leg at a fair price, so a scratch does not zero the bet."
-    ],
-    "failure_scenarios": [
-     "a late scratch or minutes limit",
-     "the game script departs from the usual (blowout, overtime)",
-     "our estimate is the market's own price, so being 'right' still loses the fee"
-    ],
-    "steps": [
-     "1 market: Eric Saubert: 1+ touchdowns [KXNFLTD-26DEC07DALSEA-SEAESAUBERT81-1], buy NO. Rule: If Eric Saubert scores at least 1+ touchdowns in the Dallas vs Seattle Pro Football game originally scheduled for Dec 7, 2026, then the market resolves to Yes.",
-     "2 price: ask 0.95, bid 0.94, spread 0.01, quote 0s old",
-     "3 book: 55999 contracts offered within 2c of the ask (about $53,199); average fill 0.950",
-     "4 sports data: no model output for this market",
-     "5 availability: NOT VERIFIED: tonight's injury report and starting lineup (no timestamped injury feed for this sport or week). Kalshi settles a no-show leg at a fair price, so a scratch does not zero the bet.",
-     "6 evidence: 0 supporting, 0 contradicting, 1 facts",
-     "7 our probability: 94.5%, standard error 3.0%",
-     "8 versus market: ours 94.5%, market mid 94.5%, ask 95.0%",
-     "9 costs: fee 0.33c a contract, spread 1c, slippage 0.0c; break-even chance 95.3%",
-     "10 uncertainty: cautious estimate 85.5% (3 standard errors below)",
-     "11 portfolio: $0.00 already on this game, $0.00 on this team, $0.00 open in total",
-     "12 expected value: -0.008 per contract at our estimate (-0.9% per $1); -0.098 at the cautious estimate",
-     "13 size: full Kelly 0.0%; 0.25 x Kelly on the cautious estimate, capped at 5%, risk scale 1 -> 0.00% of bankroll = $0.00 (0 contracts)",
-     "14 hedge: the other side costs 6c; buying both costs 101c plus two fees for a certain $1, so a hedge only makes sense after the price has moved in our favour",
-     "15 decision: NO BET. expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost",
-     "16 recorded with this evidence and model version"
-    ],
-    "hedge": "other side at 6c",
-    "correlated": "$0.00 on this game, $0.00 on this team"
-   }
-  },
-  {
-   "ticker": "KXNBA3PT-26DEC07MIAIND-MIABADEBAYO13-4",
+   "ticker": "KXNBA1Q-26DEC08SASMEM-TIE",
    "side": "no",
    "sport": "NBA",
-   "kind": "prop",
-   "game_key": "NBA:26DEC07MIAIND",
-   "title": "Bam Adebayo: 4+ threes",
+   "kind": "other",
+   "game_key": "NBA:26DEC08SASMEM",
+   "title": "1st quarter tie",
    "tier": "core",
    "decision": "NO BET",
    "reason": "expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost",
@@ -1510,18 +769,380 @@
     "tier": "core",
     "kind": "single",
     "games": [
-     "NBA:26DEC07MIAIND"
+     "NBA:26DEC08SASMEM"
+    ],
+    "teams": [
+     "NBA:TIE"
+    ],
+    "players": [],
+    "sport": "NBA",
+    "ev_low": -0.09832499999999998,
+    "spread": 0.01,
+    "depth_dollars": 13.299999999999999,
+    "quote_age_s": 5e-06,
+    "rules": "If neither team wins the 1st quarter of the San Antonio vs Memphis Pro Basketball game originally scheduled for Dec 8, 2026, then the market resolves to Yes."
+   },
+   "max_loss": 0.0,
+   "pays": 0.0,
+   "thesis": {
+    "facts": [
+     "Kalshi asks 95c for NO; the market's own implied chance (mid) is 94.5%"
+    ],
+    "model_outputs": [
+     "our probability 94.5% +/- 3.0% (Kalshi's price (no tested model for this market type))"
+    ],
+    "assumptions": [
+     "the standard error covers model error as well as sampling error",
+     "the quote can still be had at the size shown"
+    ],
+    "judgments": [
+     "expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost"
+    ],
+    "supporting": [],
+    "contradicting": [],
+    "availability": [
+     "NOT VERIFIED: injuries, quarterback or star availability, weather. The rating model knows results only."
+    ],
+    "failure_scenarios": [
+     "an injury or weather change the model cannot see",
+     "the game script departs from the usual (blowout, overtime)",
+     "our estimate is the market's own price, so being 'right' still loses the fee"
+    ],
+    "steps": [
+     "1 market: 1st quarter tie [KXNBA1Q-26DEC08SASMEM-TIE], buy NO. Rule: If neither team wins the 1st quarter of the San Antonio vs Memphis Pro Basketball game originally scheduled for Dec 8, 2026, then the market resolves to Yes.",
+     "2 price: ask 0.95, bid 0.94, spread 0.01, quote 0s old",
+     "3 book: 14 contracts offered within 2c of the ask (about $13); average fill 0.950",
+     "4 sports data: no model output for this market",
+     "5 availability: NOT VERIFIED: injuries, quarterback or star availability, weather. The rating model knows results only.",
+     "6 evidence: 0 supporting, 0 contradicting, 1 facts",
+     "7 our probability: 94.5%, standard error 3.0%",
+     "8 versus market: ours 94.5%, market mid 94.5%, ask 95.0%",
+     "9 costs: fee 0.33c a contract, spread 1c, slippage 0.0c; break-even chance 95.3%",
+     "10 uncertainty: cautious estimate 85.5% (3 standard errors below)",
+     "11 portfolio: $0.00 already on this game, $0.00 on this team, $0.00 open in total",
+     "12 expected value: -0.008 per contract at our estimate (-0.9% per $1); -0.098 at the cautious estimate",
+     "13 size: full Kelly 0.0%; 0.25 x Kelly on the cautious estimate, capped at 5%, risk scale 1 -> 0.00% of bankroll = $0.00 (0 contracts)",
+     "14 hedge: the other side costs 6c; buying both costs 101c plus two fees for a certain $1, so a hedge only makes sense after the price has moved in our favour",
+     "15 decision: NO BET. expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost",
+     "16 recorded with this evidence and model version"
+    ],
+    "hedge": "other side at 6c",
+    "correlated": "$0.00 on this game, $0.00 on this team"
+   }
+  },
+  {
+   "ticker": "KXNBA1HTOTAL-26DEC08BOSATL-93",
+   "side": "yes",
+   "sport": "NBA",
+   "kind": "other",
+   "game_key": "NBA:26DEC08BOSATL",
+   "title": "1st Half: Over 92.5 points scored",
+   "tier": "core",
+   "decision": "NO BET",
+   "reason": "expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost",
+   "p_est": 0.945,
+   "p_se": 0.03,
+   "p_market": 0.945,
+   "p_model": null,
+   "ask": 0.95,
+   "fee": 0.0033250000000000033,
+   "ev": -0.008325000000000008,
+   "ev_low": -0.09832499999999998,
+   "ret": -0.008732593816379522,
+   "kelly": 0.0,
+   "stake": 0.0,
+   "contracts": 0,
+   "wait_price": 0.85,
+   "source": "price",
+   "vetoes": [],
+   "proposal": {
+    "stake": 0.0,
+    "tier": "core",
+    "kind": "single",
+    "games": [
+     "NBA:26DEC08BOSATL"
+    ],
+    "teams": [],
+    "players": [],
+    "sport": "NBA",
+    "ev_low": -0.09832499999999998,
+    "spread": 0.01,
+    "depth_dollars": 11.399999999999999,
+    "quote_age_s": 4e-06,
+    "rules": "If over 92.5 total points are scored in the 1st half of the Boston vs Atlanta Pro Basketball game originally scheduled for Dec 8, 2026, then the market resolves to Yes."
+   },
+   "max_loss": 0.0,
+   "pays": 0.0,
+   "thesis": {
+    "facts": [
+     "Kalshi asks 95c for YES; the market's own implied chance (mid) is 94.5%"
+    ],
+    "model_outputs": [
+     "our probability 94.5% +/- 3.0% (Kalshi's price (no tested model for this market type))"
+    ],
+    "assumptions": [
+     "the standard error covers model error as well as sampling error",
+     "the quote can still be had at the size shown"
+    ],
+    "judgments": [
+     "expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost"
+    ],
+    "supporting": [],
+    "contradicting": [],
+    "availability": [
+     "NOT VERIFIED: injuries, quarterback or star availability, weather. The rating model knows results only."
+    ],
+    "failure_scenarios": [
+     "an injury or weather change the model cannot see",
+     "the game script departs from the usual (blowout, overtime)",
+     "our estimate is the market's own price, so being 'right' still loses the fee"
+    ],
+    "steps": [
+     "1 market: 1st Half: Over 92.5 points scored [KXNBA1HTOTAL-26DEC08BOSATL-93], buy YES. Rule: If over 92.5 total points are scored in the 1st half of the Boston vs Atlanta Pro Basketball game originally scheduled for Dec 8, 2026, then the market resolves to Yes.",
+     "2 price: ask 0.95, bid 0.94, spread 0.01, quote 0s old",
+     "3 book: 12 contracts offered within 2c of the ask (about $11); average fill 0.950",
+     "4 sports data: no model output for this market",
+     "5 availability: NOT VERIFIED: injuries, quarterback or star availability, weather. The rating model knows results only.",
+     "6 evidence: 0 supporting, 0 contradicting, 1 facts",
+     "7 our probability: 94.5%, standard error 3.0%",
+     "8 versus market: ours 94.5%, market mid 94.5%, ask 95.0%",
+     "9 costs: fee 0.33c a contract, spread 1c, slippage 0.0c; break-even chance 95.3%",
+     "10 uncertainty: cautious estimate 85.5% (3 standard errors below)",
+     "11 portfolio: $0.00 already on this game, $0.00 on this team, $0.00 open in total",
+     "12 expected value: -0.008 per contract at our estimate (-0.9% per $1); -0.098 at the cautious estimate",
+     "13 size: full Kelly 0.0%; 0.25 x Kelly on the cautious estimate, capped at 5%, risk scale 1 -> 0.00% of bankroll = $0.00 (0 contracts)",
+     "14 hedge: the other side costs 6c; buying both costs 101c plus two fees for a certain $1, so a hedge only makes sense after the price has moved in our favour",
+     "15 decision: NO BET. expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost",
+     "16 recorded with this evidence and model version"
+    ],
+    "hedge": "other side at 6c",
+    "correlated": "$0.00 on this game, $0.00 on this team"
+   }
+  },
+  {
+   "ticker": "KXNBA1Q-26DEC08BOSATL-TIE",
+   "side": "no",
+   "sport": "NBA",
+   "kind": "other",
+   "game_key": "NBA:26DEC08BOSATL",
+   "title": "1st quarter tie",
+   "tier": "core",
+   "decision": "NO BET",
+   "reason": "expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost",
+   "p_est": 0.945,
+   "p_se": 0.03,
+   "p_market": 0.945,
+   "p_model": null,
+   "ask": 0.95,
+   "fee": 0.0033250000000000033,
+   "ev": -0.008325000000000008,
+   "ev_low": -0.09832499999999998,
+   "ret": -0.008732593816379522,
+   "kelly": 0.0,
+   "stake": 0.0,
+   "contracts": 0,
+   "wait_price": 0.85,
+   "source": "price",
+   "vetoes": [],
+   "proposal": {
+    "stake": 0.0,
+    "tier": "core",
+    "kind": "single",
+    "games": [
+     "NBA:26DEC08BOSATL"
+    ],
+    "teams": [
+     "NBA:TIE"
+    ],
+    "players": [],
+    "sport": "NBA",
+    "ev_low": -0.09832499999999998,
+    "spread": 0.01,
+    "depth_dollars": 1900.0,
+    "quote_age_s": 4e-06,
+    "rules": "If neither team wins the 1st quarter of the Boston vs Atlanta Pro Basketball game originally scheduled for Dec 8, 2026, then the market resolves to Yes."
+   },
+   "max_loss": 0.0,
+   "pays": 0.0,
+   "thesis": {
+    "facts": [
+     "Kalshi asks 95c for NO; the market's own implied chance (mid) is 94.5%"
+    ],
+    "model_outputs": [
+     "our probability 94.5% +/- 3.0% (Kalshi's price (no tested model for this market type))"
+    ],
+    "assumptions": [
+     "the standard error covers model error as well as sampling error",
+     "the quote can still be had at the size shown"
+    ],
+    "judgments": [
+     "expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost"
+    ],
+    "supporting": [],
+    "contradicting": [],
+    "availability": [
+     "NOT VERIFIED: injuries, quarterback or star availability, weather. The rating model knows results only."
+    ],
+    "failure_scenarios": [
+     "an injury or weather change the model cannot see",
+     "the game script departs from the usual (blowout, overtime)",
+     "our estimate is the market's own price, so being 'right' still loses the fee"
+    ],
+    "steps": [
+     "1 market: 1st quarter tie [KXNBA1Q-26DEC08BOSATL-TIE], buy NO. Rule: If neither team wins the 1st quarter of the Boston vs Atlanta Pro Basketball game originally scheduled for Dec 8, 2026, then the market resolves to Yes.",
+     "2 price: ask 0.95, bid 0.94, spread 0.01, quote 0s old",
+     "3 book: 2000 contracts offered within 2c of the ask (about $1,900); average fill 0.950",
+     "4 sports data: no model output for this market",
+     "5 availability: NOT VERIFIED: injuries, quarterback or star availability, weather. The rating model knows results only.",
+     "6 evidence: 0 supporting, 0 contradicting, 1 facts",
+     "7 our probability: 94.5%, standard error 3.0%",
+     "8 versus market: ours 94.5%, market mid 94.5%, ask 95.0%",
+     "9 costs: fee 0.33c a contract, spread 1c, slippage 0.0c; break-even chance 95.3%",
+     "10 uncertainty: cautious estimate 85.5% (3 standard errors below)",
+     "11 portfolio: $0.00 already on this game, $0.00 on this team, $0.00 open in total",
+     "12 expected value: -0.008 per contract at our estimate (-0.9% per $1); -0.098 at the cautious estimate",
+     "13 size: full Kelly 0.0%; 0.25 x Kelly on the cautious estimate, capped at 5%, risk scale 1 -> 0.00% of bankroll = $0.00 (0 contracts)",
+     "14 hedge: the other side costs 6c; buying both costs 101c plus two fees for a certain $1, so a hedge only makes sense after the price has moved in our favour",
+     "15 decision: NO BET. expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost",
+     "16 recorded with this evidence and model version"
+    ],
+    "hedge": "other side at 6c",
+    "correlated": "$0.00 on this game, $0.00 on this team"
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26DEC08BOSATL-ATLJJOHNSON1-10",
+   "side": "yes",
+   "sport": "NBA",
+   "kind": "prop",
+   "game_key": "NBA:26DEC08BOSATL",
+   "title": "Jalen Johnson: 10+ points",
+   "tier": "core",
+   "decision": "NO BET",
+   "reason": "expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost",
+   "p_est": 0.945,
+   "p_se": 0.03,
+   "p_market": 0.945,
+   "p_model": null,
+   "ask": 0.95,
+   "fee": 0.0033250000000000033,
+   "ev": -0.008325000000000008,
+   "ev_low": -0.09832499999999998,
+   "ret": -0.008732593816379522,
+   "kelly": 0.0,
+   "stake": 0.0,
+   "contracts": 0,
+   "wait_price": 0.85,
+   "source": "price",
+   "vetoes": [],
+   "proposal": {
+    "stake": 0.0,
+    "tier": "core",
+    "kind": "single",
+    "games": [
+     "NBA:26DEC08BOSATL"
     ],
     "teams": [],
     "players": [
-     "NBA:MIABADEBAYO13"
+     "NBA:ATLJJOHNSON1"
     ],
     "sport": "NBA",
     "ev_low": -0.09832499999999998,
     "spread": 0.01,
-    "depth_dollars": 10.45,
-    "quote_age_s": 2.7e-05,
-    "rules": "If Bam Adebayo records 4+ made three-pointers in the Miami vs Indiana Pro Basketball game originally scheduled for Dec 7, 2026, then the market resolves to Yes."
+    "depth_dollars": 65.55,
+    "quote_age_s": 5e-06,
+    "rules": "If Jalen Johnson records 10+ points in the Boston vs Atlanta Pro Basketball game originally scheduled for Dec 8, 2026, then the market resolves to Yes."
+   },
+   "max_loss": 0.0,
+   "pays": 0.0,
+   "thesis": {
+    "facts": [
+     "Kalshi asks 95c for YES; the market's own implied chance (mid) is 94.5%"
+    ],
+    "model_outputs": [
+     "our probability 94.5% +/- 3.0% (Kalshi's price (player props: every projection model tested here lost to the price; FINDINGS 2, 17, 19, 21))"
+    ],
+    "assumptions": [
+     "the standard error covers model error as well as sampling error",
+     "the quote can still be had at the size shown"
+    ],
+    "judgments": [
+     "expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost"
+    ],
+    "supporting": [],
+    "contradicting": [],
+    "availability": [
+     "NOT VERIFIED: tonight's injury report and starting lineup (no timestamped injury feed for this sport or week). Kalshi settles a no-show leg at a fair price, so a scratch does not zero the bet."
+    ],
+    "failure_scenarios": [
+     "a late scratch or minutes limit",
+     "the game script departs from the usual (blowout, overtime)",
+     "our estimate is the market's own price, so being 'right' still loses the fee"
+    ],
+    "steps": [
+     "1 market: Jalen Johnson: 10+ points [KXNBAPTS-26DEC08BOSATL-ATLJJOHNSON1-10], buy YES. Rule: If Jalen Johnson records 10+ points in the Boston vs Atlanta Pro Basketball game originally scheduled for Dec 8, 2026, then the market resolves to Yes.",
+     "2 price: ask 0.95, bid 0.94, spread 0.01, quote 0s old",
+     "3 book: 69 contracts offered within 2c of the ask (about $66); average fill 0.950",
+     "4 sports data: no model output for this market",
+     "5 availability: NOT VERIFIED: tonight's injury report and starting lineup (no timestamped injury feed for this sport or week). Kalshi settles a no-show leg at a fair price, so a scratch does not zero the bet.",
+     "6 evidence: 0 supporting, 0 contradicting, 1 facts",
+     "7 our probability: 94.5%, standard error 3.0%",
+     "8 versus market: ours 94.5%, market mid 94.5%, ask 95.0%",
+     "9 costs: fee 0.33c a contract, spread 1c, slippage 0.0c; break-even chance 95.3%",
+     "10 uncertainty: cautious estimate 85.5% (3 standard errors below)",
+     "11 portfolio: $0.00 already on this game, $0.00 on this team, $0.00 open in total",
+     "12 expected value: -0.008 per contract at our estimate (-0.9% per $1); -0.098 at the cautious estimate",
+     "13 size: full Kelly 0.0%; 0.25 x Kelly on the cautious estimate, capped at 5%, risk scale 1 -> 0.00% of bankroll = $0.00 (0 contracts)",
+     "14 hedge: the other side costs 6c; buying both costs 101c plus two fees for a certain $1, so a hedge only makes sense after the price has moved in our favour",
+     "15 decision: NO BET. expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost",
+     "16 recorded with this evidence and model version"
+    ],
+    "hedge": "other side at 6c",
+    "correlated": "$0.00 on this game, $0.00 on this team"
+   }
+  },
+  {
+   "ticker": "KXNBAREB-26DEC08SASMEM-SASDVASSELL24-8",
+   "side": "no",
+   "sport": "NBA",
+   "kind": "prop",
+   "game_key": "NBA:26DEC08SASMEM",
+   "title": "Devin Vassell: 8+ rebounds",
+   "tier": "core",
+   "decision": "NO BET",
+   "reason": "expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost",
+   "p_est": 0.945,
+   "p_se": 0.03,
+   "p_market": 0.945,
+   "p_model": null,
+   "ask": 0.95,
+   "fee": 0.0033250000000000033,
+   "ev": -0.008325000000000008,
+   "ev_low": -0.09832499999999998,
+   "ret": -0.008732593816379522,
+   "kelly": 0.0,
+   "stake": 0.0,
+   "contracts": 0,
+   "wait_price": 0.85,
+   "source": "price",
+   "vetoes": [],
+   "proposal": {
+    "stake": 0.0,
+    "tier": "core",
+    "kind": "single",
+    "games": [
+     "NBA:26DEC08SASMEM"
+    ],
+    "teams": [],
+    "players": [
+     "NBA:SASDVASSELL24"
+    ],
+    "sport": "NBA",
+    "ev_low": -0.09832499999999998,
+    "spread": 0.01,
+    "depth_dollars": 7.6,
+    "quote_age_s": 4e-06,
+    "rules": "If Devin Vassell records 8+ rebounds in the San Antonio vs Memphis Pro Basketball game originally scheduled for Dec 8, 2026, then the market resolves to Yes."
    },
    "max_loss": 0.0,
    "pays": 0.0,
@@ -1550,9 +1171,9 @@
      "our estimate is the market's own price, so being 'right' still loses the fee"
     ],
     "steps": [
-     "1 market: Bam Adebayo: 4+ threes [KXNBA3PT-26DEC07MIAIND-MIABADEBAYO13-4], buy NO. Rule: If Bam Adebayo records 4+ made three-pointers in the Miami vs Indiana Pro Basketball game originally scheduled for Dec 7, 2026, then the market resolves to Yes.",
+     "1 market: Devin Vassell: 8+ rebounds [KXNBAREB-26DEC08SASMEM-SASDVASSELL24-8], buy NO. Rule: If Devin Vassell records 8+ rebounds in the San Antonio vs Memphis Pro Basketball game originally scheduled for Dec 8, 2026, then the market resolves to Yes.",
      "2 price: ask 0.95, bid 0.94, spread 0.01, quote 0s old",
-     "3 book: 11 contracts offered within 2c of the ask (about $10); average fill 0.950",
+     "3 book: 8 contracts offered within 2c of the ask (about $8); average fill 0.950",
      "4 sports data: no model output for this market",
      "5 availability: NOT VERIFIED: tonight's injury report and starting lineup (no timestamped injury feed for this sport or week). Kalshi settles a no-show leg at a fair price, so a scratch does not zero the bet.",
      "6 evidence: 0 supporting, 0 contradicting, 1 facts",
@@ -1568,20 +1189,204 @@
      "16 recorded with this evidence and model version"
     ],
     "hedge": "other side at 6c",
+    "correlated": "$0.00 on this game, $0.00 on this team"
+   }
+  },
+  {
+   "ticker": "KXNBAPTS-26DEC08SASMEM-MEMISTEWART28-20",
+   "side": "no",
+   "sport": "NBA",
+   "kind": "prop",
+   "game_key": "NBA:26DEC08SASMEM",
+   "title": "Isaiah Stewart: 20+ points",
+   "tier": "core",
+   "decision": "NO BET",
+   "reason": "expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost",
+   "p_est": 0.945,
+   "p_se": 0.03,
+   "p_market": 0.945,
+   "p_model": null,
+   "ask": 0.95,
+   "fee": 0.0033250000000000033,
+   "ev": -0.008325000000000008,
+   "ev_low": -0.09832499999999998,
+   "ret": -0.008732593816379522,
+   "kelly": 0.0,
+   "stake": 0.0,
+   "contracts": 0,
+   "wait_price": 0.85,
+   "source": "price",
+   "vetoes": [],
+   "proposal": {
+    "stake": 0.0,
+    "tier": "core",
+    "kind": "single",
+    "games": [
+     "NBA:26DEC08SASMEM"
+    ],
+    "teams": [],
+    "players": [
+     "NBA:MEMISTEWART28"
+    ],
+    "sport": "NBA",
+    "ev_low": -0.09832499999999998,
+    "spread": 0.01,
+    "depth_dollars": 3800.0,
+    "quote_age_s": 4e-06,
+    "rules": "If Isaiah Stewart records 20+ points in the San Antonio vs Memphis Pro Basketball game originally scheduled for Dec 8, 2026, then the market resolves to Yes."
+   },
+   "max_loss": 0.0,
+   "pays": 0.0,
+   "thesis": {
+    "facts": [
+     "Kalshi asks 95c for NO; the market's own implied chance (mid) is 94.5%"
+    ],
+    "model_outputs": [
+     "our probability 94.5% +/- 3.0% (Kalshi's price (player props: every projection model tested here lost to the price; FINDINGS 2, 17, 19, 21))"
+    ],
+    "assumptions": [
+     "the standard error covers model error as well as sampling error",
+     "the quote can still be had at the size shown"
+    ],
+    "judgments": [
+     "expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost"
+    ],
+    "supporting": [],
+    "contradicting": [],
+    "availability": [
+     "NOT VERIFIED: tonight's injury report and starting lineup (no timestamped injury feed for this sport or week). Kalshi settles a no-show leg at a fair price, so a scratch does not zero the bet."
+    ],
+    "failure_scenarios": [
+     "a late scratch or minutes limit",
+     "the game script departs from the usual (blowout, overtime)",
+     "our estimate is the market's own price, so being 'right' still loses the fee"
+    ],
+    "steps": [
+     "1 market: Isaiah Stewart: 20+ points [KXNBAPTS-26DEC08SASMEM-MEMISTEWART28-20], buy NO. Rule: If Isaiah Stewart records 20+ points in the San Antonio vs Memphis Pro Basketball game originally scheduled for Dec 8, 2026, then the market resolves to Yes.",
+     "2 price: ask 0.95, bid 0.94, spread 0.01, quote 0s old",
+     "3 book: 4000 contracts offered within 2c of the ask (about $3,800); average fill 0.950",
+     "4 sports data: no model output for this market",
+     "5 availability: NOT VERIFIED: tonight's injury report and starting lineup (no timestamped injury feed for this sport or week). Kalshi settles a no-show leg at a fair price, so a scratch does not zero the bet.",
+     "6 evidence: 0 supporting, 0 contradicting, 1 facts",
+     "7 our probability: 94.5%, standard error 3.0%",
+     "8 versus market: ours 94.5%, market mid 94.5%, ask 95.0%",
+     "9 costs: fee 0.33c a contract, spread 1c, slippage 0.0c; break-even chance 95.3%",
+     "10 uncertainty: cautious estimate 85.5% (3 standard errors below)",
+     "11 portfolio: $0.00 already on this game, $0.00 on this team, $0.00 open in total",
+     "12 expected value: -0.008 per contract at our estimate (-0.9% per $1); -0.098 at the cautious estimate",
+     "13 size: full Kelly 0.0%; 0.25 x Kelly on the cautious estimate, capped at 5%, risk scale 1 -> 0.00% of bankroll = $0.00 (0 contracts)",
+     "14 hedge: the other side costs 6c; buying both costs 101c plus two fees for a certain $1, so a hedge only makes sense after the price has moved in our favour",
+     "15 decision: NO BET. expected value -0.008 per contract: the price is our estimate, so the fee and the spread are a pure cost",
+     "16 recorded with this evidence and model version"
+    ],
+    "hedge": "other side at 6c",
+    "correlated": "$0.00 on this game, $0.00 on this team"
+   }
+  },
+  {
+   "ticker": "KXNBA2D-26DEC08SASMEM-SASDHARPER2",
+   "side": "no",
+   "sport": "NBA",
+   "kind": "prop",
+   "game_key": "NBA:26DEC08SASMEM",
+   "title": "Dylan Harper: Double Double",
+   "tier": "core",
+   "decision": "NO BET",
+   "reason": "expected value -0.009 per contract: the price is our estimate, so the fee and the spread are a pure cost",
+   "p_est": 0.935,
+   "p_se": 0.03,
+   "p_market": 0.935,
+   "p_model": null,
+   "ask": 0.94,
+   "fee": 0.0039480000000000105,
+   "ev": -0.008947999999999793,
+   "ev_low": -0.09894799999999976,
+   "ret": -0.009479335726120289,
+   "kelly": 0.0,
+   "stake": 0.0,
+   "contracts": 0,
+   "wait_price": 0.84,
+   "source": "price",
+   "vetoes": [],
+   "proposal": {
+    "stake": 0.0,
+    "tier": "core",
+    "kind": "single",
+    "games": [
+     "NBA:26DEC08SASMEM"
+    ],
+    "teams": [
+     "NBA:SASDHARPER"
+    ],
+    "players": [
+     "NBA:SASDHARPER2"
+    ],
+    "sport": "NBA",
+    "ev_low": -0.09894799999999976,
+    "spread": 0.01,
+    "depth_dollars": 564.0,
+    "quote_age_s": 5e-06,
+    "rules": "If Dylan Harper records a double double in the San Antonio vs Memphis Pro Basketball game originally scheduled for Dec 8, 2026, then the market resolves to Yes."
+   },
+   "max_loss": 0.0,
+   "pays": 0.0,
+   "thesis": {
+    "facts": [
+     "Kalshi asks 94c for NO; the market's own implied chance (mid) is 93.5%"
+    ],
+    "model_outputs": [
+     "our probability 93.5% +/- 3.0% (Kalshi's price (player props: every projection model tested here lost to the price; FINDINGS 2, 17, 19, 21))"
+    ],
+    "assumptions": [
+     "the standard error covers model error as well as sampling error",
+     "the quote can still be had at the size shown"
+    ],
+    "judgments": [
+     "expected value -0.009 per contract: the price is our estimate, so the fee and the spread are a pure cost"
+    ],
+    "supporting": [],
+    "contradicting": [],
+    "availability": [
+     "NOT VERIFIED: tonight's injury report and starting lineup (no timestamped injury feed for this sport or week). Kalshi settles a no-show leg at a fair price, so a scratch does not zero the bet."
+    ],
+    "failure_scenarios": [
+     "a late scratch or minutes limit",
+     "the game script departs from the usual (blowout, overtime)",
+     "our estimate is the market's own price, so being 'right' still loses the fee"
+    ],
+    "steps": [
+     "1 market: Dylan Harper: Double Double [KXNBA2D-26DEC08SASMEM-SASDHARPER2], buy NO. Rule: If Dylan Harper records a double double in the San Antonio vs Memphis Pro Basketball game originally scheduled for Dec 8, 2026, then the market resolves to Yes.",
+     "2 price: ask 0.94, bid 0.93, spread 0.01, quote 0s old",
+     "3 book: 600 contracts offered within 2c of the ask (about $564); average fill 0.940",
+     "4 sports data: no model output for this market",
+     "5 availability: NOT VERIFIED: tonight's injury report and starting lineup (no timestamped injury feed for this sport or week). Kalshi settles a no-show leg at a fair price, so a scratch does not zero the bet.",
+     "6 evidence: 0 supporting, 0 contradicting, 1 facts",
+     "7 our probability: 93.5%, standard error 3.0%",
+     "8 versus market: ours 93.5%, market mid 93.5%, ask 94.0%",
+     "9 costs: fee 0.39c a contract, spread 1c, slippage 0.0c; break-even chance 94.4%",
+     "10 uncertainty: cautious estimate 84.5% (3 standard errors below)",
+     "11 portfolio: $0.00 already on this game, $0.00 on this team, $0.00 open in total",
+     "12 expected value: -0.009 per contract at our estimate (-0.9% per $1); -0.099 at the cautious estimate",
+     "13 size: full Kelly 0.0%; 0.25 x Kelly on the cautious estimate, capped at 5%, risk scale 1 -> 0.00% of bankroll = $0.00 (0 contracts)",
+     "14 hedge: the other side costs 7c; buying both costs 101c plus two fees for a certain $1, so a hedge only makes sense after the price has moved in our favour",
+     "15 decision: NO BET. expected value -0.009 per contract: the price is our estimate, so the fee and the spread are a pure cost",
+     "16 recorded with this evidence and model version"
+    ],
+    "hedge": "other side at 7c",
     "correlated": "$0.00 on this game, $0.00 on this team"
    }
   }
  ],
  "accepted": 0,
- "ladder_dropped": 5,
+ "ladder_dropped": 0,
  "cards": [],
  "tier_notes": {
   "small": "NO SMALL CARD: this week's allowance is spent or the tier's pot is empty",
   "diversified": "NO DIVERSIFIED CARD: this week's allowance is spent or the tier's pot is empty",
   "degen": "NO DEGEN CARD: this week's allowance is spent or the tier's pot is empty"
  },
- "pool": 1177,
- "pool_games": 25,
+ "pool": 1074,
+ "pool_games": 36,
  "sim": null,
  "errors": [],
  "disagreements": [
@@ -1600,46 +1405,46 @@
    "gap": 0.231
   },
   {
-   "title": "Detroit wins",
+   "title": "San Antonio wins",
    "sport": "NBA",
-   "market": 0.305,
-   "model": 0.53,
-   "gap": 0.225
-  },
-  {
-   "title": "Philadelphia wins",
-   "sport": "NBA",
-   "market": 0.695,
-   "model": 0.47,
-   "gap": -0.225
+   "market": 0.785,
+   "model": 0.574,
+   "gap": -0.211
   },
   {
    "title": "Memphis wins",
    "sport": "NBA",
-   "market": 0.27,
+   "market": 0.225,
    "model": 0.426,
-   "gap": 0.156
-  },
-  {
-   "title": "San Antonio wins",
-   "sport": "NBA",
-   "market": 0.73,
-   "model": 0.574,
-   "gap": -0.156
+   "gap": 0.201
   },
   {
    "title": "Mercer wins",
    "sport": "NCAAF",
-   "market": 0.265,
+   "market": 0.295,
    "model": 0.113,
-   "gap": -0.152
+   "gap": -0.182
+  },
+  {
+   "title": "Philadelphia wins",
+   "sport": "NBA",
+   "market": 0.645,
+   "model": 0.471,
+   "gap": -0.174
   },
   {
    "title": "Montana St. wins",
    "sport": "NCAAF",
-   "market": 0.745,
+   "market": 0.725,
    "model": 0.887,
-   "gap": 0.142
+   "gap": 0.162
+  },
+  {
+   "title": "Denver wins",
+   "sport": "NFL",
+   "market": 0.575,
+   "model": 0.736,
+   "gap": 0.161
   }
  ],
  "model_version": "qs-0.1"
